@@ -1,13 +1,16 @@
 ---
 /*
+ * このページ（/dougubako/）はMuse担当。メインサイトはClaude担当。切り分けのためこのファイル内で完結させる（2026-12-16）
+ *
  * 植物棚の道具箱（/dougubako/）
  * AGAVEST（@aga.vest）の植物棚で実際に使っているアイテムの紹介ページ。
  * 鋸歯生物研究所・図鑑とは温度を分けた実用品ページ（2026-12-16追加）。
+ * デザイン刷新（2026-12-16）: 「この棚、まるごと真似できる」レシピ型の誌面。
  *
  * ヒーロー写真の入れ方（未実施）:
  *   棚全景写真を astro-src/public/images/dougubako-hero.jpg に置き、
  *   下の heroImage に "/images/dougubako-hero.jpg" を書く。
- *   null の間はプレースホルダーが表示される。
+ *   null の間はCSSのみのスポットライト・ヒーローが表示される。
  *
  * アイテムのリンク（2026-12-16変更）:
  *   各アイテムの keyword から、Amazon・楽天・Yahoo!ショッピングの
@@ -51,6 +54,7 @@ function mallLinks(keyword) {
 const categories = [
   {
     id: 'light',
+    en: 'Light',
     title: '光',
     lead: '室内のアガベは、まず光。スポットで当てて、株ごとに距離を調整しています。',
     items: [
@@ -76,6 +80,7 @@ const categories = [
   },
   {
     id: 'wind',
+    en: 'Wind',
     title: '風',
     lead: '蒸れと病気の予防に、棚の中の空気を止めないこと。',
     items: [
@@ -95,6 +100,7 @@ const categories = [
   },
   {
     id: 'climate',
+    en: 'Climate',
     title: '温度・湿度',
     lead: '感覚ではなく数字で見る。置き場所は株と同じ高さが基本です。',
     items: [
@@ -108,6 +114,7 @@ const categories = [
   },
   {
     id: 'shelf',
+    en: 'Shelf',
     title: '棚・鉢・トレー',
     lead: '黒で統一すると、株の色と鋸歯が一番きれいに見えます。',
     items: [
@@ -132,6 +139,15 @@ const categories = [
     ],
   },
 ];
+
+// 通し番号（01–09）を付ける
+let counter = 0;
+for (const cat of categories) {
+  for (const item of cat.items) {
+    counter += 1;
+    item.no = String(counter).padStart(2, '0');
+  }
+}
 ---
 
 <!doctype html>
@@ -160,54 +176,73 @@ const categories = [
   </script>
 </head>
 <body class="dg-body">
-  <main class="dg-main">
-    <header class="dg-head">
-      <p class="dg-eyebrow">AGAVEST</p>
-      <h1 class="dg-title">植物棚の道具箱</h1>
+  <!-- ヒーロー: 棚全景写真（public/images/dougubako-hero.jpg）を置いたら heroImage を設定。それまではCSSスポットライト -->
+  <header class="dg-hero">
+    {heroImage && (
+      <img class="dg-hero-img" src={heroImage} alt="育成ライトに照らされたアガベ棚" loading="eager" />
+    )}
+    <div class="dg-hero-inner">
+      <p class="dg-eyebrow">AGAVEST &mdash; Plant Shelf Tools</p>
+      <h1 class="dg-title">植物棚の<br />道具箱</h1>
+      <p class="dg-subtitle">この棚、まるごと真似できる。</p>
       <p class="dg-lead">
         アガベ棚で実際に使っているアイテムを、全部並べました。<br />
         光・風・温度・棚。室内で育てるのに、結局これが残りました。
       </p>
-      <p class="dg-pr">
-        このページにはアフィリエイトリンク（PR）が含まれます。<br />
-        Amazonのアソシエイトとして、AGAVESTは適格販売により収入を得ています。
-        各アイテムのリンク先は、各モールの検索結果です。
-      </p>
-    </header>
-
-    <!-- ヒーロー写真プレースホルダー: 棚全景写真（public/images/dougubako-hero.jpg）を置いたら heroImage を設定 -->
-    <div class="dg-hero">
-      {heroImage ? (
-        <img src={heroImage} alt="育成ライトに照らされたアガベ棚" loading="eager" />
-      ) : (
-        <p class="dg-hero-placeholder">棚の写真は準備中です</p>
-      )}
+      <ul class="dg-meta">
+        <li><span>09</span> Items</li>
+        <li><span>04</span> Categories</li>
+        <li><span>@aga.vest</span> Shelf</li>
+      </ul>
     </div>
+  </header>
 
+  <nav class="dg-nav" aria-label="カテゴリ">
     {categories.map((cat) => (
+      <a href={`#${cat.id}`}><span>{cat.en}</span>{cat.title}</a>
+    ))}
+  </nav>
+
+  <main class="dg-main">
+    <p class="dg-pr">
+      このページにはアフィリエイトリンク（PR）が含まれます。
+      Amazonのアソシエイトとして、AGAVESTは適格販売により収入を得ています。
+      各アイテムのリンク先は、各モールの検索結果です。
+    </p>
+
+    {categories.map((cat, ci) => (
       <section class="dg-section" id={cat.id}>
-        <h2 class="dg-section-title">{cat.title}</h2>
-        <p class="dg-section-lead">{cat.lead}</p>
+        <div class="dg-section-head">
+          <p class="dg-section-en">{String(ci + 1).padStart(2, '0')} &mdash; {cat.en}</p>
+          <h2 class="dg-section-title">{cat.title}</h2>
+          <p class="dg-section-lead">{cat.lead}</p>
+        </div>
         <ul class="dg-items">
           {cat.items.map((item) => (
             <li class="dg-item">
-              <h3 class="dg-item-name">{item.name}</h3>
-              <p class="dg-item-desc">{item.desc}</p>
-              {item.link ? (
-                <a class="dg-item-link" href={item.link} target="_blank" rel="nofollow sponsored noopener">
-                  商品を見る
-                </a>
-              ) : item.keyword ? (
-                <div class="dg-item-links">
-                  {mallLinks(item.keyword).map((mall) => (
-                    <a class="dg-item-link" href={mall.href} target="_blank" rel="nofollow sponsored noopener">
-                      {mall.label}
+              <p class="dg-item-no">{item.no}</p>
+              <div class="dg-item-body">
+                <h3 class="dg-item-name">{item.name}</h3>
+                <p class="dg-item-desc">{item.desc}</p>
+                {item.keyword && <p class="dg-item-keyword">検索キーワード：{item.keyword}</p>}
+                {item.link ? (
+                  <div class="dg-item-links">
+                    <a class="dg-item-link" href={item.link} target="_blank" rel="nofollow sponsored noopener">
+                      商品を見る
                     </a>
-                  ))}
-                </div>
-              ) : (
-                <p class="dg-item-pending">型番・リンク準備中</p>
-              )}
+                  </div>
+                ) : item.keyword ? (
+                  <div class="dg-item-links">
+                    {mallLinks(item.keyword).map((mall) => (
+                      <a class="dg-item-link" href={mall.href} target="_blank" rel="nofollow sponsored noopener">
+                        {mall.label}
+                      </a>
+                    ))}
+                  </div>
+                ) : (
+                  <p class="dg-item-pending">型番・リンク準備中</p>
+                )}
+              </div>
             </li>
           ))}
         </ul>
@@ -215,143 +250,343 @@ const categories = [
     ))}
 
     <footer class="dg-foot">
+      <p class="dg-foot-big">あなたの棚は、<br />どうしてますか？</p>
       <p>
         棚の様子や育成の話は Instagram
         <a href="https://www.instagram.com/aga.vest/" target="_blank" rel="noopener noreferrer">@aga.vest</a>
         で発信しています。
       </p>
       <p><a href="/">PelicanWorks トップへ戻る</a></p>
+      <p class="dg-foot-pr">
+        このページにはアフィリエイトリンク（PR）が含まれます。
+        Amazonのアソシエイトとして、AGAVESTは適格販売により収入を得ています。
+        各アイテムのリンク先は、各モールの検索結果です。
+      </p>
     </footer>
   </main>
 
   <style>
+    :root {
+      --dg-bg: #0a0b0a;
+      --dg-panel: #12140f;
+      --dg-line: #262a22;
+      --dg-text: #f2efe6;
+      --dg-sub: #b9bcae;
+      --dg-faint: #8a8d80;
+      --dg-accent: #c8a24a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     .dg-body {
       margin: 0;
-      background: #0c0d0c;
-      color: #e8eae6;
-      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
-      line-height: 1.7;
+      background: var(--dg-bg);
+      color: var(--dg-text);
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
     }
-    .dg-main {
-      max-width: 720px;
+
+    /* ---------- Hero: CSS spotlight shelf ---------- */
+    .dg-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 88px 24px 72px;
+      background:
+        radial-gradient(ellipse 420px 300px at 22% 88%, rgba(255, 214, 140, 0.20), transparent 65%),
+        radial-gradient(ellipse 380px 280px at 55% 92%, rgba(255, 205, 120, 0.16), transparent 65%),
+        radial-gradient(ellipse 340px 260px at 84% 88%, rgba(255, 214, 140, 0.13), transparent 65%),
+        radial-gradient(ellipse 900px 500px at 50% -10%, rgba(200, 162, 74, 0.10), transparent 60%),
+        linear-gradient(180deg, #050605 0%, #0a0b0a 78%, #0d0f0b 100%);
+    }
+    /* shelf lines + light cones */
+    .dg-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        conic-gradient(from 180deg at 22% 0%, transparent 0deg, rgba(255, 220, 160, 0.07) 14deg, transparent 30deg),
+        conic-gradient(from 180deg at 55% 0%, transparent 0deg, rgba(255, 220, 160, 0.06) 14deg, transparent 30deg),
+        conic-gradient(from 180deg at 84% 0%, transparent 0deg, rgba(255, 220, 160, 0.05) 14deg, transparent 30deg),
+        repeating-linear-gradient(180deg, transparent 0 118px, rgba(242, 239, 230, 0.055) 118px 119px, transparent 119px 238px);
+      pointer-events: none;
+    }
+    .dg-hero::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 120px;
+      background: linear-gradient(180deg, transparent, var(--dg-bg));
+      pointer-events: none;
+    }
+    .dg-hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.55;
+    }
+    .dg-hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 880px;
       margin: 0 auto;
-      padding: 40px 20px 64px;
     }
     .dg-eyebrow {
-      margin: 0 0 8px;
-      font-size: 12px;
-      letter-spacing: 0.3em;
-      color: #9db38f;
+      margin: 0 0 28px;
+      font-size: 11px;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: var(--dg-accent);
     }
     .dg-title {
-      margin: 0 0 16px;
-      font-size: 32px;
+      margin: 0;
+      font-size: clamp(52px, 13vw, 104px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: 0.04em;
+    }
+    .dg-subtitle {
+      margin: 28px 0 0;
+      font-size: clamp(17px, 4.6vw, 22px);
       font-weight: 700;
-      line-height: 1.3;
+      letter-spacing: 0.14em;
+      color: var(--dg-accent);
     }
     .dg-lead {
-      margin: 0 0 20px;
+      margin: 20px 0 0;
       font-size: 15px;
-      color: #c9cdc5;
+      color: var(--dg-sub);
+      max-width: 34em;
+    }
+    .dg-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      list-style: none;
+      margin: 44px 0 0;
+      padding: 20px 0 0;
+      border-top: 1px solid var(--dg-line);
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--dg-faint);
+    }
+    .dg-meta li { padding-right: 28px; margin-right: 28px; border-right: 1px solid var(--dg-line); }
+    .dg-meta li:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+    .dg-meta span {
+      display: block;
+      font-size: 26px;
+      letter-spacing: 0.06em;
+      color: var(--dg-text);
+      font-weight: 700;
+      line-height: 1.3;
+      text-transform: none;
+    }
+
+    /* ---------- Sticky category nav ---------- */
+    .dg-nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 12px;
+      background: rgba(10, 11, 10, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--dg-line);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .dg-nav::-webkit-scrollbar { display: none; }
+    .dg-nav a {
+      flex: 0 0 auto;
+      padding: 7px 16px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: var(--dg-sub);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .dg-nav a span {
+      margin-right: 8px;
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--dg-accent);
+    }
+    .dg-nav a:hover, .dg-nav a:focus-visible {
+      color: var(--dg-text);
+      border-color: var(--dg-line);
+    }
+
+    /* ---------- Main ---------- */
+    .dg-main {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
     }
     .dg-pr {
       margin: 0;
-      padding: 12px 16px;
-      border: 1px solid #33382f;
-      border-radius: 8px;
-      background: #141613;
+      padding: 14px 18px;
+      border: 1px solid var(--dg-line);
+      border-radius: 4px;
+      background: var(--dg-panel);
       font-size: 12px;
-      color: #a9aea3;
+      line-height: 1.9;
+      color: var(--dg-faint);
     }
-    .dg-hero {
-      margin: 32px 0 8px;
-      border: 1px dashed #3a4036;
-      border-radius: 12px;
-      min-height: 240px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      background: #101210;
-    }
-    .dg-hero img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    .dg-hero-placeholder {
-      margin: 0;
-      font-size: 13px;
-      color: #7d8378;
-    }
+
     .dg-section {
-      margin-top: 48px;
+      margin-top: 96px;
+      scroll-margin-top: 76px;
+    }
+    .dg-section-head {
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--dg-text);
+    }
+    .dg-section-en {
+      margin: 0 0 10px;
+      font-size: 11px;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: var(--dg-accent);
     }
     .dg-section-title {
-      margin: 0 0 4px;
-      font-size: 22px;
-      font-weight: 700;
-      border-left: 4px solid #9db38f;
-      padding-left: 12px;
-      line-height: 1.4;
+      margin: 0;
+      font-size: clamp(34px, 8vw, 48px);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: 0.06em;
     }
     .dg-section-lead {
-      margin: 0 0 20px;
-      font-size: 14px;
-      color: #a9aea3;
+      margin: 16px 0 0;
+      font-size: 15px;
+      color: var(--dg-sub);
+      max-width: 36em;
     }
+
     .dg-items {
       list-style: none;
       margin: 0;
       padding: 0;
-      display: grid;
-      gap: 16px;
     }
     .dg-item {
-      padding: 20px;
-      border: 1px solid #262a24;
-      border-radius: 12px;
-      background: #131512;
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 8px 20px;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--dg-line);
+    }
+    .dg-item-no {
+      margin: 4px 0 0;
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--dg-accent);
     }
     .dg-item-name {
-      margin: 0 0 8px;
-      font-size: 17px;
-      font-weight: 700;
+      margin: 0;
+      font-size: clamp(19px, 5vw, 23px);
+      font-weight: 800;
+      line-height: 1.45;
+      letter-spacing: 0.03em;
     }
     .dg-item-desc {
-      margin: 0 0 12px;
-      font-size: 14px;
-      color: #c9cdc5;
+      margin: 10px 0 0;
+      font-size: 15px;
+      color: var(--dg-sub);
+      max-width: 38em;
+    }
+    .dg-item-keyword {
+      margin: 12px 0 0;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--dg-faint);
     }
     .dg-item-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
+      margin-top: 20px;
     }
     .dg-item-link {
       display: inline-block;
-      padding: 8px 16px;
+      padding: 10px 22px;
+      border: 1px solid #4a4d42;
       border-radius: 999px;
-      background: #9db38f;
-      color: #101210;
-      font-size: 14px;
+      color: var(--dg-text);
+      font-size: 13px;
       font-weight: 700;
+      letter-spacing: 0.06em;
       text-decoration: none;
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .dg-item-link:hover, .dg-item-link:focus-visible {
+      background: var(--dg-accent);
+      border-color: var(--dg-accent);
+      color: #141005;
+      transform: translateY(-1px);
     }
     .dg-item-pending {
-      margin: 0;
+      margin: 16px 0 0;
       font-size: 13px;
-      color: #7d8378;
+      color: var(--dg-faint);
     }
+
+    /* ---------- Footer ---------- */
     .dg-foot {
-      margin-top: 64px;
-      padding-top: 24px;
-      border-top: 1px solid #262a24;
+      margin-top: 120px;
+      padding-top: 56px;
+      border-top: 1px solid var(--dg-text);
       font-size: 14px;
-      color: #a9aea3;
+      color: var(--dg-sub);
     }
-    .dg-foot a {
-      color: #b7cba6;
+    .dg-foot-big {
+      margin: 0 0 28px;
+      font-size: clamp(28px, 7vw, 40px);
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: 0.05em;
+      color: var(--dg-text);
+    }
+    .dg-foot a { color: var(--dg-accent); }
+    .dg-foot-pr {
+      margin-top: 40px;
+      font-size: 11px;
+      line-height: 1.9;
+      color: var(--dg-faint);
+    }
+
+    /* ---------- Motion ---------- */
+    @media (prefers-reduced-motion: no-preference) {
+      .dg-hero-inner > * { animation: dg-rise 0.9s cubic-bezier(0.2, 0.6, 0.2, 1) both; }
+      .dg-hero-inner > *:nth-child(2) { animation-delay: 0.08s; }
+      .dg-hero-inner > *:nth-child(3) { animation-delay: 0.16s; }
+      .dg-hero-inner > *:nth-child(4) { animation-delay: 0.24s; }
+      .dg-hero-inner > *:nth-child(5) { animation-delay: 0.32s; }
+      @keyframes dg-rise {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    @media (max-width: 560px) {
+      .dg-hero { padding: 64px 20px 56px; }
+      .dg-main { padding: 32px 20px 64px; }
+      .dg-item { grid-template-columns: 48px 1fr; gap: 6px 14px; padding: 30px 0; }
+      .dg-item-no { font-size: 22px; }
+      .dg-section { margin-top: 72px; }
+      .dg-meta li { padding-right: 18px; margin-right: 18px; }
     }
   </style>
 </body>
