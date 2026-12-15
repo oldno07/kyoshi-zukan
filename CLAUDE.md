@@ -58,6 +58,7 @@
 /zukan/[slug]/         ← 各生物ページ（旧 /creatures/[slug]/ から移行、301リダイレクトあり）
 /zukan/about/          ← 世界観ページ
 /zukan/news/           ← NEWS
+/dougubako/            ← 植物棚の道具箱（AGAVESTの棚アイテム紹介。アフィリエイト/PR表記あり。2026-12-16追加）
 /labo                  ← 研究所（実体は astro-src/public/labo.html。Cloudflareのclean URL挙動で
                           `.html` なしで配信。canonical / og:url / og:image / twitter:image も
                           `/labo` に統一済み。旧 /land.html からは301リダイレクトあり）
