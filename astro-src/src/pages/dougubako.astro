@@ -9,11 +9,44 @@
  *   下の heroImage に "/images/dougubako-hero.jpg" を書く。
  *   null の間はプレースホルダーが表示される。
  *
- * アイテムの型番・リンク:
- *   各アイテムの link が null の間は「型番・リンク準備中」と表示される。
- *   商品名・型番を確認してから、name と link を埋めること。
+ * アイテムのリンク（2026-12-16変更）:
+ *   各アイテムの keyword から、Amazon・楽天・Yahoo!ショッピングの
+ *   アフィリエイト検索リンクを自動生成する。アイテム追加は keyword を
+ *   1行足すだけ。特定商品へ直接飛ばしたい場合は link にURLを書くと
+ *   そちらが優先され、ボタンは「商品を見る」1つになる。
+ *   リンク先は各モールの検索結果であり、特定商品の紹介ではない。
  */
 const heroImage = null;
+
+// アフィリエイトID（公開リンクに含まれるID。2026-12-16本人の申告で登録済み）
+const AMAZON_TAG = 'onamzoldno07-22';
+const RAKUTEN_AFFILIATE_ID = '5af8d5d7.9de7381e.5af8d5d8.52502634';
+const YAHOO_SID = '3353604';
+const YAHOO_PID = '892776942';
+
+// keyword から3モールの検索リンクを生成する
+function mallLinks(keyword) {
+  const kw = encodeURIComponent(keyword);
+  return [
+    {
+      label: 'Amazonで探す',
+      href: `https://www.amazon.co.jp/s?k=${kw}&tag=${AMAZON_TAG}`,
+    },
+    {
+      label: '楽天で探す',
+      href:
+        `https://hb.afl.rakuten.co.jp/ichiba/${RAKUTEN_AFFILIATE_ID}/?pc=` +
+        encodeURIComponent(`https://search.rakuten.co.jp/search/mall/${kw}/`) +
+        '&link_type=hybrid_url',
+    },
+    {
+      label: 'Yahoo!で探す',
+      href:
+        `https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=${YAHOO_SID}&pid=${YAHOO_PID}&vc_url=` +
+        encodeURIComponent(`https://shopping.yahoo.co.jp/search?p=${kw}`),
+    },
+  ];
+}
 
 const categories = [
   {
@@ -23,16 +56,19 @@ const categories = [
     items: [
       {
         name: 'スポット型育成ライト',
+        keyword: '植物育成ライト スポット',
         desc: '黒いシェードのスポットライトを複数台。株の真上から当てて、徒長を防ぎます。',
         link: null,
       },
       {
         name: 'ライト用吊り下げバー',
+        keyword: 'ダクトレール ライトバー 植物',
         desc: 'ライトを並べて吊るすためのバー。棚の幅に合わせて高さを変えられます。',
         link: null,
       },
       {
         name: 'パネルライト（下段用）',
+        keyword: '植物育成ライト パネル',
         desc: '棚の下段はスポットが届きにくいので、薄型のパネルライトで面で照らしています。',
         link: null,
       },
@@ -45,11 +81,13 @@ const categories = [
     items: [
       {
         name: 'クリップファン／小型サーキュレーター',
+        keyword: 'クリップファン 植物 棚',
         desc: '上段と中段に設置。株に直接強く当てず、棚全体にゆるく風を通します。',
         link: null,
       },
       {
         name: '側面ファン',
+        keyword: 'PCファン USB 静音',
         desc: '棚の側面から空気を送る小型ファン。奥の株の蒸れ対策です。',
         link: null,
       },
@@ -62,6 +100,7 @@ const categories = [
     items: [
       {
         name: '温湿度計',
+        keyword: '温湿度計 デジタル',
         desc: '棚の中段に常設。撮影時は26℃台・湿度55%前後でした。',
         link: null,
       },
@@ -74,16 +113,19 @@ const categories = [
     items: [
       {
         name: '黒メッシュ棚板のラック',
+        keyword: 'スチールラック メッシュ棚板 黒',
         desc: '水が抜けて風も通るメッシュ棚板。室内棚の土台です。',
         link: null,
       },
       {
         name: '黒鉢・プレステラ系の鉢',
+        keyword: 'プレステラ 鉢 黒',
         desc: '株の大きさに合わせて使い分け。黒鉢は棚全体の見た目も締まります。',
         link: null,
       },
       {
         name: '育苗トレー',
+        keyword: '育苗トレー',
         desc: '小さい株をまとめて並べるのに便利。水やりの移動も一度で済みます。',
         link: null,
       },
@@ -129,6 +171,7 @@ const categories = [
       <p class="dg-pr">
         このページにはアフィリエイトリンク（PR）が含まれます。<br />
         Amazonのアソシエイトとして、AGAVESTは適格販売により収入を得ています。
+        各アイテムのリンク先は、各モールの検索結果です。
       </p>
     </header>
 
@@ -151,9 +194,17 @@ const categories = [
               <h3 class="dg-item-name">{item.name}</h3>
               <p class="dg-item-desc">{item.desc}</p>
               {item.link ? (
-                <a class="dg-item-link" href={item.link} target="_blank" rel="noopener noreferrer sponsored">
+                <a class="dg-item-link" href={item.link} target="_blank" rel="nofollow sponsored noopener">
                   商品を見る
                 </a>
+              ) : item.keyword ? (
+                <div class="dg-item-links">
+                  {mallLinks(item.keyword).map((mall) => (
+                    <a class="dg-item-link" href={mall.href} target="_blank" rel="nofollow sponsored noopener">
+                      {mall.label}
+                    </a>
+                  ))}
+                </div>
               ) : (
                 <p class="dg-item-pending">型番・リンク準備中</p>
               )}
@@ -272,9 +323,14 @@ const categories = [
       font-size: 14px;
       color: #c9cdc5;
     }
+    .dg-item-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
     .dg-item-link {
       display: inline-block;
-      padding: 8px 20px;
+      padding: 8px 16px;
       border-radius: 999px;
       background: #9db38f;
       color: #101210;
