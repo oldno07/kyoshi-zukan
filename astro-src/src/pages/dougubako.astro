@@ -1,0 +1,302 @@
+---
+/*
+ * 植物棚の道具箱（/dougubako/）
+ * AGAVEST（@aga.vest）の植物棚で実際に使っているアイテムの紹介ページ。
+ * 鋸歯生物研究所・図鑑とは温度を分けた実用品ページ（2026-12-16追加）。
+ *
+ * ヒーロー写真の入れ方（未実施）:
+ *   棚全景写真を astro-src/public/images/dougubako-hero.jpg に置き、
+ *   下の heroImage に "/images/dougubako-hero.jpg" を書く。
+ *   null の間はプレースホルダーが表示される。
+ *
+ * アイテムの型番・リンク:
+ *   各アイテムの link が null の間は「型番・リンク準備中」と表示される。
+ *   商品名・型番を確認してから、name と link を埋めること。
+ */
+const heroImage = null;
+
+const categories = [
+  {
+    id: 'light',
+    title: '光',
+    lead: '室内のアガベは、まず光。スポットで当てて、株ごとに距離を調整しています。',
+    items: [
+      {
+        name: 'スポット型育成ライト',
+        desc: '黒いシェードのスポットライトを複数台。株の真上から当てて、徒長を防ぎます。',
+        link: null,
+      },
+      {
+        name: 'ライト用吊り下げバー',
+        desc: 'ライトを並べて吊るすためのバー。棚の幅に合わせて高さを変えられます。',
+        link: null,
+      },
+      {
+        name: 'パネルライト（下段用）',
+        desc: '棚の下段はスポットが届きにくいので、薄型のパネルライトで面で照らしています。',
+        link: null,
+      },
+    ],
+  },
+  {
+    id: 'wind',
+    title: '風',
+    lead: '蒸れと病気の予防に、棚の中の空気を止めないこと。',
+    items: [
+      {
+        name: 'クリップファン／小型サーキュレーター',
+        desc: '上段と中段に設置。株に直接強く当てず、棚全体にゆるく風を通します。',
+        link: null,
+      },
+      {
+        name: '側面ファン',
+        desc: '棚の側面から空気を送る小型ファン。奥の株の蒸れ対策です。',
+        link: null,
+      },
+    ],
+  },
+  {
+    id: 'climate',
+    title: '温度・湿度',
+    lead: '感覚ではなく数字で見る。置き場所は株と同じ高さが基本です。',
+    items: [
+      {
+        name: '温湿度計',
+        desc: '棚の中段に常設。撮影時は26℃台・湿度55%前後でした。',
+        link: null,
+      },
+    ],
+  },
+  {
+    id: 'shelf',
+    title: '棚・鉢・トレー',
+    lead: '黒で統一すると、株の色と鋸歯が一番きれいに見えます。',
+    items: [
+      {
+        name: '黒メッシュ棚板のラック',
+        desc: '水が抜けて風も通るメッシュ棚板。室内棚の土台です。',
+        link: null,
+      },
+      {
+        name: '黒鉢・プレステラ系の鉢',
+        desc: '株の大きさに合わせて使い分け。黒鉢は棚全体の見た目も締まります。',
+        link: null,
+      },
+      {
+        name: '育苗トレー',
+        desc: '小さい株をまとめて並べるのに便利。水やりの移動も一度で済みます。',
+        link: null,
+      },
+    ],
+  },
+];
+---
+
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>植物棚の道具箱 | AGAVEST</title>
+  <meta name="description" content="アガベ棚で実際に使っている道具の紹介。光・風・温度湿度・棚まわりをまとめました。" />
+  <link rel="canonical" href="https://pelicanworks.site/dougubako/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="植物棚の道具箱 | AGAVEST" />
+  <meta property="og:description" content="アガベ棚で実際に使っている道具の紹介。光・風・温度湿度・棚まわりをまとめました。" />
+  <meta property="og:url" content="https://pelicanworks.site/dougubako/" />
+  <meta property="og:site_name" content="PelicanWorks" />
+  <meta name="twitter:card" content="summary" />
+
+  <!-- GA4 (ハブページと共通) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9MRML3BZ6M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9MRML3BZ6M');
+  </script>
+</head>
+<body class="dg-body">
+  <main class="dg-main">
+    <header class="dg-head">
+      <p class="dg-eyebrow">AGAVEST</p>
+      <h1 class="dg-title">植物棚の道具箱</h1>
+      <p class="dg-lead">
+        アガベ棚で実際に使っているアイテムを、全部並べました。<br />
+        光・風・温度・棚。室内で育てるのに、結局これが残りました。
+      </p>
+      <p class="dg-pr">
+        このページにはアフィリエイトリンク（PR）が含まれます。<br />
+        Amazonのアソシエイトとして、AGAVESTは適格販売により収入を得ています。
+      </p>
+    </header>
+
+    <!-- ヒーロー写真プレースホルダー: 棚全景写真（public/images/dougubako-hero.jpg）を置いたら heroImage を設定 -->
+    <div class="dg-hero">
+      {heroImage ? (
+        <img src={heroImage} alt="育成ライトに照らされたアガベ棚" loading="eager" />
+      ) : (
+        <p class="dg-hero-placeholder">棚の写真は準備中です</p>
+      )}
+    </div>
+
+    {categories.map((cat) => (
+      <section class="dg-section" id={cat.id}>
+        <h2 class="dg-section-title">{cat.title}</h2>
+        <p class="dg-section-lead">{cat.lead}</p>
+        <ul class="dg-items">
+          {cat.items.map((item) => (
+            <li class="dg-item">
+              <h3 class="dg-item-name">{item.name}</h3>
+              <p class="dg-item-desc">{item.desc}</p>
+              {item.link ? (
+                <a class="dg-item-link" href={item.link} target="_blank" rel="noopener noreferrer sponsored">
+                  商品を見る
+                </a>
+              ) : (
+                <p class="dg-item-pending">型番・リンク準備中</p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <footer class="dg-foot">
+      <p>
+        棚の様子や育成の話は Instagram
+        <a href="https://www.instagram.com/aga.vest/" target="_blank" rel="noopener noreferrer">@aga.vest</a>
+        で発信しています。
+      </p>
+      <p><a href="/">PelicanWorks トップへ戻る</a></p>
+    </footer>
+  </main>
+
+  <style>
+    .dg-body {
+      margin: 0;
+      background: #0c0d0c;
+      color: #e8eae6;
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      line-height: 1.7;
+    }
+    .dg-main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    .dg-eyebrow {
+      margin: 0 0 8px;
+      font-size: 12px;
+      letter-spacing: 0.3em;
+      color: #9db38f;
+    }
+    .dg-title {
+      margin: 0 0 16px;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .dg-lead {
+      margin: 0 0 20px;
+      font-size: 15px;
+      color: #c9cdc5;
+    }
+    .dg-pr {
+      margin: 0;
+      padding: 12px 16px;
+      border: 1px solid #33382f;
+      border-radius: 8px;
+      background: #141613;
+      font-size: 12px;
+      color: #a9aea3;
+    }
+    .dg-hero {
+      margin: 32px 0 8px;
+      border: 1px dashed #3a4036;
+      border-radius: 12px;
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #101210;
+    }
+    .dg-hero img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .dg-hero-placeholder {
+      margin: 0;
+      font-size: 13px;
+      color: #7d8378;
+    }
+    .dg-section {
+      margin-top: 48px;
+    }
+    .dg-section-title {
+      margin: 0 0 4px;
+      font-size: 22px;
+      font-weight: 700;
+      border-left: 4px solid #9db38f;
+      padding-left: 12px;
+      line-height: 1.4;
+    }
+    .dg-section-lead {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: #a9aea3;
+    }
+    .dg-items {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 16px;
+    }
+    .dg-item {
+      padding: 20px;
+      border: 1px solid #262a24;
+      border-radius: 12px;
+      background: #131512;
+    }
+    .dg-item-name {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .dg-item-desc {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: #c9cdc5;
+    }
+    .dg-item-link {
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: #9db38f;
+      color: #101210;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .dg-item-pending {
+      margin: 0;
+      font-size: 13px;
+      color: #7d8378;
+    }
+    .dg-foot {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid #262a24;
+      font-size: 14px;
+      color: #a9aea3;
+    }
+    .dg-foot a {
+      color: #b7cba6;
+    }
+  </style>
+</body>
+</html>
