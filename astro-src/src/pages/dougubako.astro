@@ -27,6 +27,8 @@
  * BARREL ROKI-350追加（2026-12-16）: 中段（2段目）に3枚並べて使用。
  *   価格は公式（barrel-gl.com）¥24,990（1枚分）を合計に含める。ASIN未確認のため
  *   Amazon等は商品名検索リンク＋公式リンク。写真なし。
+ * 内容充実（2026-12-16）: 設定値（照射12時間・28℃・湿度60%）・各道具3行・FAQ・予算別セット追加。
+ *   KEYNICEは上段KN-818／中段KN-618に分割、SwitchBotスマートサーキュレーター追加（価格未確認は未表示）。
  * UI改善（2026-12-16）: デザインは維持し使い勝手を改善。Amazonを主ボタン1つに、
  *   他モールは小さな副ボタン行へ。カードは写真左・情報右の横型に圧縮し、
  *   ヒーローと見方を短くして商品へ早く到達できるようにした。内容・リンクは不変。
@@ -89,12 +91,12 @@ const categories = [
     lead: 'スポットライトで株ごとに光を当てる段。ダクトレールにライトとファンを吊るしています。',
     role: 'あなたの棚では、株ごとに光の強さを変えたい場所です。',
     items: [
-      { no: '01', name: 'HaruDesign 植物育成ライト GL-A 6K 白色光 ブラック', asin: 'B0CF8C5FNT', price: '¥3,173', desc: '棚の主役ライト。株の真上から当てて徒長を防ぎます。', img: 'gla' },
-      { no: '02', name: 'HaruDesign 植物育成ライト GL-X 6K 白色光 ブラック', asin: 'B0BRNS9YVK', price: '¥4,209', desc: 'GL-Aの上位モデル。大型レンズで光の芯が強い。', img: 'glx' },
-      { no: '03', name: 'HaruDesign 植物育成ライト（GL-A/GL-X）用バンドア', price: '¥1,685', desc: '光の広がりを絞って、狙った株だけに当てる羽根。', img: 'barndoor' },
-      { no: '04', name: 'ダクトレール コンセント0.5m ライティングレール', price: '¥2,480', desc: 'ライトを並べて吊るすレール。位置を自由に動かせます。', img: 'rail' },
-      { no: '05', name: 'Pispoer ダクトレール用ライト E26口金 電球なし 3個セット', asin: 'B0B6WHW734', price: '¥2,099', desc: 'レールに付けるソケット器具。角度調整ができます。', img: 'pispoer' },
-      { no: '06', name: 'KEYNICE 卓上扇風機 クリップ 自動首振り KN-618', asin: 'B07QJF8FGM', price: '¥3,680', desc: '棚に挟んで使うクリップファン。自動首振り付き。', img: 'keynice' },
+      { no: '01', name: 'HaruDesign 植物育成ライト GL-A 6K 白色光 ブラック', asin: 'B0CF8C5FNT', price: '¥3,173', desc: '棚の主役ライト。株の真上から当てて徒長を防ぎます。', img: 'gla', points: ['理由：株ごとに光を当てたい上段用スポット。白色光6Kで株の色が見やすい。', '使ってみて：GL-A×3＋GL-X×2の5灯で棚全体に光が回り、かなり理想の環境に近づいた。', '注意：ソケットとレールが別途必要。'] },
+      { no: '02', name: 'HaruDesign 植物育成ライト GL-X 6K 白色光 ブラック', asin: 'B0BRNS9YVK', price: '¥4,209', desc: 'GL-Aの上位モデル。大型レンズで光の芯が強い。', img: 'glx', points: ['理由：GL-Aより強い光が欲しい株用。', '使ってみて：上段5灯構成の一角。端の株の育ち悪化を防ぐため120cmに拡張した。', '注意：ソケットとレールが別途必要。'] },
+      { no: '03', name: 'HaruDesign 植物育成ライト（GL-A/GL-X）用バンドア', price: '¥1,685', desc: '光の広がりを絞って、狙った株だけに当てる羽根。', img: 'barndoor', points: ['理由：光の広がりを絞って、狙った株だけ照らすため。', '注意：GL-A/GL-X専用。'] },
+      { no: '04', name: 'ダクトレール コンセント0.5m ライティングレール', price: '¥2,480', desc: 'ライトを並べて吊るすレール。位置を自由に動かせます。', img: 'rail', points: ['理由：ライトの位置を株に合わせて動かせるように。', '使ってみて：自作ライティングスタンドにダクトレールを収納する設計。'] },
+      { no: '05', name: 'Pispoer ダクトレール用ライト E26口金 電球なし 3個セット', asin: 'B0B6WHW734', price: '¥2,099', desc: 'レールに付けるソケット器具。角度調整ができます。', img: 'pispoer', points: ['理由：レールにE26ライトを取り付けるため。', '注意：電球なし。'] },
+      { name: 'KEYNICE クリップファン KN-818（上段）', asin: 'B09Z222QGG', desc: '上段は19cm大型ファンのKN-818。風量で選ぶならこれ一択。価格はリンク先で確認してください。', img: 'keynice818', points: ['理由：上段の空気を大きく動かす19cm大型ファン。', '使ってみて：風量で選ぶならこれ一択。'] },
     ],
   },
   {
@@ -102,9 +104,10 @@ const categories = [
     lead: 'パネルライト3枚で面で照らし、薄型ファンで風を通す段。',
     role: 'あなたの棚では、面の光で均一に照らして小さい株を並べる場所です。',
     items: [
-      { name: 'BARREL ROKI-350 100W パネルライト', price: '¥24,990', desc: '2段目に3枚並べて使用。面で照らして段全体に光を届けます。価格は1枚分（公式価格）。', img: 'roki350', official: 'https://barrel-gl.com/products/ba-100w-fl' },
-      { no: '07', name: 'ELUTENG USB 冷却ファン 14cm 2連', price: '¥1,845', desc: '棚の側面からゆるく風を通す薄型ファン。', img: 'eluteng' },
-      { no: '08', name: 'BeGrit 育苗トレー 10枚セット 38×30cm 穴あき5枚＋受け皿5枚', price: '¥3,198', desc: '小さい株を並べるトレー。水やりの移動も一度で済みます。', img: 'begrit' },
+      { name: 'BARREL ROKI-350 100W パネルライト', price: '¥24,990', desc: '2段目に3枚並べて使用。面で照らして段全体に光を届けます。価格は1枚分（公式価格）。', img: 'roki350', official: 'https://barrel-gl.com/products/ba-100w-fl', points: ['理由：中段は面で均一に照らしたいのでパネルを3枚並べた。', '使ってみて：一点だけを強く照らす感じではなく面でしっかり照らしやすく、奥行きのある棚にムラなく回る。調光もしやすい。', '注意：1枚でも高価格。まず1枚からでも可。BARREL公式クーポン「agavest」で10%OFF。'] },
+      { no: '07', name: 'ELUTENG USB 冷却ファン 14cm 2連', price: '¥1,845', desc: '棚の側面からゆるく風を通す薄型ファン。', img: 'eluteng', points: ['理由：14cmファン×2で28cm、奥行き30cm棚にジャストフィット。', '使ってみて：フックで取り付け簡単、風量も十分で片面装備で足りた。', '注意：USB給電（スプリッタと併用）。'] },
+      { name: 'KEYNICE 卓上扇風機 クリップ 自動首振り KN-618（中段）', asin: 'B07QJF8FGM', price: '¥3,680', desc: '2段目はKN-618。棚に挟んで使うクリップファン。自動首振り付き。', img: 'keynice', points: ['理由：中段の空気を動かす。クリップで棚に固定、自動首振り。'] },
+      { no: '08', name: 'BeGrit 育苗トレー 10枚セット 38×30cm 穴あき5枚＋受け皿5枚', price: '¥3,198', desc: '小さい株を並べるトレー。水やりの移動も一度で済みます。', img: 'begrit', points: ['理由：水受けと棚の汚れ防止。38×30cm。', '注意：棚の奥行きと要相談。'] },
     ],
   },
   {
@@ -112,7 +115,7 @@ const categories = [
     lead: 'パネルライトで面で照らす段。',
     role: 'あなたの棚では、下の段まで面で光を届ける場所です。',
     items: [
-      { no: '09', name: 'BRIM PANEL A 植物育成ライト LEDパネル', price: '¥3,789', desc: '棚の下段は面で照らすパネルライト。', img: 'brim' },
+      { no: '09', name: 'BRIM PANEL A 植物育成ライト LEDパネル', price: '¥3,789', desc: '棚の下段は面で照らすパネルライト。', img: 'brim', points: ['理由：下段（子株と休養株エリア）用のパネルライト。'] },
     ],
   },
   {
@@ -120,14 +123,15 @@ const categories = [
     lead: '電源・温湿度・空気の流れは、棚全体で管理しています。',
     role: 'あなたの棚では、照射時間と温湿度を毎日手で管理しなくて済む仕組みです。',
     items: [
-      { no: '10', name: 'TP-Link Tapo スマートWi-Fi電源タップ Tapo P300', asin: 'B0D3HJNZ76', price: '¥5,800', desc: 'コンセント4口を個別にスケジュール制御。照射時間を自動化。', img: 'tapo' },
-      { no: '11', name: '山善 サーキュレーター 静音 10畳 AAS-KW15', asin: 'B07PQVRSP6', price: '¥6,156', desc: '部屋全体の空気を回すサーキュレーター。', img: 'yamazen' },
-      { name: 'SwitchBot 防水温湿度計', asin: 'B0BVLYPYT1', price: '¥1,980', desc: '水がかかっても平気なIP65防水。水やりする棚でも置きっぱなしで計測できます。', img: 'sb_waterproof' },
-      { name: 'SwitchBot ハブ2 スマートリモコン', asin: 'B0BM8VS13P', price: '¥9,980', desc: '温湿度センサー付きハブ。棚の環境を条件に家電を自動化する司令塔。', img: 'sb_hub2' },
-      { name: 'SwitchBot 温湿度計プロ', price: '¥3,480', desc: '大画面で温湿度と快適指数をひと目で確認。棚の前に置く表示器。', img: 'sb_pro' },
-      { name: 'SwitchBot 温湿度計プラス', asin: 'B09PYKJ6CS', price: '¥2,981', desc: '大きめ画面の温湿度計。顔マークで快適さが分かります。', img: 'sb_plus' },
-      { name: 'LUYING USB2.0スプリッタYケーブル 1進2出', price: '¥557', desc: 'USBファンの電源を二股に分けるケーブル。配線の取り回し用。', img: 'luying' },
-      { name: 'TESSAN スマート電源タップ TS-106S-JP', price: '¥3,799', desc: 'スマート3口＋通常3口＋USB3ポート。照射と風の電源をまとめて管理。', img: 'tessan' },
+      { no: '10', name: 'TP-Link Tapo スマートWi-Fi電源タップ Tapo P300', asin: 'B0D3HJNZ76', price: '¥5,800', desc: 'コンセント4口を個別にスケジュール制御。照射時間を自動化。', img: 'tapo', points: ['理由：ライトの点灯時間をアプリで管理するため。スマート電源で照明オンオフが自動。', '注意：Wi-Fi環境が必要。'] },
+      { no: '11', name: '山善 サーキュレーター 静音 10畳 AAS-KW15', asin: 'B07PQVRSP6', price: '¥6,156', desc: '部屋全体の空気を回すサーキュレーター。', img: 'yamazen', points: ['理由：部屋全体の空気を回して棚の環境を安定させる。', '注意：棚の外に置くスペースが必要。'] },
+      { name: 'SwitchBot 防水温湿度計', asin: 'B0BVLYPYT1', price: '¥1,980', desc: '水がかかっても平気なIP65防水。水やりする棚でも置きっぱなしで計測できます。', img: 'sb_waterproof', points: ['理由：棚の中の温湿度を測る。防水で水やり近くでも安心。', '注意：アプリ連携にはハブが要る場合あり。'] },
+      { name: 'SwitchBot ハブ2 スマートリモコン', asin: 'B0BM8VS13P', price: '¥9,980', desc: '温湿度センサー付きハブ。棚の環境を条件に家電を自動化する司令塔。', img: 'sb_hub2', points: ['理由：温湿度計などのデータをまとめて見る・自動化するため。エアコンまで連携できる。', '注意：センサーとセットで使う。'] },
+      { name: 'SwitchBot 温湿度計プロ', price: '¥3,480', desc: '大画面で温湿度と快適指数をひと目で確認。棚の前に置く表示器。', img: 'sb_pro', points: ['理由：大画面で温湿度をひと目で確認する表示器。'] },
+      { name: 'SwitchBot 温湿度計プラス', asin: 'B09PYKJ6CS', price: '¥2,981', desc: '大きめ画面の温湿度計。顔マークで快適さが分かります。', img: 'sb_plus', points: ['理由：棚写真に写っている温湿度計。大きめ画面で見やすい。'] },
+      { name: 'LUYING USB2.0スプリッタYケーブル 1進2出', price: '¥557', desc: 'USBファンの電源を二股に分けるケーブル。配線の取り回し用。', img: 'luying', points: ['理由：USB端子不足の解決。一口で2台のファンを回せる。'] },
+      { name: 'SwitchBot スマートサーキュレーター', desc: '湿度が上がると自動で部屋全体の空気をかき混ぜる。価格はリンク先で確認してください。', img: 'sb_circ', points: ['理由：棚ファン8台でも梅雨前は部屋の空気が重い。湿度連動で自動循環させるため。', '使ってみて：「今日回してない」が減って快適。コードレスで移動が楽、梅雨の部屋干しにも。'] },
+      { name: 'TESSAN スマート電源タップ TS-106S-JP', price: '¥3,799', desc: 'スマート3口＋通常3口＋USB3ポート。照射と風の電源をまとめて管理。', img: 'tessan', points: ['理由：照射と風の電源をまとめて管理。', '注意：Wi-Fi環境が必要。'] },
     ],
   },
 ];
@@ -151,17 +155,22 @@ const yen = (n) => '¥' + n.toLocaleString('ja-JP');
 // まず揃える3点（光・風・温湿度）。既存アイテムへの参照なので価格は自動で追随する
 const starter = [
   { label: '光', item: categories[0].items[0] },
-  { label: '風', item: categories[0].items[5] },
+  { label: '風', item: categories.flatMap((c) => c.items).find((i) => i.img === 'keynice') },
   { label: '温湿度', item: categories[3].items[2] },
 ];
 const starterTotal = starter.reduce((sum, s) => sum + priceValue(s.item), 0);
+// 予算別セット（価格未表示アイテムは合計に含めない）
+const byImg = (img) => categories.flatMap((c) => c.items).find((i) => i.img === img);
+const midSet = [...starter.map((s) => s.item), byImg('rail'), byImg('pispoer'), byImg('brim'), byImg('eluteng'), byImg('begrit')];
+const midTotal = midSet.reduce((sum, i) => sum + priceValue(i), 0);
+const rokiExtra = priceValue(byImg('roki350')) * 2; // 3枚使用の追加2枚分
 
 // 棚写真ホットスポット（●）: 写真内の実物位置の推定座標（%）。本人の訂正前提。
 // img キーでアイテムと対応付け、カード内容は下の一覧から複製する（データ二重持ち回避）。
 const HOTSPOTS = [
   { img: 'rail', x: 50, y: 13.5, label: 'ダクトレール', dir: 'r' },
   { img: 'gla', x: 13, y: 31, label: 'ライト', dir: 'r' },
-  { img: 'keynice', x: 30, y: 27, label: 'ファン', dir: 'l' },
+  { img: 'keynice818', x: 30, y: 27, label: 'ファン', dir: 'l' },
   { img: 'glx', x: 50, y: 33, label: 'ライト', dir: 'r' },
   { img: 'barndoor', x: 60, y: 40, label: 'バンドア', dir: 'r' },
   { img: 'pispoer', x: 68, y: 21, label: 'ソケット', dir: 'r' },
@@ -275,6 +284,30 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
       Amazonのリンクは実際に使っている商品ページへ、楽天・Yahoo!・メルカリは商品名の検索結果へ飛びます。価格は2026年12月16日時点の表示です。
     </p>
 
+    <section class="dg-glass dg-settings" aria-label="この棚の設定値">
+      <h2 class="dg-shelf-title">この棚の設定値</h2>
+      <p class="dg-shelf-lead">棚は1200×300mm・3段（上段ハニカムメッシュ、中下段オーク材、カラーアングルフレーム）。真似するなら、まずこの数字から。</p>
+      <ul class="dg-setting-chips">
+        <li><span>照射時間</span><strong>12時間</strong></li>
+        <li><span>温度</span><strong>28℃</strong></li>
+        <li><span>湿度</span><strong>60%</strong></li>
+        <li><span>光量の目安</span><strong>PPFD 300〜600</strong></li>
+      </ul>
+      <p class="dg-setting-note">アガベには最低でもPPFD300〜600μmol/m²/s程度の光が必要という目安で運用しています。計測はスマホアプリPHOTONEで十分です。</p>
+    </section>
+
+    <section class="dg-glass dg-diy" aria-label="棚自体はDIY">
+      <h2 class="dg-shelf-title">棚自体はDIYです</h2>
+      <p class="dg-shelf-lead">既製品のラックではなく、機材の配置まで先に決めて作った棚です。寸法は1200×300mm・3段。</p>
+      <ul class="dg-diy-list">
+        <li><strong>フレーム</strong><span>カラーアングル。加工不要で頑丈、ホームセンターで入手できます。</span></li>
+        <li><strong>上段</strong><span>ハニカムメッシュ（ABS樹脂、車用グリル素材を転用）。ハサミで切れて、軽くて頑丈。</span></li>
+        <li><strong>中段・下段</strong><span>1×4材オーク、防水塗装。</span></li>
+        <li><strong>設計の考え方</strong><span>設計段階で「どのアイテムをどこにつけるか」まで考えて機材を組み込む。サーキュレーターの「扇風機を外付けしている感」を避けるため、奥行き30cmにジャストフィットする機材を選んでいます。</span></li>
+      </ul>
+      <p class="dg-setting-note">真似するなら、棚の寸法を先に決めるより「置きたい機材が奥行きに収まるか」から逆算するのがポイントです。材料はホームセンターで揃うもの中心で、特定商品へのリンクは付けていません。</p>
+    </section>
+
     <section class="dg-glass dg-shelf" aria-label="棚の見取り図">
       <h2 class="dg-shelf-title">あなたの棚に置くと、こうなります</h2>
       <p class="dg-shelf-lead">段をタップすると、その段の道具へ移動します。</p>
@@ -304,6 +337,10 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
           ))}
         </ul>
         <p class="dg-starter-total">3点合計の目安 <strong>{yen(starterTotal)}</strong><span>価格は2026年12月16日時点</span></p>
+        <ul class="dg-budget-list">
+          <li><strong>中級セット {yen(midTotal)}</strong><span>まず3点＋ダクトレール＋ソケット＋下段パネル＋薄型ファン＋育苗トレー。上段スポットから下段まで揃います。</span></li>
+          <li><strong>本気セット {yen(grandTotal)}〜</strong><span>全{totalItems}点（各1点分）。ROKI-350を3枚にすると{yen(grandTotal + rokiExtra)}。価格未表示の2点は含みません。</span></li>
+        </ul>
       </div>
     </section>
 
@@ -345,6 +382,11 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
                   </div>
                   <h3 class="dg-item-name">{item.name}</h3>
                   <p class="dg-item-desc">{item.desc}</p>
+                  {item.points && (
+                    <ul class="dg-item-points">
+                      {item.points.map((pt) => <li>{pt}</li>)}
+                    </ul>
+                  )}
                 </div>
               </div>
               <div class="dg-item-links">
@@ -364,6 +406,15 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
         </ul>
       </section>
     ))}
+
+    <section class="dg-glass dg-faq" aria-label="よくある質問">
+      <h2 class="dg-shelf-title">よくある質問</h2>
+      <details><summary>電気代はどれくらい？</summary><p>一番大きいのは中段のROKI-350（100W×3枚）。照射12時間で1日3.6kWh、1kWh約31円換算で月約3,400円が目安です（概算）。スポットライトやファンはこれより小さい消費です。</p></details>
+      <details><summary>初心者は何から揃える？</summary><p>まず光・風・温湿度の3点から。残りは棚が育ってから足せます。上の「まず揃えるなら、この3点から」を見てください。</p></details>
+      <details><summary>光量はどう測る？</summary><p>PPFD計測器は高いので、スマホアプリPHOTONE（インカメにコピー用紙を貼る方式）で測っています。自宅でLEDの光量を把握するならこれで十分です。</p></details>
+      <details><summary>棚自体は何を使っている？</summary><p>1200×300mm・3段。上段はハニカムメッシュ（ABS樹脂）、中段・下段は1×4材オーク防水塗装、フレームはカラーアングルです。設計段階で機材の配置まで決めるのが方針です。</p></details>
+      <details><summary>風はどれくらい回す？</summary><p>棚ファンは8台回しています。それでも梅雨前は部屋全体の空気が重たく感じるため、SwitchBotスマートサーキュレーターで湿度連動の自動循環をしています。植物管理は意外と「空気管理」です。</p></details>
+    </section>
 
     <footer class="dg-glass dg-foot">
       <p class="dg-foot-big">あなたの棚は、どうしてますか？</p>
@@ -1371,6 +1422,27 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
       .dg-item-main { gap: 12px; }
       .dg-item { padding: 14px; }
     }
+    .dg-settings, .dg-faq, .dg-diy { padding: 20px; margin-bottom: 16px; }
+    .dg-setting-chips { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0; margin: 14px 0 10px; }
+    @media (min-width: 720px) { .dg-setting-chips { grid-template-columns: repeat(4, 1fr); } }
+    .dg-setting-chips li { border: 1px solid var(--dg-border); border-radius: 14px; padding: 12px; background: rgba(255,255,255,0.05); }
+    .dg-setting-chips span { display: block; font-size: 12px; color: var(--dg-faint); }
+    .dg-setting-chips strong { font-size: 20px; color: var(--dg-accent); }
+    .dg-setting-note { font-size: 13px; color: var(--dg-sub); margin: 0; }
+    .dg-item-points { list-style: none; padding: 0; margin: 8px 0 0; font-size: 12.5px; color: var(--dg-sub); }
+    .dg-item-points li { padding-left: 14px; position: relative; margin-top: 3px; }
+    .dg-item-points li::before { content: "・"; position: absolute; left: 0; color: var(--dg-accent); }
+    .dg-budget-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
+    .dg-budget-list li { border: 1px solid var(--dg-border); border-radius: 14px; padding: 12px; background: rgba(255,255,255,0.05); }
+    .dg-budget-list strong { display: block; color: var(--dg-accent); }
+    .dg-budget-list span { font-size: 13px; color: var(--dg-sub); }
+    .dg-faq details { border-top: 1px solid var(--dg-border); padding: 12px 2px; }
+    .dg-faq summary { cursor: pointer; font-weight: 700; min-height: 40px; }
+    .dg-faq p { font-size: 14px; color: var(--dg-sub); margin: 6px 0 0; }
+    .dg-diy-list { list-style: none; padding: 0; margin: 14px 0 10px; display: grid; gap: 10px; }
+    .dg-diy-list li { border: 1px solid var(--dg-border); border-radius: 14px; padding: 12px; background: rgba(255,255,255,0.05); }
+    .dg-diy-list strong { display: block; color: var(--dg-accent); }
+    .dg-diy-list span { font-size: 13px; color: var(--dg-sub); }
   </style>
 </body>
 </html>
