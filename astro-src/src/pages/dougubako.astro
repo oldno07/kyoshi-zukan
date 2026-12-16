@@ -83,6 +83,7 @@ const categories = [
   {
     id: 'top', en: 'TOP', title: '上段',
     lead: 'スポットライトで株ごとに光を当てる段。ダクトレールにライトとファンを吊るしています。',
+    role: 'あなたの棚では、株ごとに光の強さを変えたい場所です。',
     items: [
       { no: '01', name: 'HaruDesign 植物育成ライト GL-A 6K 白色光 ブラック', asin: 'B0CF8C5FNT', price: '¥3,173', desc: '棚の主役ライト。株の真上から当てて徒長を防ぎます。', img: 'gla' },
       { no: '02', name: 'HaruDesign 植物育成ライト GL-X 6K 白色光 ブラック', asin: 'B0BRNS9YVK', price: '¥4,209', desc: 'GL-Aの上位モデル。大型レンズで光の芯が強い。', img: 'glx' },
@@ -95,6 +96,7 @@ const categories = [
   {
     id: 'middle', en: 'MIDDLE', title: '中段',
     lead: '薄型ファンで風を通し、トレーに小さい株を並べる段。',
+    role: 'あなたの棚では、小さい株を並べて蒸れを防ぐ場所です。',
     items: [
       { no: '07', name: 'ELUTENG USB 冷却ファン 14cm 2連', price: '¥1,845', desc: '棚の側面からゆるく風を通す薄型ファン。', img: 'eluteng' },
       { no: '08', name: 'BeGrit 育苗トレー 10枚セット 38×30cm 穴あき5枚＋受け皿5枚', price: '¥3,198', desc: '小さい株を並べるトレー。水やりの移動も一度で済みます。', img: 'begrit' },
@@ -103,6 +105,7 @@ const categories = [
   {
     id: 'bottom', en: 'BOTTOM', title: '下段',
     lead: 'パネルライトで面で照らす段。',
+    role: 'あなたの棚では、下の段まで面で光を届ける場所です。',
     items: [
       { no: '09', name: 'BRIM PANEL A 植物育成ライト LEDパネル', price: '¥3,789', desc: '棚の下段は面で照らすパネルライト。', img: 'brim' },
     ],
@@ -110,6 +113,7 @@ const categories = [
   {
     id: 'whole', en: 'WHOLE SHELF', title: '棚全体',
     lead: '電源・温湿度・空気の流れは、棚全体で管理しています。',
+    role: 'あなたの棚では、照射時間と温湿度を毎日手で管理しなくて済む仕組みです。',
     items: [
       { no: '10', name: 'TP-Link Tapo スマートWi-Fi電源タップ Tapo P300', asin: 'B0D3HJNZ76', price: '¥5,800', desc: 'コンセント4口を個別にスケジュール制御。照射時間を自動化。', img: 'tapo' },
       { no: '11', name: '山善 サーキュレーター 静音 10畳 AAS-KW15', asin: 'B07PQVRSP6', price: '¥6,156', desc: '部屋全体の空気を回すサーキュレーター。', img: 'yamazen' },
@@ -139,6 +143,13 @@ for (const cat of categories) {
 const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
 const grandTotal = categories.reduce((sum, cat) => sum + cat.total, 0);
 const yen = (n) => '¥' + n.toLocaleString('ja-JP');
+// まず揃える3点（光・風・温湿度）。既存アイテムへの参照なので価格は自動で追随する
+const starter = [
+  { label: '光', item: categories[0].items[0] },
+  { label: '風', item: categories[0].items[5] },
+  { label: '温湿度', item: categories[3].items[2] },
+];
+const starterTotal = starter.reduce((sum, s) => sum + priceValue(s.item), 0);
 ---
 
 <!doctype html>
@@ -211,6 +222,38 @@ const yen = (n) => '¥' + n.toLocaleString('ja-JP');
       Amazonのリンクは実際に使っている商品ページへ、楽天・Yahoo!・メルカリは商品名の検索結果へ飛びます。価格は2026年12月16日時点の表示です。
     </p>
 
+    <section class="dg-glass dg-shelf" aria-label="棚の見取り図">
+      <h2 class="dg-shelf-title">あなたの棚に置くと、こうなります</h2>
+      <p class="dg-shelf-lead">段をタップすると、その段の道具へ移動します。</p>
+      <div class="dg-shelf-frame">
+        {categories.map((cat) => (
+          <a class={`dg-shelf-tier is-${cat.id}`} href={`#${cat.id}`}>
+            <span class="dg-shelf-tier-label">{cat.title}</span>
+            <span class="dg-shelf-chips">
+              {cat.items.map((item) => (
+                <span class="dg-shelf-chip">{item.name}</span>
+              ))}
+            </span>
+            <span class="dg-shelf-tier-sum">{cat.items.length}点・{yen(cat.total)}</span>
+          </a>
+        ))}
+      </div>
+      <div class="dg-starter">
+        <p class="dg-starter-title">まず揃えるなら、この3点から</p>
+        <p class="dg-starter-lead">光・風・温湿度の入口だけ先に。残りは棚が育ってから足せます。</p>
+        <ul class="dg-starter-list">
+          {starter.map((s) => (
+            <li>
+              <span class="dg-starter-label">{s.label}</span>
+              <span class="dg-starter-name">{s.item.name}</span>
+              <span class="dg-starter-price">{s.item.price}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="dg-starter-total">3点合計の目安 <strong>{yen(starterTotal)}</strong><span>価格は2026年12月16日時点</span></p>
+      </div>
+    </section>
+
     <section class="dg-glass dg-guide" aria-label="このページの見方">
       <h2 class="dg-guide-title">見方</h2>
       <ol class="dg-guide-steps">
@@ -229,6 +272,7 @@ const yen = (n) => '¥' + n.toLocaleString('ja-JP');
             <p class="dg-section-sum">{cat.items.length}点 &middot; 合計目安 {yen(cat.total)}</p>
           </div>
           <p class="dg-section-lead">{cat.lead}</p>
+          <p class="dg-section-role">{cat.role}</p>
         </div>
         <ul class="dg-items">
           {cat.items.map((item) => (
@@ -581,6 +625,141 @@ const yen = (n) => '¥' + n.toLocaleString('ja-JP');
       line-height: 1.7;
       color: var(--dg-sub);
     }
+    .dg-shelf {
+      margin-top: 12px;
+      padding: 16px;
+    }
+    .dg-shelf-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .dg-shelf-lead {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--dg-faint);
+    }
+    .dg-shelf-frame {
+      margin-top: 14px;
+      padding: 10px 10px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.22);
+    }
+    .dg-shelf-tier {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 8px 8px 10px;
+      border-bottom: 3px solid rgba(227, 185, 89, 0.35);
+      color: var(--dg-text);
+      text-decoration: none;
+    }
+    .dg-shelf-tier:last-child { border-bottom-style: dashed; }
+    .dg-shelf-tier:hover { background: rgba(255, 255, 255, 0.06); }
+    .dg-shelf-tier-label {
+      flex: 0 0 52px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--dg-accent);
+    }
+    .dg-shelf-chips {
+      flex: 1 1 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+    }
+    .dg-shelf-chip {
+      max-width: 150px;
+      padding: 3px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--dg-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dg-shelf-tier-sum {
+      flex: 0 0 auto;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--dg-faint);
+      white-space: nowrap;
+    }
+    .dg-starter {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .dg-starter-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--dg-accent);
+    }
+    .dg-starter-lead {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--dg-sub);
+    }
+    .dg-starter-list {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+    .dg-starter-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+    .dg-starter-label {
+      flex: 0 0 48px;
+      padding: 2px 0;
+      border-radius: 999px;
+      background: rgba(227, 185, 89, 0.16);
+      color: var(--dg-accent);
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .dg-starter-name {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dg-starter-price {
+      flex: 0 0 auto;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .dg-starter-total {
+      margin: 12px 0 0;
+      font-size: 13px;
+      color: var(--dg-sub);
+    }
+    .dg-starter-total strong {
+      font-size: 20px;
+      color: var(--dg-text);
+    }
+    .dg-starter-total span {
+      margin-left: 8px;
+      font-size: 11px;
+      color: var(--dg-faint);
+    }
     .dg-guide {
       margin-top: 12px;
       padding: 16px;
@@ -688,6 +867,12 @@ const yen = (n) => '¥' + n.toLocaleString('ja-JP');
       max-width: 38em;
     }
 
+    .dg-section-role {
+      margin: 4px 0 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--dg-accent);
+    }
     .dg-items {
       display: grid;
       gap: 12px;
