@@ -330,12 +330,39 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     <section class="dg-glass dg-settings" aria-label="この棚の設定値">
       <h2 class="dg-shelf-title">真似するのは、光・温度・風の3つ</h2>
       <p class="dg-shelf-lead">株の形は、光と温度で決まります。その育ちを蒸れから守るのが風です。まずこの3つを真似してください。</p>
-      <ul class="dg-setting-chips">
-        <li><span>光・照射時間</span><strong>12時間</strong></li>
-        <li><span>光・光量</span><strong>PPFD 300〜600</strong></li>
-        <li><span>温度</span><strong>28℃</strong></li>
-        <li><span>風（棚ファン8台）</span><strong>24時間</strong></li>
-      </ul>
+      <ol class="dg-factors">
+        <li class="dg-factor is-light">
+          <span class="dg-factor-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span>
+          <div class="dg-factor-head">
+            <p class="dg-factor-name">光</p>
+            <p class="dg-factor-role">徒長を防ぎ、鋸歯を強くする</p>
+          </div>
+          <dl class="dg-factor-values">
+            <div><dt>照射時間</dt><dd>12<small>時間</small></dd></div>
+            <div><dt>光量（PPFD）</dt><dd>300<small>〜</small>600</dd></div>
+          </dl>
+        </li>
+        <li class="dg-factor is-temp">
+          <span class="dg-factor-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 4.5a2 2 0 0 1 4 0v9.3a4 4 0 1 1-4 0z"/><path d="M12 10v6"/></svg></span>
+          <div class="dg-factor-head">
+            <p class="dg-factor-name">温度</p>
+            <p class="dg-factor-role">成長を止めない</p>
+          </div>
+          <dl class="dg-factor-values">
+            <div><dt>室温</dt><dd>28<small>℃</small></dd></div>
+          </dl>
+        </li>
+        <li class="dg-factor is-wind">
+          <span class="dg-factor-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8.5h10.5a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 12.5h15a2.5 2.5 0 1 1-2.5 2.5"/><path d="M3 16.5h7"/></svg></span>
+          <div class="dg-factor-head">
+            <p class="dg-factor-name">風</p>
+            <p class="dg-factor-role">蒸れを防ぐ</p>
+          </div>
+          <dl class="dg-factor-values">
+            <div><dt>棚ファン8台</dt><dd>24<small>時間</small></dd></div>
+          </dl>
+        </li>
+      </ol>
       <p class="dg-setting-note">光が弱いと、株は細長く伸び（徒長）、鋸歯も弱くなります。だから光量はPPFD300〜600を目安にしています。測るのは、スマホアプリPHOTONEで十分です。温度は、成長を止めないための数字です。風は、蒸れを防ぐためにあります。光を消している夜も、棚ファンは止めません。湿度は60%を目安にしています。</p>
       <div class="dg-starter">
         <p class="dg-starter-title">まず揃える3点</p>
@@ -1588,6 +1615,59 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
       .dg-shelf-tier { justify-content: space-between; }
       .dg-shelf-tier-sum { font-size: 14px; color: var(--dg-text); }
       .dg-shelf-tier-sum::after { content: " ›"; color: var(--dg-accent); }
+    }
+
+    /* ---------- 2026-12-16 デザイン見直し 2：読みやすさとタップのしやすさ ---------- */
+    /* 本文は14pxを下限にする（iPhoneで読める大きさ） */
+    .dg-setting-note, .dg-starter-lead, .dg-diy-list span, .dg-diy-material-desc, .dg-budget-list span { font-size: 14px; line-height: 1.75; }
+    .dg-shelf-lead { font-size: 13px; }
+    .dg-setting-chips strong { font-size: 18px; line-height: 1.4; }
+    .dg-item-desc { font-size: 14px; display: block; -webkit-line-clamp: unset; overflow: visible; }
+    .dg-item-points { font-size: 13.5px; line-height: 1.65; }
+    .dg-item-price span { font-size: 11px; }
+    /* タップできるものは高さ44px以上 */
+    .dg-item-link.is-sub { min-height: 44px; font-size: 12.5px; }
+    .dg-faq summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; }
+    .dg-faq summary::-webkit-details-marker { display: none; }
+    .dg-faq summary::after { content: "+"; flex: 0 0 auto; font-size: 20px; font-weight: 400; color: var(--dg-accent); }
+    .dg-faq details[open] summary::after { content: "−"; }
+    .dg-faq details { padding: 4px 2px; }
+    .dg-faq p { line-height: 1.75; margin: 0 0 10px; }
+    /* 冒頭のPR表記は枠を外し、注記として読ませる */
+    .dg-pr { background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0 2px; margin: 4px 0 20px; font-size: 12px; color: var(--dg-faint); }
+    @media (max-width: 560px) {
+      /* 冒頭のボタンは2つとも横いっぱいにそろえる */
+      .dg-hero-cta .dg-btn { flex: 1 1 100%; }
+      /* 商品カード：写真の横は番号・価格・商品名だけにし、説明は横幅いっぱいで読ませる */
+      .dg-item-main { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 0 14px; align-items: start; }
+      .dg-item-photo { grid-column: 1; grid-row: 1 / span 2; width: 88px; height: 88px; }
+      .dg-item-body { display: contents; }
+      .dg-item-head { grid-column: 2; grid-row: 1; }
+      .dg-item-name { grid-column: 2; grid-row: 2; font-size: 15.5px; }
+      .dg-item-desc, .dg-item-points { grid-column: 1 / -1; }
+      .dg-item-desc { margin-top: 12px; }
+      .dg-item { padding: 16px; }
+    }
+
+    /* ---------- 2026-12-16 デザイン見直し 3：光・温度・風の設定値 ----------
+       3つの要素をアイコンと色で分け、数値を大きく見せる。枠は作らず区切り線で分ける。 */
+    .dg-factors { list-style: none; margin: 18px 0 16px; padding: 0; display: grid; }
+    .dg-factor { --c: var(--dg-accent); display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 14px; padding: 16px 0; border-top: 1px solid var(--dg-border); }
+    .dg-factor:last-child { border-bottom: 1px solid var(--dg-border); }
+    .dg-factor.is-temp { --c: #ef9a6b; }
+    .dg-factor.is-wind { --c: #7fcdbb; }
+    .dg-factor-icon { grid-row: 1; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); }
+    .dg-factor-head { grid-row: 1; align-self: center; min-width: 0; }
+    .dg-factor-name { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: 0.06em; color: var(--c); }
+    .dg-factor-role { margin: 2px 0 0; font-size: 13px; color: var(--dg-sub); }
+    .dg-factor-values { grid-column: 2; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px 28px; }
+    .dg-factor-values div { min-width: 0; }
+    .dg-factor-values dt { font-size: 12px; color: var(--dg-faint); letter-spacing: 0.04em; }
+    .dg-factor-values dd { margin: 0; font-size: 34px; font-weight: 800; line-height: 1.15; color: var(--dg-text); font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+    .dg-factor-values small { margin-left: 2px; font-size: 15px; font-weight: 700; color: var(--dg-sub); }
+    @media (min-width: 720px) {
+      .dg-factors { grid-template-columns: 2fr 1fr 1fr; column-gap: 24px; }
+      .dg-factor { border-bottom: 1px solid var(--dg-border); }
     }
   </style>
 </body>
