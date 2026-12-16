@@ -296,6 +296,18 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
       <p class="dg-setting-note">アガベには最低でもPPFD300〜600μmol/m²/s程度の光が必要という目安で運用しています。計測はスマホアプリPHOTONEで十分です。</p>
     </section>
 
+    <section class="dg-glass dg-diy" aria-label="棚自体はDIY">
+      <h2 class="dg-shelf-title">棚自体はDIYです</h2>
+      <p class="dg-shelf-lead">既製品のラックではなく、機材の配置まで先に決めて作った棚です。寸法は1200×300mm・3段。</p>
+      <ul class="dg-diy-list">
+        <li><strong>フレーム</strong><span>カラーアングル。加工不要で頑丈、ホームセンターで入手できます。</span></li>
+        <li><strong>上段</strong><span>ハニカムメッシュ（ABS樹脂、車用グリル素材を転用）。ハサミで切れて、軽くて頑丈。</span></li>
+        <li><strong>中段・下段</strong><span>1×4材オーク、防水塗装。</span></li>
+        <li><strong>設計の考え方</strong><span>設計段階で「どのアイテムをどこにつけるか」まで考えて機材を組み込む。サーキュレーターの「扇風機を外付けしている感」を避けるため、奥行き30cmにジャストフィットする機材を選んでいます。</span></li>
+      </ul>
+      <p class="dg-setting-note">真似するなら、棚の寸法を先に決めるより「置きたい機材が奥行きに収まるか」から逆算するのがポイントです。材料はホームセンターで揃うもの中心で、特定商品へのリンクは付けていません。</p>
+    </section>
+
     <section class="dg-glass dg-shelf" aria-label="棚の見取り図">
       <h2 class="dg-shelf-title">あなたの棚に置くと、こうなります</h2>
       <p class="dg-shelf-lead">段をタップすると、その段の道具へ移動します。</p>
@@ -1410,7 +1422,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
       .dg-item-main { gap: 12px; }
       .dg-item { padding: 14px; }
     }
-    .dg-settings, .dg-faq { padding: 20px; margin-bottom: 16px; }
+    .dg-settings, .dg-faq, .dg-diy { padding: 20px; margin-bottom: 16px; }
     .dg-setting-chips { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0; margin: 14px 0 10px; }
     @media (min-width: 720px) { .dg-setting-chips { grid-template-columns: repeat(4, 1fr); } }
     .dg-setting-chips li { border: 1px solid var(--dg-border); border-radius: 14px; padding: 12px; background: rgba(255,255,255,0.05); }
@@ -1427,6 +1439,10 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     .dg-faq details { border-top: 1px solid var(--dg-border); padding: 12px 2px; }
     .dg-faq summary { cursor: pointer; font-weight: 700; min-height: 40px; }
     .dg-faq p { font-size: 14px; color: var(--dg-sub); margin: 6px 0 0; }
+    .dg-diy-list { list-style: none; padding: 0; margin: 14px 0 10px; display: grid; gap: 10px; }
+    .dg-diy-list li { border: 1px solid var(--dg-border); border-radius: 14px; padding: 12px; background: rgba(255,255,255,0.05); }
+    .dg-diy-list strong { display: block; color: var(--dg-accent); }
+    .dg-diy-list span { font-size: 13px; color: var(--dg-sub); }
   </style>
 </body>
 </html>
