@@ -129,7 +129,7 @@ const categories = [
       { no: '03', name: 'HaruDesign 植物育成ライト（GL-A/GL-X）用バンドア', price: '¥1,685', desc: '光の広がりを絞る羽根です。', img: 'barndoor', points: ['理由：隣に散らさず、狙った株だけ強く照らすためです。', '注意：GL-A/GL-X専用です。'], scenes: [{ src: '/images/dougubako/bandoor-day.webp', w: 900, h: 675, ratio: '4 / 3', alt: '上段のスポットライトに付けたバンドア。4枚の羽根で光を絞っている', cap: 'バンドアで、光を狙った株に絞ります。' }] },
       { no: '04', name: 'ダクトレール コンセント0.5m ライティングレール', price: '¥2,480', desc: 'ライトを並べて吊るすレールです。', img: 'rail', points: ['理由：株の配置が変わるたび、光の位置を動かせるからです。'] },
       { no: '05', name: 'Pispoer ダクトレール用ライト E26口金 電球なし 3個セット', asin: 'B0B6WHW734', price: '¥2,099', desc: 'レールに付けるE26ソケットです。角度を変えられます。', img: 'pispoer', points: ['理由：これがないと、レールにライトが付きません。', '注意：電球は付いていません。'] },
-      { name: '溶岩石プレート', link: 'https://link.amazon/B09YXkKqu', desc: '鉢の下に敷いて、株の高さを変えています。', points: ['理由：ライトとの距離が変わるので、同じスポットライトの下でも株ごとに光の強さを変えられます。'], scenes: [{ src: '/images/dougubako/lava-plate.webp', w: 900, h: 675, ratio: '4 / 3', alt: '溶岩石プレートを2枚重ねて、鉢を高くしている上段', cap: '重ねる枚数で、ライトとの距離を変えます。' }] },
+      { name: "coco'sshop 溶岩石 薄型プレート 10×10×2.5cm", link: 'https://link.amazon/B09YXkKqu', price: '¥980', desc: '鉢の下に敷いて、株の高さを変えています。1枚約500gの、多孔質の薄い板です。', points: ['理由：ライトとの距離が変わるので、同じスポットライトの下でも株ごとに光の強さを変えられます。'], scenes: [{ src: '/images/dougubako/lava-plate.webp', w: 900, h: 675, ratio: '4 / 3', alt: '溶岩石プレートを2枚重ねて、鉢を高くしている上段', cap: '重ねる枚数で、ライトとの距離を変えます。' }] },
     ],
   },
   {
@@ -396,17 +396,16 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
             </li>
           ))}
         </ul>
+        <figure class="dg-settings-photo dg-starter-photo"><img src="/images/dougubako/settings-lit.webp" alt="照射中の棚。上段のスポットライトとファン、温湿度計が見える" loading="lazy" decoding="async" width="720" height="720" /><figcaption>照射中の棚。ライト・ファン・温湿度計の3点がそろっています。</figcaption></figure>
         <p class="dg-starter-lead">SwitchBotの温湿度計にしておくと、あとで自動化するときもそのまま使えて、買い直しが要りません。たとえば「20℃を下回ったらエアコンをつける」「湿度が上がったらサーキュレーターを回す」といった動きを組めます。自動で動かすときは、SwitchBot ハブ2などのハブを足します。</p>
         <p class="dg-starter-total">3点合計の目安 <strong>{yen(starterTotal)}</strong><span>価格は2026年12月16日時点</span></p>
         <ul class="dg-budget-list">
           <li><strong>中級セット {yen(midTotal)}</strong><span>3点にレール・ソケット・下段パネル・薄型ファン・トレーを追加。全段に光と風が届きます。</span></li>
           <li><strong>本気セット {yen(grandTotal)}〜</strong><span>この棚の{totalItems}点すべて（各1点分）。ROKI-350を3枚そろえると{yen(grandTotal + rokiExtra)}です。価格が出ていない2点（Amazonで取り扱いのないKN-818と、SwitchBot スマートサーキュレーター）は含みません。</span></li>
         </ul>
+        <figure class="dg-settings-photo dg-budget-photo"><img src="/images/dougubako/middle-roki.webp" alt="中段の上に3枚並べたROKI-350が、中段の株を照らしている" loading="lazy" decoding="async" width="900" height="675" /><figcaption>本気セットでは、ROKI-350を3枚並べて中段を照らします。</figcaption></figure>
       </div>
-      <div class="dg-settings-pair">
-        <figure class="dg-settings-photo"><img src="/images/dougubako/ppfd-app.webp" alt="スマホの光量計アプリで、株の上の光を測っているところ" loading="lazy" decoding="async" width="720" height="720" /><figcaption>光量は、スマホアプリで測れます。スポットライトの真下は2,353と、目安より強く出ます。</figcaption></figure>
-        <figure class="dg-settings-photo"><img src="/images/dougubako/settings-lit.webp" alt="照射中の棚。上段のスポットライトとファン、温湿度計が見える" loading="lazy" decoding="async" width="720" height="720" /><figcaption>照射中の棚。ライト・ファン・温湿度計の3点がそろっています。</figcaption></figure>
-      </div>
+      <figure class="dg-settings-photo"><img src="/images/dougubako/ppfd-app.webp" alt="スマホの光量計アプリで、株の上の光を測っているところ" loading="lazy" decoding="async" width="720" height="720" /><figcaption>光量は、スマホアプリで測れます。スポットライトの真下は2,353と、目安より強く出ます。</figcaption></figure>
     </section>
 
     <section class="dg-glass dg-diy" aria-label="棚自体はDIY">
