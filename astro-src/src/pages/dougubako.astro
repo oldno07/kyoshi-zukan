@@ -32,7 +32,7 @@
  * 文章見直し（2026-12-16）: 『新しい文章力の教室』の原則で再構成。主眼は「初心者が強い鋸歯・丸いボディを目指して棚を真似できること」。骨子は目標→設定値→道具→買い方。各節は一文目に結論、事実→理由の順、重複削除。
  * テキスト組み直し（2026-12-16, A案）: 3要素を「光・温度・風」に統一（湿度60%は風の補足）。導入に読者の悩みと
  *   「この記事は〜ために」を追加。段の役割（上段=飾る、中段=鋸歯を育てる、下段=小さく締める・子株）を各段の1文目に。
- *   設定値の風を「24時間」に（2026-12-16 追記）。
+ *   設定値の風を「24時間」に（2026-12-16 追記）。カラーアングルの材料欄と商品リンク4本を追加。
  *   まず揃える3点の3つ目をKN-818からSwitchBot 温湿度計プラスに修正（入れ違い）し、設定値の直後へ移動。
  *   ROKI-350とLUYINGはAmazon商品ページ（ASIN）へ。ROKIのクーポンは期限切れで削除。
  * UI改善（2026-12-16）: デザインは維持し使い勝手を改善。Amazonを主ボタン1つに、
@@ -104,6 +104,13 @@ const honeycombMesh = {
   size: '約1197×397×5mm',
 };
 const honeycombKw = encodeURIComponent('グリルネット ハニカム型 ABS製');
+// 棚フレーム: カラーアングル（ボス指定の商品リンク、2026-12-16）
+const angleLinks = [
+  { label: '1200mmをAmazonで見る', href: 'https://link.amazon/B05apKip2' },
+  { label: '1800mmをAmazonで見る', href: 'https://link.amazon/B08m7EHLE' },
+  { label: '300mmをAmazonで見る', href: 'https://link.amazon/B0cMVz6Uh' },
+  { label: '900mmをAmazonで見る', href: 'https://link.amazon/B0iM6365B' },
+];
 const honeycombLinks = [
   { label: '楽天で見る', href: `https://hb.afl.rakuten.co.jp/ichiba/${RAKUTEN_AFFILIATE_ID}/?pc=${encodeURIComponent('https://item.rakuten.co.jp/autopro-nexus-d/na20s-a/')}&link_type=hybrid_url`, primary: true },
   { label: 'Amazonで探す', href: `https://www.amazon.co.jp/s?k=${honeycombKw}&tag=${AMAZON_TAG}` },
@@ -363,11 +370,23 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
       <h2 class="dg-shelf-title">棚は、機材から逆算して作りました</h2>
       <p class="dg-shelf-lead">きっかけは置き場所でした。株はかっこいい。でも配線が見え、光にムラがある。それでは部屋に馴染みません。だから棚ごと作りました。寸法は幅1200×奥行300mm、3段です。</p>
       <ul class="dg-diy-list">
-        <li><strong>フレーム</strong><span>アイアンのカラーアングルで組んでいます。切らずに組めます。鉢を並べても安定します。</span></li>
+        <li><strong>フレーム</strong><span>アイアンのカラーアングルで組んでいます。切らずに組めて、鉢をたくさん置いても安定します。</span></li>
         <li><strong>上段</strong><span>車用グリルのハニカムメッシュを使いました。穴から水と風が抜けるので、蒸れにくくなります。</span></li>
         <li><strong>中段・下段</strong><span>1×4材オークに防水塗装。水で濡れても傷みにくい板です。</span></li>
       </ul>
       <p class="dg-setting-note">真似するなら、棚より先に機材を決めてください。ライトとファンの置き場所を先に決めたから、配線が表に出ていません。機材が収まる寸法で棚を作れば、株も部屋もきれいに仕上がります。</p>
+      <div class="dg-diy-material">
+        <p class="dg-diy-material-label">実際に使っている材料</p>
+        <h3 class="dg-diy-material-name">フレームは、カラーアングルです</h3>
+        <p class="dg-diy-material-desc">切らずに組めて、鉢をたくさん置いても安定します。つないで長さを調節できるので、棚の寸法に合わせやすいのも利点です。ボルトで止めるだけなので、組み立ても簡単です。</p>
+        <div class="dg-item-links">
+          <div class="dg-item-sub">
+            {angleLinks.map((l) => (
+              <a class="dg-item-link is-sub" href={l.href} target="_blank" rel="nofollow sponsored noopener">{l.label}</a>
+            ))}
+          </div>
+        </div>
+      </div>
       <div class="dg-diy-material">
         <p class="dg-diy-material-label">実際に使っている材料</p>
         <h3 class="dg-diy-material-name">上段の材料は、車用グリルネットです</h3>
