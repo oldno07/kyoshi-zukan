@@ -150,6 +150,23 @@ const starter = [
   { label: '温湿度', item: categories[3].items[2] },
 ];
 const starterTotal = starter.reduce((sum, s) => sum + priceValue(s.item), 0);
+
+// 棚写真ホットスポット（●）: 写真内の実物位置の推定座標（%）。本人の訂正前提。
+// img キーでアイテムと対応付け、カード内容は下の一覧から複製する（データ二重持ち回避）。
+const HOTSPOTS = [
+  { img: 'rail', x: 50, y: 13.5, label: 'ダクトレール', dir: 'r' },
+  { img: 'gla', x: 13, y: 31, label: 'ライト', dir: 'r' },
+  { img: 'keynice', x: 30, y: 27, label: 'ファン', dir: 'l' },
+  { img: 'glx', x: 50, y: 33, label: 'ライト', dir: 'r' },
+  { img: 'barndoor', x: 60, y: 40, label: 'バンドア', dir: 'r' },
+  { img: 'pispoer', x: 68, y: 21, label: 'ソケット', dir: 'r' },
+  { img: 'sb_plus', x: 76, y: 57, label: '温湿度計', dir: 'l' },
+  { img: 'eluteng', x: 92, y: 62, label: 'ファン', dir: 'l' },
+  { img: 'yamazen', x: 93, y: 83, label: '循環ファン', dir: 'l' },
+  { img: 'begrit', x: 56, y: 90, label: 'トレー', dir: 'r' },
+];
+const allItems = categories.flatMap((cat) => cat.items);
+const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.img === h.img) })).filter((h) => h.item);
 ---
 
 <!doctype html>
@@ -178,33 +195,63 @@ const starterTotal = starter.reduce((sum, s) => sum + priceValue(s.item), 0);
   </script>
 </head>
 <body class="dg-body">
-  <!-- ヒーロー: 棚全景写真＋暗転スクリム＋ガラスパネル -->
+  <!-- ヒーロー: 棚全景写真＋●ホットスポット。タップで線が引かれて商品カードが出る -->
   <header class="dg-hero">
-    {heroImage && (
-      <img class="dg-hero-img" src={heroImage} alt="アガベ棚の全景" loading="eager" />
-    )}
-    <div class="dg-hero-inner">
-      <div class="dg-glass dg-hero-panel">
-        <p class="dg-eyebrow">AGAVEST &mdash; Plant Shelf Tools <span class="dg-pr-badge">PR</span></p>
-        <h1 class="dg-title">植物棚の道具箱</h1>
-        <p class="dg-subtitle">この棚、まるごと真似できる。</p>
-        <p class="dg-lead">
-          アガベ棚で実際に使っているアイテムを、全部並べました。
-          上段・中段・下段で道具が違います。室内で育てるのに、結局これが残りました。
-        </p>
-        <ul class="dg-meta">
-          <li><span>{totalItems}</span>アイテム</li>
-          <li><span>4</span>つの段・範囲</li>
-          <li><span>{yen(grandTotal)}</span>合計の目安*</li>
-        </ul>
-        <p class="dg-meta-note">*掲載{totalItems}点の価格合計（同種の選択肢を含む）。価格は2026年12月16日時点。</p>
-        <div class="dg-hero-cta">
-          <a class="dg-btn dg-btn-primary" href="#top">棚の道具を見る</a>
-          <a class="dg-btn dg-btn-ghost" href="https://www.instagram.com/aga.vest/" target="_blank" rel="noopener noreferrer">Instagram @aga.vest</a>
+    <div class="dg-hero-head">
+      <p class="dg-eyebrow">AGAVEST &mdash; Plant Shelf Tools <span class="dg-pr-badge">PR</span></p>
+      <h1 class="dg-title">植物棚の道具箱</h1>
+      <p class="dg-subtitle">この棚、まるごと真似できる。</p>
+      <p class="dg-lead">
+        アガベ棚で実際に使っているアイテムを、全部並べました。
+        上段・中段・下段で道具が違います。室内で育てるのに、結局これが残りました。
+      </p>
+    </div>
+
+    <div class="dg-stage" id="dg-stage">
+      {heroImage && (
+        <img class="dg-stage-img" src={heroImage} alt="アガベ棚の全景。○と名称ラベルをタップすると、その場所の道具がわかります" loading="eager" />
+      )}
+      <svg class="dg-stage-line" aria-hidden="true"><line id="dg-line" x1="0" y1="0" x2="0" y2="0" /></svg>
+      {hotspotItems.map((h) => (
+        <button
+          type="button"
+          class={`dg-dot is-${h.dir}`}
+          style={`left:${h.x}%;top:${h.y}%`}
+          data-hotspot={h.img}
+          aria-label={`${h.item.name}を見る`}
+          aria-expanded="false"
+        ><span class="dg-dot-core" aria-hidden="true"></span><span class="dg-dot-line" aria-hidden="true"></span><span class="dg-dot-label" aria-hidden="true">{h.label}</span></button>
+      ))}
+      <p class="dg-stage-hint" id="dg-hint">○をタップすると商品カードが開きます</p>
+      <p class="dg-hero-photo-note">実際の棚</p>
+
+      <div class="dg-glass dg-pop" id="dg-pop" role="dialog" aria-modal="false" aria-label="商品カード" hidden>
+        <button type="button" class="dg-pop-close" id="dg-pop-close" aria-label="閉じる">&times;</button>
+        <div class="dg-pop-main">
+          <figure class="dg-pop-photo"><img id="dg-pop-img" alt="" width="400" height="400" /></figure>
+          <div class="dg-pop-body">
+            <p class="dg-pop-price" id="dg-pop-price"></p>
+            <h2 class="dg-pop-name" id="dg-pop-name"></h2>
+            <p class="dg-pop-desc" id="dg-pop-desc"></p>
+          </div>
         </div>
+        <div class="dg-pop-links" id="dg-pop-links"></div>
+        <p class="dg-pop-note">欲しくなったら、ECを選んでタップ。価格は2026年12月16日時点。</p>
       </div>
     </div>
-    <p class="dg-hero-photo-note">実際の棚</p>
+
+    <div class="dg-hero-foot">
+      <ul class="dg-meta">
+        <li><span>{totalItems}</span>アイテム</li>
+        <li><span>4</span>つの段・範囲</li>
+        <li><span>{yen(grandTotal)}</span>合計の目安*</li>
+      </ul>
+      <p class="dg-meta-note">*掲載{totalItems}点の価格合計（同種の選択肢を含む）。価格は2026年12月16日時点。</p>
+      <div class="dg-hero-cta">
+        <a class="dg-btn dg-btn-primary" href="#top">棚の道具を見る</a>
+        <a class="dg-btn dg-btn-ghost" href="https://www.instagram.com/aga.vest/" target="_blank" rel="noopener noreferrer">Instagram @aga.vest</a>
+      </div>
+    </div>
   </header>
 
   <nav class="dg-nav" aria-label="カテゴリ">
@@ -276,7 +323,7 @@ const starterTotal = starter.reduce((sum, s) => sum + priceValue(s.item), 0);
         </div>
         <ul class="dg-items">
           {cat.items.map((item) => (
-            <li class="dg-glass dg-item">
+            <li class="dg-glass dg-item" data-item={item.img}>
               <div class="dg-item-main">
                 {item.img && ITEM_IMAGES[item.img] && (
                   <figure class="dg-item-photo">
@@ -355,6 +402,77 @@ const starterTotal = starter.reduce((sum, s) => sum + priceValue(s.item), 0);
       );
       sections.forEach((s) => observer.observe(s));
     }
+
+    // ●ホットスポット: タップで線を引き、商品カードを表示。内容は下の一覧から複製。
+    const stage = document.getElementById('dg-stage');
+    const pop = document.getElementById('dg-pop');
+    const line = document.getElementById('dg-line');
+    const dots = document.querySelectorAll('[data-hotspot]');
+    let activeDot = null;
+    const drawLine = () => {
+      if (!activeDot || pop.hidden) { line.setAttribute('x1', 0); line.setAttribute('x2', 0); line.setAttribute('y1', 0); line.setAttribute('y2', 0); return; }
+      const sr = stage.getBoundingClientRect();
+      const dr = activeDot.getBoundingClientRect();
+      const pr = pop.getBoundingClientRect();
+      const x1 = dr.left + dr.width / 2 - sr.left;
+      const y1 = dr.top + dr.height / 2 - sr.top;
+      const x2 = Math.min(Math.max(x1, pr.left - sr.left + 24), pr.right - sr.left - 24);
+      const y2 = y1 < pr.top - sr.top ? pr.top - sr.top : pr.bottom - sr.top;
+      line.setAttribute('x1', x1); line.setAttribute('y1', y1);
+      line.setAttribute('x2', x2); line.setAttribute('y2', y2);
+    };
+    const closePop = (refocus) => {
+      pop.hidden = true;
+      stage.classList.remove('has-pop');
+      if (activeDot) { activeDot.classList.remove('is-active'); activeDot.setAttribute('aria-expanded', 'false'); if (refocus) activeDot.focus(); }
+      activeDot = null;
+      drawLine();
+    };
+    const openPop = (dot) => {
+      const li = document.querySelector('[data-item="' + dot.getAttribute('data-hotspot') + '"]');
+      if (!li) return;
+      if (activeDot === dot) { closePop(false); return; }
+      if (activeDot) { activeDot.classList.remove('is-active'); activeDot.setAttribute('aria-expanded', 'false'); }
+      activeDot = dot;
+      dot.classList.add('is-active');
+      dot.setAttribute('aria-expanded', 'true');
+      const img = li.querySelector('.dg-item-photo img');
+      const popImg = document.getElementById('dg-pop-img');
+      popImg.src = img ? img.src : '';
+      popImg.alt = img ? img.alt : '';
+      document.getElementById('dg-pop-name').textContent = li.querySelector('.dg-item-name').textContent;
+      document.getElementById('dg-pop-desc').textContent = li.querySelector('.dg-item-desc').textContent;
+      const price = li.querySelector('.dg-item-price');
+      document.getElementById('dg-pop-price').textContent = price ? price.childNodes[0].textContent : '';
+      const links = document.getElementById('dg-pop-links');
+      links.innerHTML = '';
+      li.querySelectorAll('.dg-item-links a').forEach((a) => {
+        const c = a.cloneNode(true);
+        c.className = a.classList.contains('is-primary') ? 'dg-item-link is-primary' : 'dg-item-link is-sub';
+        links.appendChild(c);
+      });
+      pop.hidden = false;
+      stage.classList.add('has-pop');
+      // デスクトップはドットの近くに浮かせ、モバイルは下部シート（CSS側）
+      if (window.innerWidth > 640) {
+        const sr = stage.getBoundingClientRect();
+        const dr = dot.getBoundingClientRect();
+        const left = Math.min(Math.max(dr.left - sr.left - 40, 12), sr.width - pop.offsetWidth - 12);
+        let top = dr.bottom - sr.top + 18;
+        if (top + pop.offsetHeight > sr.height - 12) top = dr.top - sr.top - pop.offsetHeight - 18;
+        pop.style.left = left + 'px';
+        pop.style.top = Math.max(top, 12) + 'px';
+      } else {
+        pop.style.left = ''; pop.style.top = '';
+      }
+      drawLine();
+      document.getElementById('dg-pop-close').focus({ preventScroll: true });
+    };
+    dots.forEach((dot) => dot.addEventListener('click', (e) => { e.stopPropagation(); openPop(dot); }));
+    document.getElementById('dg-pop-close').addEventListener('click', () => closePop(true));
+    stage.addEventListener('click', (e) => { if (!pop.hidden && !pop.contains(e.target)) closePop(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) closePop(true); });
+    window.addEventListener('resize', drawLine);
   </script>
 
   <style>
@@ -414,45 +532,169 @@ const starterTotal = starter.reduce((sum, s) => sum + priceValue(s.item), 0);
       outline-offset: 3px;
     }
 
-    /* ---------- Hero ---------- */
+    /* ---------- Hero / 棚写真ステージ ---------- */
     .dg-hero {
       position: relative;
-      overflow: hidden;
-      padding: clamp(88px, 20vw, 144px) 16px 32px;
+      padding: clamp(28px, 6vw, 48px) 16px 28px;
     }
-    .dg-hero-img {
+    .dg-hero-head, .dg-hero-foot {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .dg-hero-foot { margin-top: 18px; }
+    /* 写真の縦横比（1179x2094）のまま表示し、●の%座標を実物位置に一致させる */
+    .dg-stage {
+      position: relative;
+      max-width: 560px;
+      margin: 20px auto 0;
+      aspect-ratio: 1179 / 2094;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--dg-border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      background: #0a0d0a;
+    }
+    .dg-stage-img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 30%;
-      opacity: 1;
     }
-    .dg-hero::after {
-      content: "";
+    .dg-stage-line {
       position: absolute;
       inset: 0;
-      background:
-        linear-gradient(180deg, rgba(5, 8, 5, 0.12) 0%, rgba(5, 8, 5, 0.04) 42%, rgba(7, 10, 7, 0.78) 100%);
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .dg-stage-line line {
+      stroke: var(--dg-accent);
+      stroke-width: 2;
+      stroke-dasharray: 5 4;
+      filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.8));
+    }
+    .dg-dot {
+      position: absolute;
+      z-index: 4;
+      width: 44px;
+      height: 44px;
+      margin: -22px 0 0 -22px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .dg-dot-core {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      margin: -8px 0 0 -8px;
+      border-radius: 50%;
+      background: rgba(10, 14, 10, 0.25);
+      border: 3px solid var(--dg-accent);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+    .dg-dot:focus-visible { outline: 3px solid var(--dg-accent); outline-offset: -6px; border-radius: 50%; }
+    .dg-stage.has-pop .dg-dot:not(.is-active) { opacity: 0.45; }
+    .dg-dot.is-active .dg-dot-core {
+      background: var(--dg-accent);
+      border-color: #fff;
+      transform: scale(1.25);
+    }
+    /* 図解スタイル: ○ーーー名称ラベル（常時表示） */
+    .dg-dot-line {
+      position: absolute;
+      top: 50%;
+      width: 34px;
+      border-top: 2px dashed rgba(227, 185, 89, 0.95);
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8));
       pointer-events: none;
     }
-    .dg-hero-inner {
-      position: relative;
-      z-index: 1;
-      max-width: 920px;
-      margin: 0 auto;
+    .dg-dot.is-r .dg-dot-line { left: calc(50% + 10px); }
+    .dg-dot.is-l .dg-dot-line { right: calc(50% + 10px); }
+    .dg-dot-label {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 3px 9px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 999px;
+      background: rgba(10, 14, 10, 0.66);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      color: var(--dg-text);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
     }
-    .dg-hero-panel {
-      max-width: 600px;
-      padding: clamp(20px, 4vw, 32px);
-      background: rgba(14, 19, 14, 0.55);
+    .dg-dot.is-r .dg-dot-label { left: calc(50% + 46px); }
+    .dg-dot.is-l .dg-dot-label { right: calc(50% + 46px); }
+    .dg-dot.is-active .dg-dot-label {
+      background: var(--dg-accent);
+      color: var(--dg-accent-ink);
+      border-color: var(--dg-accent);
     }
+    @media (max-width: 480px) {
+      .dg-dot-line { width: 20px; }
+      .dg-dot.is-r .dg-dot-label { left: calc(50% + 32px); }
+      .dg-dot.is-l .dg-dot-label { right: calc(50% + 32px); }
+      .dg-dot-label { font-size: 11px; padding: 2px 7px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .dg-dot-core::after {
+        content: "";
+        position: absolute;
+        inset: -9px;
+        border-radius: 50%;
+        border: 2px solid rgba(227, 185, 89, 0.85);
+        animation: dg-pulse 2.2s ease-out infinite;
+      }
+      .dg-dot.is-active .dg-dot-core::after { animation: none; opacity: 0; }
+      @keyframes dg-pulse {
+        0% { transform: scale(0.55); opacity: 0.9; }
+        70% { transform: scale(1.25); opacity: 0; }
+        100% { transform: scale(1.25); opacity: 0; }
+      }
+      .dg-pop:not([hidden]) { animation: dg-pop-in 0.28s cubic-bezier(0.2, 0.6, 0.2, 1) both; }
+      @keyframes dg-pop-in {
+        from { opacity: 0; transform: translateY(14px) scale(0.98); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+    }
+    .dg-stage-hint {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      z-index: 2;
+      margin: 0;
+      padding: 7px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      background: rgba(10, 14, 10, 0.62);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      color: var(--dg-text);
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .dg-stage.has-pop .dg-stage-hint { opacity: 0; }
     .dg-hero-photo-note {
       position: absolute;
-      right: 16px;
-      bottom: 12px;
-      z-index: 1;
+      right: 12px;
+      top: 12px;
+      z-index: 2;
       margin: 0;
       padding: 3px 12px;
       border: 1px solid rgba(255, 255, 255, 0.28);
@@ -464,7 +706,61 @@ const starterTotal = starter.reduce((sum, s) => sum + priceValue(s.item), 0);
       font-weight: 700;
       letter-spacing: 0.14em;
       color: var(--dg-sub);
+      pointer-events: none;
     }
+    /* 商品カード（モバイル: 下部シート / デスクトップ: ドット近くに浮遊） */
+    .dg-pop {
+      position: absolute;
+      z-index: 5;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      max-height: 72%;
+      overflow-y: auto;
+      padding: 16px;
+      background: rgba(14, 19, 14, 0.82);
+    }
+    @media (min-width: 641px) {
+      .dg-pop { right: auto; bottom: auto; width: 340px; max-height: 86%; }
+    }
+    .dg-pop-close {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.10);
+      color: var(--dg-text);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .dg-pop-main { display: flex; gap: 14px; align-items: flex-start; }
+    .dg-pop-photo {
+      flex: 0 0 96px;
+      width: 96px;
+      height: 96px;
+      margin: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .dg-pop-photo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .dg-pop-body { min-width: 0; padding-right: 36px; }
+    .dg-pop-price {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--dg-accent);
+      line-height: 1.3;
+    }
+    .dg-pop-name { margin: 2px 0 0; font-size: 16px; font-weight: 800; line-height: 1.45; }
+    .dg-pop-desc { margin: 6px 0 0; font-size: 13px; color: var(--dg-sub); line-height: 1.6; }
+    .dg-pop-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .dg-pop-links a.is-primary { grid-column: 1 / -1; }
+    .dg-pop-note { margin: 10px 0 0; font-size: 11px; color: var(--dg-faint); }
     .dg-eyebrow {
       display: flex;
       align-items: center;
@@ -1047,7 +1343,7 @@ const starterTotal = starter.reduce((sum, s) => sum + priceValue(s.item), 0);
 
     /* ---------- Motion ---------- */
     @media (prefers-reduced-motion: no-preference) {
-      .dg-hero-panel { animation: dg-rise 0.8s cubic-bezier(0.2, 0.6, 0.2, 1) both; }
+      .dg-hero-head { animation: dg-rise 0.8s cubic-bezier(0.2, 0.6, 0.2, 1) both; }
       @keyframes dg-rise {
         from { opacity: 0; transform: translateY(18px); }
         to { opacity: 1; transform: translateY(0); }
