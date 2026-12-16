@@ -1538,6 +1538,37 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     .dg-diy-material-desc { margin: 0 0 10px; font-size: 13px; color: var(--dg-sub); line-height: 1.7; }
     .dg-diy-material-price { margin: 0 0 12px; font-size: 20px; font-weight: 700; color: var(--dg-accent); }
     .dg-diy-material-price span { margin-left: 8px; font-size: 11px; font-weight: 400; color: var(--dg-sub); }
+
+    /* ---------- 2026-12-16 デザイン見直し：枠の中に枠を作らない ----------
+       外側のカード（.dg-glass）だけが枠を持ち、中の要素は区切り線と余白で分ける。 */
+    .dg-settings, .dg-faq, .dg-diy, .dg-shelf, .dg-guide { padding: 20px; }
+    .dg-setting-chips { gap: 16px 12px; margin: 18px 0 14px; }
+    .dg-setting-chips li { border: 0; border-left: 2px solid var(--dg-accent); border-radius: 0; background: none; padding: 2px 0 2px 12px; }
+    .dg-budget-list, .dg-diy-list { gap: 0; }
+    .dg-budget-list li, .dg-diy-list li { border: 0; border-top: 1px solid var(--dg-border); border-radius: 0; background: none; padding: 14px 0; }
+    .dg-budget-list li:last-child, .dg-diy-list li:last-child { padding-bottom: 4px; }
+    .dg-diy-material { border: 0; border-top: 1px solid var(--dg-border); border-radius: 0; background: none; padding: 18px 0 0; margin-top: 18px; }
+    .dg-shelf-frame { border: 0; border-radius: 0; background: none; padding: 0; }
+    .dg-shelf-tier { padding: 10px 0 12px; }
+    .dg-shelf-tier:hover { background: none; }
+    .dg-shelf-tier:hover .dg-shelf-tier-label { text-decoration: underline; }
+    .dg-ambassador { border: 0; border-top: 1px solid var(--dg-border); border-radius: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 24px 0 0; }
+    .dg-foot { padding: clamp(20px, 5vw, 44px); }
+    .dg-foot-big { font-size: clamp(22px, 6.2vw, 38px); }
+    .dg-foot a:not(.dg-btn) { color: var(--dg-accent); }
+    .dg-foot a.dg-btn-primary { color: var(--dg-accent-ink); }
+    .dg-foot a.dg-btn-ghost { color: var(--dg-text); }
+    .dg-btn { text-align: center; }
+    .dg-starter-list { gap: 10px; }
+    .dg-starter-name { white-space: normal; line-height: 1.5; }
+    .dg-foot-big, .dg-ambassador-title, .dg-section-title, .dg-shelf-title { text-wrap: balance; }
+    @media (max-width: 560px) {
+      /* 段ごとの一覧：省略された商品名は読めないので、スマホでは段名と点数・金額だけにする */
+      .dg-shelf-chips { display: none; }
+      .dg-shelf-tier { justify-content: space-between; }
+      .dg-shelf-tier-sum { font-size: 14px; color: var(--dg-text); }
+      .dg-shelf-tier-sum::after { content: " ›"; color: var(--dg-accent); }
+    }
   </style>
 </body>
 </html>
