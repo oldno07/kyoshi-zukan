@@ -535,11 +535,15 @@ const yen = (n) => '¥' + n.toLocaleString('ja-JP');
     }
     .dg-guide-steps li {
       display: grid;
-      grid-template-columns: 34px 1fr;
+      grid-template-columns: 34px minmax(0, 1fr);
+      grid-template-rows: auto auto;
       column-gap: 14px;
       align-items: start;
+      min-width: 0;
     }
     .dg-guide-steps li::before {
+      grid-column: 1;
+      grid-row: 1 / span 2;
       counter-increment: dg-step;
       content: counter(dg-step);
       display: flex;
@@ -555,18 +559,23 @@ const yen = (n) => '¥' + n.toLocaleString('ja-JP');
       font-weight: 800;
     }
     .dg-guide-steps strong {
+      grid-column: 2;
+      grid-row: 1;
       display: block;
       font-size: 15px;
       line-height: 1.5;
     }
     .dg-guide-steps span {
+      grid-column: 2;
+      grid-row: 2;
       display: block;
+      overflow-wrap: anywhere;
       margin-top: 2px;
       font-size: 13px;
       color: var(--dg-sub);
     }
     @media (min-width: 720px) {
-      .dg-guide-steps { grid-template-columns: repeat(3, 1fr); }
+      .dg-guide-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
     .dg-section {
