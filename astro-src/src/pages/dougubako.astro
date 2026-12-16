@@ -24,6 +24,9 @@
  *   幅400px WebP data URIで ITEM_IMAGES に埋め込み（合計約121KB）。Amazon CDN直リンクはしない。
  * ヒーロー（2026-12-16修正）: 棚写真が見えないとの指摘でスクリムを弱め、
  *   パネルを小さく・半透明にして写真が主役になるよう調整。
+ * BARREL ROKI-350追加（2026-12-16）: 中段（2段目）に3枚並べて使用。
+ *   価格は公式（barrel-gl.com）¥24,990（1枚分）を合計に含める。ASIN未確認のため
+ *   Amazon等は商品名検索リンク＋公式リンク。写真なし。
  * UI改善（2026-12-16）: デザインは維持し使い勝手を改善。Amazonを主ボタン1つに、
  *   他モールは小さな副ボタン行へ。カードは写真左・情報右の横型に圧縮し、
  *   ヒーローと見方を短くして商品へ早く到達できるようにした。内容・リンクは不変。
@@ -70,6 +73,7 @@ function mallLinks(item) {
     { label: '楽天で探す', href: `https://hb.afl.rakuten.co.jp/ichiba/${RAKUTEN_AFFILIATE_ID}/?pc=${rakutenTarget}&link_type=hybrid_url` },
     { label: 'Yahoo!で探す', href: `https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=${YAHOO_SID}&pid=${YAHOO_PID}&vc_url=${yahooTarget}` },
     { label: 'メルカリで探す', href: `https://jp.mercari.com/search?keyword=${kw}&status=on_sale&afid=${MERCARI_AFID}` },
+    ...(item.official ? [{ label: '公式で見る', href: item.official }] : []),
   ];
 }
 
@@ -95,9 +99,10 @@ const categories = [
   },
   {
     id: 'middle', en: 'MIDDLE', title: '中段',
-    lead: '薄型ファンで風を通し、トレーに小さい株を並べる段。',
-    role: 'あなたの棚では、小さい株を並べて蒸れを防ぐ場所です。',
+    lead: 'パネルライト3枚で面で照らし、薄型ファンで風を通す段。',
+    role: 'あなたの棚では、面の光で均一に照らして小さい株を並べる場所です。',
     items: [
+      { name: 'BARREL ROKI-350 100W パネルライト', price: '¥24,990', desc: '2段目に3枚並べて使用。面で照らして段全体に光を届けます。価格は1枚分（公式価格）。', img: 'roki350', official: 'https://barrel-gl.com/products/ba-100w-fl' },
       { no: '07', name: 'ELUTENG USB 冷却ファン 14cm 2連', price: '¥1,845', desc: '棚の側面からゆるく風を通す薄型ファン。', img: 'eluteng' },
       { no: '08', name: 'BeGrit 育苗トレー 10枚セット 38×30cm 穴あき5枚＋受け皿5枚', price: '¥3,198', desc: '小さい株を並べるトレー。水やりの移動も一度で済みます。', img: 'begrit' },
     ],
@@ -160,6 +165,7 @@ const HOTSPOTS = [
   { img: 'glx', x: 50, y: 33, label: 'ライト', dir: 'r' },
   { img: 'barndoor', x: 60, y: 40, label: 'バンドア', dir: 'r' },
   { img: 'pispoer', x: 68, y: 21, label: 'ソケット', dir: 'r' },
+  { img: 'roki350', x: 20, y: 68, label: 'パネルライト×3', dir: 'r' },
   { img: 'sb_plus', x: 76, y: 57, label: '温湿度計', dir: 'l' },
   { img: 'eluteng', x: 92, y: 62, label: 'ファン', dir: 'l' },
   { img: 'yamazen', x: 93, y: 83, label: '循環ファン', dir: 'l' },
@@ -246,7 +252,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
         <li><span>4</span>つの段・範囲</li>
         <li><span>{yen(grandTotal)}</span>合計の目安*</li>
       </ul>
-      <p class="dg-meta-note">*掲載{totalItems}点の価格合計（同種の選択肢を含む）。価格は2026年12月16日時点。</p>
+      <p class="dg-meta-note">*合計は各アイテム1点分の価格で計算しています（同種の選択肢を含む。ROKI-350は3枚使用、価格は公式の1枚分）。価格は2026年12月16日時点。</p>
       <div class="dg-hero-cta">
         <a class="dg-btn dg-btn-primary" href="#top">棚の道具を見る</a>
         <a class="dg-btn dg-btn-ghost" href="https://www.instagram.com/aga.vest/" target="_blank" rel="noopener noreferrer">Instagram @aga.vest</a>
@@ -304,7 +310,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     <section class="dg-glass dg-guide" aria-label="このページの見方">
       <h2 class="dg-guide-title">見方</h2>
       <ol class="dg-guide-steps">
-        <li><strong>段を選ぶ</strong><span>上段＝光と風、中段＝風とトレー、下段＝パネル、棚全体＝電源と温湿度。</span></li>
+        <li><strong>段を選ぶ</strong><span>上段＝光と風、中段＝パネルライトと風、下段＝パネル、棚全体＝電源と温湿度。</span></li>
         <li><strong>価格を見る</strong><span>各カードに価格の目安を表示。段ごとの合計も見出しにあります。</span></li>
         <li><strong>比べて買う</strong><span>Amazonは商品ページへ直接。楽天・Yahoo!・メルカリは検索結果で価格比較できます。</span></li>
       </ol>
@@ -439,6 +445,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
       const img = li.querySelector('.dg-item-photo img');
       const popImg = document.getElementById('dg-pop-img');
       popImg.src = img ? img.src : '';
+      popImg.closest('figure').style.display = img ? '' : 'none';
       popImg.alt = img ? img.alt : '';
       document.getElementById('dg-pop-name').textContent = li.querySelector('.dg-item-name').textContent;
       document.getElementById('dg-pop-desc').textContent = li.querySelector('.dg-item-desc').textContent;
