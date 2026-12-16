@@ -227,7 +227,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>植物棚の道具箱 | AGAVEST</title>
+  <title>植物棚の道具箱｜アガベ棚ルームツアー | AGAVEST</title>
   <meta name="description" content="強い鋸歯と丸いボディを目指すアガベ棚の作り方。光・温度・風の設定値と、実際に使っている道具20点を段ごとにまとめました。" />
   <link rel="canonical" href="https://pelicanworks.site/dougubako/" />
 
@@ -254,6 +254,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
       <img class="dg-cover-img" src="/images/dougubako/dark-trio.webp" alt="暗い棚で照らされた、3株のアガベ" width="1000" height="1778" loading="eager" fetchpriority="high" />
       <div class="dg-cover-text">
         <p class="dg-eyebrow">AGAVEST &mdash; Plant Shelf Tools <span class="dg-pr-badge">PR</span></p>
+        <p class="dg-kicker">アガベ棚ルームツアー</p>
         <h1 class="dg-title">植物棚の道具箱</h1>
         <p class="dg-subtitle">強い鋸歯と丸いボディは、棚で作れる。</p>
         <ul class="dg-coverlines">
@@ -1838,6 +1839,17 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
       text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
     }
     .dg-front .dg-eyebrow { margin-bottom: 14px; }
+    .dg-front .dg-kicker {
+      margin: 0 0 6px;
+      padding-left: 10px;
+      border-left: 3px solid var(--dg-accent);
+      font-size: clamp(15px, 4.2vw, 19px);
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: 0.12em;
+      color: #fff;
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
+    }
 
     /* 表紙 */
     .dg-cover { position: relative; height: min(100svh, 900px); min-height: 600px; overflow: hidden; }
