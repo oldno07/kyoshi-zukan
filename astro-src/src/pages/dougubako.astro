@@ -28,7 +28,7 @@
  *   価格は公式（barrel-gl.com）¥24,990（1枚分）を合計に含める。ASIN未確認のため
  *   Amazon等は商品名検索リンク＋公式リンク。写真なし。
  * 内容充実（2026-12-16）: 設定値（照射12時間・28℃・湿度60%）・各道具3行・FAQ・予算別セット追加。
- *   KEYNICEは上段KN-818／中段KN-618に分割、SwitchBotスマートサーキュレーター追加（価格未確認は未表示）。
+ *   KEYNICEは上段中央・中段ともKN-618、KN-818は棚まわり、SwitchBotスマートサーキュレーター追加（価格未確認は未表示）。
  * UI改善（2026-12-16）: デザインは維持し使い勝手を改善。Amazonを主ボタン1つに、
  *   他モールは小さな副ボタン行へ。カードは写真左・情報右の横型に圧縮し、
  *   ヒーローと見方を短くして商品へ早く到達できるようにした。内容・リンクは不変。
@@ -100,7 +100,6 @@ const categories = [
       { no: '03', name: 'HaruDesign 植物育成ライト（GL-A/GL-X）用バンドア', price: '¥1,685', desc: '光の広がりを絞って、狙った株だけに当てる羽根。', img: 'barndoor', points: ['理由：光の広がりを絞って、狙った株だけ照らすため。', '注意：GL-A/GL-X専用。'] },
       { no: '04', name: 'ダクトレール コンセント0.5m ライティングレール', price: '¥2,480', desc: 'ライトを並べて吊るすレール。位置を自由に動かせます。', img: 'rail', points: ['理由：ライトの位置を株に合わせて動かせるように。', '使ってみて：自作ライティングスタンドにダクトレールを収納する設計。'] },
       { no: '05', name: 'Pispoer ダクトレール用ライト E26口金 電球なし 3個セット', asin: 'B0B6WHW734', price: '¥2,099', desc: 'レールに付けるソケット器具。角度調整ができます。', img: 'pispoer', points: ['理由：レールにE26ライトを取り付けるため。', '注意：電球なし。'] },
-      { name: 'KEYNICE クリップファン KN-818（上段）', asin: 'B09Z222QGG', desc: '上段は19cm大型ファンのKN-818。風量で選ぶならこれ一択。価格はリンク先で確認してください。', img: 'keynice818', points: ['理由：上段の空気を大きく動かす19cm大型ファン。', '使ってみて：風量で選ぶならこれ一択。'] },
     ],
   },
   {
@@ -110,7 +109,7 @@ const categories = [
     items: [
       { name: 'BARREL ROKI-350 100W パネルライト', price: '¥24,990', desc: '2段目に3枚並べて使用。面で照らして段全体に光を届けます。価格は1枚分（公式価格）。', img: 'roki350', official: 'https://barrel-gl.com/products/ba-100w-fl', points: ['理由：中段は面で均一に照らしたいのでパネルを3枚並べた。', '使ってみて：一点だけを強く照らす感じではなく面でしっかり照らしやすく、奥行きのある棚にムラなく回る。調光もしやすい。', '注意：1枚でも高価格。まず1枚からでも可。BARREL公式クーポン「agavest」で10%OFF。'] },
       { no: '07', name: 'ELUTENG USB 冷却ファン 14cm 2連', price: '¥1,845', desc: '棚の側面からゆるく風を通す薄型ファン。', img: 'eluteng', points: ['理由：14cmファン×2で28cm、奥行き30cm棚にジャストフィット。', '使ってみて：フックで取り付け簡単、風量も十分で片面装備で足りた。', '注意：USB給電（スプリッタと併用）。'] },
-      { name: 'KEYNICE 卓上扇風機 クリップ 自動首振り KN-618（中段）', asin: 'B07QJF8FGM', price: '¥3,680', desc: '2段目はKN-618。棚に挟んで使うクリップファン。自動首振り付き。', img: 'keynice', points: ['理由：中段の空気を動かす。クリップで棚に固定、自動首振り。'] },
+      { name: 'KEYNICE 卓上扇風機 クリップ 自動首振り KN-618', asin: 'B07QJF8FGM', price: '¥3,680', desc: '上段中央と2段目はKN-618。棚に挟んで使うクリップファン。自動首振り付き。', img: 'keynice', points: ['理由：棚の空気を動かす。クリップで棚に固定、自動首振り。'] },
       { no: '08', name: 'BeGrit 育苗トレー 10枚セット 38×30cm 穴あき5枚＋受け皿5枚', price: '¥3,198', desc: '小さい株を並べるトレー。水やりの移動も一度で済みます。', img: 'begrit', points: ['理由：水受けと棚の汚れ防止。38×30cm。', '注意：棚の奥行きと要相談。'] },
     ],
   },
@@ -128,7 +127,8 @@ const categories = [
     role: 'あなたの棚では、照射時間と温湿度を毎日手で管理しなくて済む仕組みです。',
     items: [
       { no: '10', name: 'TP-Link Tapo スマートWi-Fi電源タップ Tapo P300', asin: 'B0D3HJNZ76', price: '¥5,800', desc: 'コンセント4口を個別にスケジュール制御。照射時間を自動化。', img: 'tapo', points: ['理由：ライトの点灯時間をアプリで管理するため。スマート電源で照明オンオフが自動。', '注意：Wi-Fi環境が必要。'] },
-      { no: '11', name: '山善 サーキュレーター 静音 10畳 AAS-KW15', asin: 'B07PQVRSP6', price: '¥6,156', desc: '部屋全体の空気を回すサーキュレーター。', img: 'yamazen', points: ['理由：部屋全体の空気を回して棚の環境を安定させる。', '注意：棚の外に置くスペースが必要。'] },
+      { no: '11', name: '山善 サーキュレーター 静音 10畳 AAS-KW15', asin: 'B07PQVRSP6', price: '¥6,156', desc: '棚の周りに設置して部屋全体の空気を回すサーキュレーター。', img: 'yamazen', points: ['理由：部屋全体の空気を回して棚の環境を安定させる。', '注意：棚の外に置くスペースが必要。'] },
+      { name: 'KEYNICE クリップファン KN-818', asin: 'B09Z222QGG', desc: '19cm大型のクリップファン。棚まわりで使用。風量で選ぶならこれ一択。価格はリンク先で確認してください。', img: 'keynice818', points: ['理由：空気を大きく動かす19cm大型ファン。', '使ってみて：風量で選ぶならこれ一択。'] },
       { name: 'SwitchBot 防水温湿度計', asin: 'B0BVLYPYT1', price: '¥1,980', desc: '水がかかっても平気なIP65防水。水やりする棚でも置きっぱなしで計測できます。', img: 'sb_waterproof', points: ['理由：棚の中の温湿度を測る。防水で水やり近くでも安心。', '注意：アプリ連携にはハブが要る場合あり。'] },
       { name: 'SwitchBot ハブ2 スマートリモコン', asin: 'B0BM8VS13P', price: '¥9,980', desc: '温湿度センサー付きハブ。棚の環境を条件に家電を自動化する司令塔。', img: 'sb_hub2', points: ['理由：温湿度計などのデータをまとめて見る・自動化するため。エアコンまで連携できる。', '注意：センサーとセットで使う。'] },
       { name: 'SwitchBot 温湿度計プロ', price: '¥3,480', desc: '大画面で温湿度と快適指数をひと目で確認。棚の前に置く表示器。', img: 'sb_pro', points: ['理由：大画面で温湿度をひと目で確認する表示器。'] },
@@ -174,7 +174,7 @@ const rokiExtra = priceValue(byImg('roki350')) * 2; // 3枚使用の追加2枚�
 const HOTSPOTS = [
   { img: 'rail', x: 50, y: 22, label: 'ダクトレール', dir: 'r' },
   { img: 'gla', x: 23, y: 26.5, label: 'ライト', dir: 'l' },
-  { img: 'keynice818', x: 48, y: 28, label: 'ファン', dir: 'l' },
+  { img: 'keynice', x: 48, y: 28, label: 'ファン', dir: 'l' },
   { img: 'glx', x: 65, y: 26.5, label: 'ライト', dir: 'r' },
   { img: 'barndoor', x: 52, y: 35, label: 'バンドア', dir: 'r' },
   { img: 'sb_plus', x: 15, y: 44, label: '温湿度計', dir: 'r' },
@@ -183,7 +183,6 @@ const HOTSPOTS = [
   { img: 'eluteng', x: 93, y: 53, label: 'ファン', dir: 'l' },
   { img: 'begrit', x: 50, y: 58.5, label: 'トレー', dir: 'r' },
   { img: 'brim', x: 33, y: 63, label: 'パネルライト', dir: 'r' },
-  { img: 'yamazen', x: 78, y: 65, label: '循環ファン', dir: 'l' },
 ];
 const allItems = categories.flatMap((cat) => cat.items);
 const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.img === h.img) })).filter((h) => h.item);
