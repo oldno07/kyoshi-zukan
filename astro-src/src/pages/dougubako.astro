@@ -219,8 +219,6 @@ const HOTSPOTS = [
   { img: 'brim', x: 32, y: 66, label: 'パネルライト', dir: 'r' },
 ];
 const allItems = categories.flatMap((cat) => cat.items);
-// 冒頭の組み方の案。'A'=表紙の写真＋導入＋タップ写真、'B'=タップ写真が一番上
-const HERO_VARIANT: 'A' | 'B' = 'A';
 const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.img === h.img) })).filter((h) => h.item);
 ---
 
@@ -250,23 +248,21 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
   </script>
 </head>
 <body class="dg-body">
-  <!-- 冒頭: A=表紙の写真に題名を重ね、タップできる棚写真は導入の後 / B=タップできる棚写真を一番上に置き、題名を重ねる -->
-  <header class={`dg-front is-${HERO_VARIANT.toLowerCase()}`}>
-    {HERO_VARIANT === 'A' && (
-      <div class="dg-cover">
-        <img class="dg-cover-img" src="/images/dougubako/dark-trio.webp" alt="暗い棚で照らされた、3株のアガベ" width="1000" height="1778" loading="eager" fetchpriority="high" />
-        <div class="dg-cover-text">
-          <p class="dg-eyebrow">AGAVEST &mdash; Plant Shelf Tools <span class="dg-pr-badge">PR</span></p>
-          <h1 class="dg-title">植物棚の道具箱</h1>
-          <p class="dg-subtitle">強い鋸歯と丸いボディは、棚で作れる。</p>
-          <ul class="dg-coverlines">
-            <li><b>照射12時間・28℃・風24時間</b>真似する設定値は、この3つだけ</li>
-            <li><b>道具{totalItems}点</b>実際に使っているものを、段ごとに全部</li>
-            <li><b>{yen(starterTotal)}から</b>最初にそろえる3点</li>
-          </ul>
-        </div>
+  <!-- 冒頭: 表紙の写真に題名と見出しを重ね、導入を読ませてから、タップできる棚写真へ -->
+  <header class="dg-front">
+    <div class="dg-cover">
+      <img class="dg-cover-img" src="/images/dougubako/dark-trio.webp" alt="暗い棚で照らされた、3株のアガベ" width="1000" height="1778" loading="eager" fetchpriority="high" />
+      <div class="dg-cover-text">
+        <p class="dg-eyebrow">AGAVEST &mdash; Plant Shelf Tools <span class="dg-pr-badge">PR</span></p>
+        <h1 class="dg-title">植物棚の道具箱</h1>
+        <p class="dg-subtitle">強い鋸歯と丸いボディは、棚で作れる。</p>
+        <ul class="dg-coverlines">
+          <li><b>照射12時間・28℃・風24時間</b>真似する設定値は、この3つだけ</li>
+          <li><b>道具{totalItems}点</b>実際に使っているものを、段ごとに全部</li>
+          <li><b>{yen(starterTotal)}から</b>最初にそろえる3点</li>
+        </ul>
       </div>
-    )}
+    </div>
 
     <section class="dg-intro" aria-label="この記事について">
       <p class="dg-intro-q">室内でアガベを育てていて、こんな悩みはありませんか。</p>
@@ -281,12 +277,10 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     </section>
 
     <div class="dg-hero">
-      {HERO_VARIANT === 'A' && (
-        <div class="dg-stage-head">
-          <p class="dg-stage-en">TAP THE SHELF</p>
-          <h2 class="dg-stage-title">棚の道具を、写真から探す</h2>
-        </div>
-      )}
+      <div class="dg-stage-head">
+        <p class="dg-stage-en">TAP THE SHELF</p>
+        <h2 class="dg-stage-title">棚の道具を、写真から探す</h2>
+      </div>
     <div class="dg-stage" id="dg-stage">
       {heroImage && (
         <img class="dg-stage-img" src={heroImage} alt="アガベ棚の全景。○と名称ラベルをタップすると、その場所の道具がわかります" loading="eager" />
@@ -302,13 +296,6 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
           aria-expanded="false"
         ><span class="dg-dot-core" aria-hidden="true"></span><span class="dg-dot-line" aria-hidden="true"></span><span class="dg-dot-label" aria-hidden="true">{h.label}</span></button>
       ))}
-      {HERO_VARIANT === 'B' && (
-        <div class="dg-stage-cover">
-          <p class="dg-eyebrow">AGAVEST &mdash; Plant Shelf Tools <span class="dg-pr-badge">PR</span></p>
-          <h1 class="dg-title">植物棚の道具箱</h1>
-          <p class="dg-subtitle">強い鋸歯と丸いボディは、棚で作れる。</p>
-        </div>
-      )}
       <p class="dg-stage-hint" id="dg-hint">○をタップすると、その場所の道具が出ます</p>
       <p class="dg-hero-photo-note">実際の棚</p>
 
@@ -1826,17 +1813,8 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     }
 
     /* ---------- 2026-12-17 冒頭を雑誌の組み方に ----------
-       A: 表紙の写真に題名と見出しを重ね、導入を読ませてから、タップできる棚写真へ。
-       B: タップできる棚写真を一番上に置き、題名を写真の下側に重ねる。 */
-    .dg-front { display: flex; flex-direction: column; }
+       表紙の写真に題名と見出しを重ね、導入を読ませてから、タップできる棚写真へ。 */
     .dg-front .dg-hero { padding: 0; }
-    .dg-front.is-a .dg-cover { order: 0; }
-    .dg-front.is-a .dg-intro { order: 1; }
-    .dg-front.is-a .dg-hero { order: 2; }
-    .dg-front.is-a .dg-hero-foot { order: 3; }
-    .dg-front.is-b .dg-hero { order: 0; }
-    .dg-front.is-b .dg-intro { order: 1; }
-    .dg-front.is-b .dg-hero-foot { order: 2; }
     .dg-front .dg-hero-foot { width: 100%; margin: 24px auto 0; padding: 0 20px 8px; }
     .dg-front .dg-title,
     .dg-front .dg-subtitle,
@@ -1862,7 +1840,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     }
     .dg-front .dg-eyebrow { margin-bottom: 14px; }
 
-    /* 表紙（A） */
+    /* 表紙 */
     .dg-cover { position: relative; height: min(100svh, 900px); min-height: 600px; overflow: hidden; }
     .dg-cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
     .dg-cover::after {
@@ -1888,32 +1866,14 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     .dg-intro-body { margin: 12px 0 0; font-size: 15px; line-height: 1.85; color: var(--dg-sub); }
     .dg-intro-body strong { color: var(--dg-text); }
 
-    /* タップできる棚写真（A：導入の後に見出しつきで） */
+    /* タップできる棚写真（導入の後に見出しつきで） */
     .dg-stage-head { max-width: 920px; margin: 0 auto; padding: 48px 20px 0; }
     .dg-stage-en { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.34em; color: var(--dg-accent); }
     .dg-stage-title { margin: 6px 0 0; font-size: 24px; font-weight: 700; line-height: 1.4; }
-    .dg-front.is-a .dg-stage { width: calc(100% - 32px); margin: 18px auto 0; }
+    .dg-front .dg-stage { width: calc(100% - 32px); margin: 18px auto 0; }
 
-    /* タップできる棚写真（B：一番上に、題名を重ねて） */
-    .dg-front.is-b .dg-stage { margin: 0 auto; border: 0; border-radius: 0; box-shadow: none; }
-    .dg-stage-cover {
-      position: absolute;
-      z-index: 2;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 72px 20px 22px;
-      background: linear-gradient(180deg, rgba(7, 10, 7, 0) 0%, rgba(7, 10, 7, 0.86) 48%, #070a07 100%);
-      pointer-events: none;
-    }
-    .dg-stage-cover .dg-title { font-size: clamp(40px, 11vw, 64px); }
     /* left:50% だと幅が半分しか取れず3行に折れていたので、文字の幅に合わせる */
     .dg-stage-hint { width: max-content; max-width: calc(100% - 24px); }
-    .dg-front.is-b .dg-stage-hint { top: 14px; bottom: auto; left: 14px; transform: none; }
-    .dg-front.is-b .dg-hero-photo-note { display: none; }
-    @media (min-width: 641px) {
-      .dg-front.is-b .dg-stage { margin-top: 20px; border-radius: 24px; }
-    }
   </style>
 </body>
 </html>
