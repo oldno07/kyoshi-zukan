@@ -1669,6 +1669,9 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
       .dg-factors { grid-template-columns: 2fr 1fr 1fr; column-gap: 24px; }
       .dg-factor { border-bottom: 1px solid var(--dg-border); }
     }
-  </style>
+      /* 2026-12-16 改行位置：文節の切れ目（ビルド時に入る<wbr>）でだけ改行する */
+    .dg-main, .dg-hero { word-break: keep-all; overflow-wrap: anywhere; line-break: strict; }
+    .dg-main :global(.nobr), .dg-hero :global(.nobr) { white-space: nowrap; }
+</style>
 </body>
 </html>
