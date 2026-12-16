@@ -13,7 +13,7 @@
  *   astro-src/public/images/ へ移し、パス参照に差し替えること。
  *
  * アイテムのリンク（2026-12-16変更）:
- *   各アイテムの keyword から、Amazon・楽天・Yahoo!ショッピングの
+ *   各アイテムの keyword から、Amazon・楽天・Yahoo!ショッピング・メルカリの
  *   アフィリエイト検索リンクを自動生成する。アイテム追加は keyword を
  *   1行足すだけ。特定商品へ直接飛ばしたい場合は link にURLを書くと
  *   そちらが優先され、ボタンは「商品を見る」1つになる。
@@ -26,8 +26,9 @@ const AMAZON_TAG = 'onamzoldno07-22';
 const RAKUTEN_AFFILIATE_ID = '5af8d5d7.9de7381e.5af8d5d8.52502634';
 const YAHOO_SID = '3353604';
 const YAHOO_PID = '892776942';
+const MERCARI_AFID = '0504401354';
 
-// 実商品リンク: AmazonはASIN確定リンク（asin無しは商品名検索）、楽天/Yahooは商品名検索
+// 実商品リンク: AmazonはASIN確定リンク（asin無しは商品名検索）、楽天/Yahoo/メルカリは商品名検索
 function mallLinks(item) {
   const kw = encodeURIComponent(item.name);
   const rakutenTarget = encodeURIComponent(`https://search.rakuten.co.jp/search/mall/${kw}/`);
@@ -38,6 +39,7 @@ function mallLinks(item) {
       : { label: 'Amazonで探す', href: `https://www.amazon.co.jp/s?k=${kw}&tag=${AMAZON_TAG}` },
     { label: '楽天で探す', href: `https://hb.afl.rakuten.co.jp/ichiba/${RAKUTEN_AFFILIATE_ID}/?pc=${rakutenTarget}&link_type=hybrid_url` },
     { label: 'Yahoo!で探す', href: `https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=${YAHOO_SID}&pid=${YAHOO_PID}&vc_url=${yahooTarget}` },
+    { label: 'メルカリで探す', href: `https://jp.mercari.com/search?keyword=${kw}&status=on_sale&afid=${MERCARI_AFID}` },
   ];
 }
 
@@ -152,7 +154,7 @@ for (const cat of categories) {
     <p class="dg-pr">
       このページにはアフィリエイトリンク（PR）が含まれます。
       Amazonのアソシエイトとして、AGAVESTは適格販売により収入を得ています。
-      Amazonのリンクは実際に使っている商品ページへ、楽天・Yahoo!は商品名の検索結果へ飛びます。価格は2026年12月16日時点の表示です。
+      Amazonのリンクは実際に使っている商品ページへ、楽天・Yahoo!・メルカリは商品名の検索結果へ飛びます。価格は2026年12月16日時点の表示です。
     </p>
 
     {categories.map((cat, ci) => (
@@ -195,7 +197,7 @@ for (const cat of categories) {
       <p class="dg-foot-pr">
         このページにはアフィリエイトリンク（PR）が含まれます。
         Amazonのアソシエイトとして、AGAVESTは適格販売により収入を得ています。
-        Amazonのリンクは実際に使っている商品ページへ、楽天・Yahoo!は商品名の検索結果へ飛びます。価格は2026年12月16日時点の表示です。
+        Amazonのリンクは実際に使っている商品ページへ、楽天・Yahoo!・メルカリは商品名の検索結果へ飛びます。価格は2026年12月16日時点の表示です。
       </p>
     </footer>
   </main>
