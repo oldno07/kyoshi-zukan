@@ -6,6 +6,8 @@
  * AGAVEST（@aga.vest）の植物棚で実際に使っているアイテムの紹介ページ。
  * 鋸歯生物研究所・図鑑とは温度を分けた実用品ページ（2026-12-16追加）。
  * デザイン刷新（2026-12-16）: 「この棚、まるごと真似できる」レシピ型の誌面。
+ * グラスモーフィズム刷新（2026-12-16）: すりガラスカード＋固定アンビエント背景、
+ *   合計目安・現在地ナビ・大きなタップ領域で離脱を防ぐUI/UX。内容・リンクは不変。
  *
  * ヒーロー写真（2026-12-16実施）:
  *   棚全景写真を圧縮（幅900px WebP）し、data URIで heroImage に
@@ -95,6 +97,14 @@ for (const cat of categories) {
     item.no = String(counter).padStart(2, '0');
   }
 }
+// 合計目安（価格文字列から自動計算。アイテム追加時に手で直さなくてよい）
+const priceValue = (item) => Number(String(item.price ?? '').replace(/[^0-9]/g, '')) || 0;
+for (const cat of categories) {
+  cat.total = cat.items.reduce((sum, item) => sum + priceValue(item), 0);
+}
+const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
+const grandTotal = categories.reduce((sum, cat) => sum + cat.total, 0);
+const yen = (n) => '¥' + n.toLocaleString('ja-JP');
 ---
 
 <!doctype html>
@@ -123,62 +133,85 @@ for (const cat of categories) {
   </script>
 </head>
 <body class="dg-body">
-  <!-- ヒーロー: 棚全景写真（data URI埋め込み）＋CSSスポットライト＋暗転グラデーション -->
+  <!-- ヒーロー: 棚全景写真＋暗転スクリム＋ガラスパネル -->
   <header class="dg-hero">
     {heroImage && (
       <img class="dg-hero-img" src={heroImage} alt="アガベ棚の全景" loading="eager" />
     )}
     <div class="dg-hero-inner">
-      <p class="dg-eyebrow">AGAVEST &mdash; Plant Shelf Tools</p>
-      <h1 class="dg-title">植物棚の<br />道具箱</h1>
-      <p class="dg-subtitle">この棚、まるごと真似できる。</p>
-      <p class="dg-lead">
-        アガベ棚で実際に使っているアイテムを、全部並べました。<br />
-        上段・中段・下段で道具が違います。室内で育てるのに、結局これが残りました。
-      </p>
-      <ul class="dg-meta">
-        <li><span>17</span> Items</li>
-        <li><span>04</span> Categories</li>
-        <li><span>@aga.vest</span> Shelf</li>
-      </ul>
+      <div class="dg-glass dg-hero-panel">
+        <p class="dg-eyebrow">AGAVEST &mdash; Plant Shelf Tools <span class="dg-pr-badge">PR</span></p>
+        <h1 class="dg-title">植物棚の道具箱</h1>
+        <p class="dg-subtitle">この棚、まるごと真似できる。</p>
+        <p class="dg-lead">
+          アガベ棚で実際に使っているアイテムを、全部並べました。
+          上段・中段・下段で道具が違います。室内で育てるのに、結局これが残りました。
+        </p>
+        <ul class="dg-meta">
+          <li><span>{totalItems}</span>アイテム</li>
+          <li><span>4</span>つの段・範囲</li>
+          <li><span>{yen(grandTotal)}</span>合計の目安*</li>
+        </ul>
+        <p class="dg-meta-note">*掲載{totalItems}点の価格合計（同種の選択肢を含む）。価格は2026年12月16日時点。</p>
+        <div class="dg-hero-cta">
+          <a class="dg-btn dg-btn-primary" href="#top">棚の道具を見る</a>
+          <a class="dg-btn dg-btn-ghost" href="https://www.instagram.com/aga.vest/" target="_blank" rel="noopener noreferrer">Instagram @aga.vest</a>
+        </div>
+      </div>
     </div>
   </header>
 
   <nav class="dg-nav" aria-label="カテゴリ">
-    {categories.map((cat) => (
-      <a href={`#${cat.id}`}><span>{cat.en}</span>{cat.title}</a>
-    ))}
+    <div class="dg-glass dg-nav-inner">
+      {categories.map((cat) => (
+        <a href={`#${cat.id}`} data-nav={cat.id}>{cat.title}<span>{cat.items.length}点</span></a>
+      ))}
+    </div>
   </nav>
 
   <main class="dg-main">
-    <p class="dg-pr">
+    <p class="dg-glass dg-pr">
       このページにはアフィリエイトリンク（PR）が含まれます。
       Amazonのアソシエイトとして、AGAVESTは適格販売により収入を得ています。
       Amazonのリンクは実際に使っている商品ページへ、楽天・Yahoo!・メルカリは商品名の検索結果へ飛びます。価格は2026年12月16日時点の表示です。
     </p>
 
+    <section class="dg-glass dg-guide" aria-label="このページの見方">
+      <h2 class="dg-guide-title">見方</h2>
+      <ol class="dg-guide-steps">
+        <li><strong>段を選ぶ</strong><span>上段＝光と風、中段＝風とトレー、下段＝パネル、棚全体＝電源と温湿度。</span></li>
+        <li><strong>価格を見る</strong><span>各カードに価格の目安を表示。段ごとの合計も見出しにあります。</span></li>
+        <li><strong>比べて買う</strong><span>Amazonは商品ページへ直接。楽天・Yahoo!・メルカリは検索結果で価格比較できます。</span></li>
+      </ol>
+    </section>
+
     {categories.map((cat, ci) => (
       <section class="dg-section" id={cat.id}>
         <div class="dg-section-head">
           <p class="dg-section-en">{String(ci + 1).padStart(2, '0')} &mdash; {cat.en}</p>
-          <h2 class="dg-section-title">{cat.title}</h2>
+          <div class="dg-section-row">
+            <h2 class="dg-section-title">{cat.title}</h2>
+            <p class="dg-section-sum">{cat.items.length}点 &middot; 合計目安 {yen(cat.total)}</p>
+          </div>
           <p class="dg-section-lead">{cat.lead}</p>
         </div>
         <ul class="dg-items">
           {cat.items.map((item) => (
-            <li class="dg-item">
-              <p class="dg-item-no">{item.no}</p>
-              <div class="dg-item-body">
-                <h3 class="dg-item-name">{item.name}</h3>
-                <p class="dg-item-desc">{item.desc}</p>
-                {item.price && <p class="dg-item-keyword">{item.price}（2026年12月16日時点）</p>}
-                <div class="dg-item-links">
-                    {mallLinks(item).map((mall) => (
-                      <a class="dg-item-link" href={mall.href} target="_blank" rel="nofollow sponsored noopener">
-                        {mall.label}
-                      </a>
-                    ))}
-                  </div>
+            <li class="dg-glass dg-item">
+              <div class="dg-item-top">
+                <p class="dg-item-no">{item.no}</p>
+                {item.price && (
+                  <p class="dg-item-price">{item.price}<span>2026年12月16日時点</span></p>
+                )}
+              </div>
+              <h3 class="dg-item-name">{item.name}</h3>
+              <p class="dg-item-desc">{item.desc}</p>
+              <div class="dg-item-links">
+                {mallLinks(item).map((mall, mi) => (
+                  <a class={mi === 0 ? 'dg-item-link is-primary' : 'dg-item-link'} href={mall.href} target="_blank" rel="nofollow sponsored noopener">
+                    {mall.label}
+                  </a>
+                ))}
               </div>
             </li>
           ))}
@@ -186,14 +219,18 @@ for (const cat of categories) {
       </section>
     ))}
 
-    <footer class="dg-foot">
-      <p class="dg-foot-big">あなたの棚は、<br />どうしてますか？</p>
+    <footer class="dg-glass dg-foot">
+      <p class="dg-foot-big">あなたの棚は、どうしてますか？</p>
       <p>
         棚の様子や育成の話は Instagram
         <a href="https://www.instagram.com/aga.vest/" target="_blank" rel="noopener noreferrer">@aga.vest</a>
         で発信しています。
       </p>
-      <p><a href="/">PelicanWorks トップへ戻る</a></p>
+      <div class="dg-hero-cta">
+        <a class="dg-btn dg-btn-primary" href="https://www.instagram.com/aga.vest/" target="_blank" rel="noopener noreferrer">@aga.vest を見る</a>
+        <a class="dg-btn dg-btn-ghost" href="#top">道具一覧へ戻る</a>
+      </div>
+      <p class="dg-foot-top"><a href="/">PelicanWorks トップへ戻る</a></p>
       <p class="dg-foot-pr">
         このページにはアフィリエイトリンク（PR）が含まれます。
         Amazonのアソシエイトとして、AGAVESTは適格販売により収入を得ています。
@@ -202,59 +239,93 @@ for (const cat of categories) {
     </footer>
   </main>
 
+  <script>
+    // 現在表示中の段をナビでハイライト（離脱防止の現在地表示）
+    const navLinks = document.querySelectorAll('[data-nav]');
+    const sections = document.querySelectorAll('.dg-section');
+    if ('IntersectionObserver' in window && navLinks.length && sections.length) {
+      const setActive = (id) => {
+        navLinks.forEach((a) => {
+          const on = a.getAttribute('data-nav') === id;
+          a.classList.toggle('is-active', on);
+          if (on) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      };
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) setActive(entry.target.id);
+          });
+        },
+        { rootMargin: '-30% 0px -60% 0px' }
+      );
+      sections.forEach((s) => observer.observe(s));
+    }
+  </script>
+
   <style>
     :root {
-      --dg-bg: #0a0b0a;
-      --dg-panel: #12140f;
-      --dg-line: #262a22;
-      --dg-text: #f2efe6;
-      --dg-sub: #b9bcae;
-      --dg-faint: #8a8d80;
-      --dg-accent: #c8a24a;
+      --dg-text: #f7f4ea;
+      --dg-sub: #dde1d0;
+      --dg-faint: #bcc1ab;
+      --dg-accent: #e3b959;
+      --dg-accent-ink: #1c1503;
+      --dg-glass: rgba(16, 22, 16, 0.58);
+      --dg-glass-strong: rgba(14, 19, 14, 0.78);
+      --dg-border: rgba(255, 255, 255, 0.16);
+      --dg-radius: 20px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     .dg-body {
       margin: 0;
-      background: var(--dg-bg);
       color: var(--dg-text);
       font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
-      line-height: 1.8;
+      line-height: 1.75;
       -webkit-font-smoothing: antialiased;
+      background: #070a07;
+    }
+    /* 育成ライトの光だまりを思わせる固定アンビエント背景（ガラスの下地） */
+    .dg-body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 560px 380px at 12% 8%, rgba(255, 205, 110, 0.20), transparent 65%),
+        radial-gradient(ellipse 520px 420px at 88% 22%, rgba(120, 200, 140, 0.16), transparent 65%),
+        radial-gradient(ellipse 640px 460px at 50% 78%, rgba(255, 190, 90, 0.12), transparent 65%),
+        radial-gradient(ellipse 480px 380px at 8% 92%, rgba(90, 160, 110, 0.14), transparent 65%),
+        linear-gradient(180deg, #0a100a 0%, #070a07 45%, #0a0f09 100%);
     }
 
-    /* ---------- Hero: CSS spotlight shelf ---------- */
+    /* ---------- Glassmorphism 共通 ---------- */
+    .dg-glass {
+      background: var(--dg-glass);
+      border: 1px solid var(--dg-border);
+      border-radius: var(--dg-radius);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+        0 18px 40px rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+    }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .dg-glass { background: rgba(16, 22, 16, 0.94); }
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--dg-accent);
+      outline-offset: 3px;
+    }
+
+    /* ---------- Hero ---------- */
     .dg-hero {
       position: relative;
       overflow: hidden;
-      padding: 88px 24px 72px;
-      background:
-        radial-gradient(ellipse 420px 300px at 22% 88%, rgba(255, 214, 140, 0.20), transparent 65%),
-        radial-gradient(ellipse 380px 280px at 55% 92%, rgba(255, 205, 120, 0.16), transparent 65%),
-        radial-gradient(ellipse 340px 260px at 84% 88%, rgba(255, 214, 140, 0.13), transparent 65%),
-        radial-gradient(ellipse 900px 500px at 50% -10%, rgba(200, 162, 74, 0.10), transparent 60%),
-        linear-gradient(180deg, #050605 0%, #0a0b0a 78%, #0d0f0b 100%);
-    }
-    /* shelf lines + light cones */
-    .dg-hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        conic-gradient(from 180deg at 22% 0%, transparent 0deg, rgba(255, 220, 160, 0.07) 14deg, transparent 30deg),
-        conic-gradient(from 180deg at 55% 0%, transparent 0deg, rgba(255, 220, 160, 0.06) 14deg, transparent 30deg),
-        conic-gradient(from 180deg at 84% 0%, transparent 0deg, rgba(255, 220, 160, 0.05) 14deg, transparent 30deg),
-        repeating-linear-gradient(180deg, transparent 0 118px, rgba(242, 239, 230, 0.055) 118px 119px, transparent 119px 238px);
-      pointer-events: none;
-    }
-    .dg-hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(180deg, rgba(5, 6, 5, 0.62) 0%, rgba(5, 6, 5, 0.38) 45%, rgba(5, 6, 5, 0.72) 82%, var(--dg-bg) 100%),
-        linear-gradient(90deg, rgba(5, 6, 5, 0.55) 0%, transparent 60%);
-      pointer-events: none;
+      padding: clamp(56px, 10vw, 96px) 20px clamp(40px, 7vw, 64px);
     }
     .dg-hero-img {
       position: absolute;
@@ -262,138 +333,259 @@ for (const cat of categories) {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.85;
       object-position: center 38%;
+      opacity: 0.9;
+    }
+    .dg-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(5, 8, 5, 0.55) 0%, rgba(5, 8, 5, 0.30) 45%, rgba(7, 10, 7, 0.88) 100%),
+        linear-gradient(90deg, rgba(5, 8, 5, 0.45) 0%, transparent 65%);
+      pointer-events: none;
     }
     .dg-hero-inner {
       position: relative;
       z-index: 1;
-      max-width: 880px;
+      max-width: 920px;
       margin: 0 auto;
     }
+    .dg-hero-panel {
+      max-width: 680px;
+      padding: clamp(26px, 5vw, 44px);
+      background: var(--dg-glass-strong);
+    }
     .dg-eyebrow {
-      margin: 0 0 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px;
       font-size: 11px;
-      letter-spacing: 0.42em;
+      font-weight: 700;
+      letter-spacing: 0.34em;
       text-transform: uppercase;
+      color: var(--dg-accent);
+    }
+    .dg-pr-badge {
+      padding: 2px 10px;
+      border: 1px solid rgba(227, 185, 89, 0.65);
+      border-radius: 999px;
+      letter-spacing: 0.18em;
       color: var(--dg-accent);
     }
     .dg-title {
       margin: 0;
-      font-size: clamp(52px, 13vw, 104px);
+      font-size: clamp(42px, 10vw, 76px);
       font-weight: 800;
-      line-height: 1.12;
+      line-height: 1.15;
       letter-spacing: 0.04em;
     }
     .dg-subtitle {
-      margin: 28px 0 0;
+      margin: 16px 0 0;
       font-size: clamp(17px, 4.6vw, 22px);
-      font-weight: 700;
-      letter-spacing: 0.14em;
+      font-weight: 800;
+      letter-spacing: 0.1em;
       color: var(--dg-accent);
     }
     .dg-lead {
-      margin: 20px 0 0;
+      margin: 14px 0 0;
       font-size: 15px;
       color: var(--dg-sub);
-      max-width: 34em;
+      max-width: 36em;
     }
     .dg-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
       list-style: none;
-      margin: 44px 0 0;
-      padding: 20px 0 0;
-      border-top: 1px solid var(--dg-line);
-      font-size: 11px;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
+      margin: 26px 0 0;
+      padding: 0;
+      font-size: 12px;
       color: var(--dg-faint);
     }
-    .dg-meta li { padding-right: 28px; margin-right: 28px; border-right: 1px solid var(--dg-line); }
-    .dg-meta li:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+    .dg-meta li {
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+    }
     .dg-meta span {
       display: block;
-      font-size: 26px;
-      letter-spacing: 0.06em;
+      font-size: clamp(20px, 5vw, 27px);
+      font-weight: 800;
+      line-height: 1.25;
       color: var(--dg-text);
-      font-weight: 700;
-      line-height: 1.3;
-      text-transform: none;
+      letter-spacing: 0.02em;
     }
+    .dg-meta-note {
+      margin: 10px 0 0;
+      font-size: 11px;
+      color: var(--dg-faint);
+    }
+    .dg-hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .dg-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      transition: transform 0.18s, background 0.18s, border-color 0.18s;
+    }
+    .dg-btn-primary {
+      background: var(--dg-accent);
+      border: 1px solid var(--dg-accent);
+      color: var(--dg-accent-ink);
+    }
+    .dg-btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--dg-text);
+    }
+    .dg-btn:hover { transform: translateY(-1px); }
+    .dg-btn-ghost:hover { background: rgba(255, 255, 255, 0.16); }
 
-    /* ---------- Sticky category nav ---------- */
+    /* ---------- Sticky glass nav ---------- */
     .dg-nav {
       position: sticky;
-      top: 0;
-      z-index: 10;
+      top: 10px;
+      z-index: 20;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    .dg-nav-inner {
       display: flex;
-      justify-content: center;
-      gap: 4px;
-      padding: 10px 12px;
-      background: rgba(10, 11, 10, 0.88);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--dg-line);
+      gap: 6px;
+      padding: 6px;
+      border-radius: 999px;
       overflow-x: auto;
       scrollbar-width: none;
     }
-    .dg-nav::-webkit-scrollbar { display: none; }
+    .dg-nav-inner::-webkit-scrollbar { display: none; }
     .dg-nav a {
-      flex: 0 0 auto;
-      padding: 7px 16px;
-      border: 1px solid transparent;
+      flex: 1 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 18px;
       border-radius: 999px;
       color: var(--dg-sub);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
       text-decoration: none;
-      transition: color 0.2s, border-color 0.2s;
+      transition: background 0.18s, color 0.18s;
     }
     .dg-nav a span {
-      margin-right: 8px;
-      font-size: 10px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--dg-accent);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--dg-faint);
     }
-    .dg-nav a:hover, .dg-nav a:focus-visible {
-      color: var(--dg-text);
-      border-color: var(--dg-line);
+    .dg-nav a:hover { background: rgba(255, 255, 255, 0.10); color: var(--dg-text); }
+    .dg-nav a.is-active {
+      background: var(--dg-accent);
+      color: var(--dg-accent-ink);
     }
+    .dg-nav a.is-active span { color: rgba(28, 21, 3, 0.72); }
 
     /* ---------- Main ---------- */
     .dg-main {
-      max-width: 880px;
+      max-width: 920px;
       margin: 0 auto;
-      padding: 40px 24px 80px;
+      padding: 28px 16px 72px;
     }
     .dg-pr {
       margin: 0;
-      padding: 14px 18px;
-      border: 1px solid var(--dg-line);
-      border-radius: 4px;
-      background: var(--dg-panel);
+      padding: 16px 20px;
       font-size: 12px;
       line-height: 1.9;
-      color: var(--dg-faint);
+      color: var(--dg-sub);
+    }
+    .dg-guide {
+      margin-top: 20px;
+      padding: 22px 24px;
+    }
+    .dg-guide-title {
+      margin: 0 0 14px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      color: var(--dg-accent);
+    }
+    .dg-guide-steps {
+      display: grid;
+      gap: 14px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      counter-reset: dg-step;
+    }
+    .dg-guide-steps li {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      column-gap: 14px;
+      align-items: start;
+    }
+    .dg-guide-steps li::before {
+      counter-increment: dg-step;
+      content: counter(dg-step);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(227, 185, 89, 0.6);
+      background: rgba(227, 185, 89, 0.14);
+      color: var(--dg-accent);
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .dg-guide-steps strong {
+      display: block;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .dg-guide-steps span {
+      display: block;
+      margin-top: 2px;
+      font-size: 13px;
+      color: var(--dg-sub);
+    }
+    @media (min-width: 720px) {
+      .dg-guide-steps { grid-template-columns: repeat(3, 1fr); }
     }
 
     .dg-section {
-      margin-top: 96px;
-      scroll-margin-top: 76px;
-    }
-    .dg-section-head {
-      padding-bottom: 28px;
-      border-bottom: 1px solid var(--dg-text);
+      margin-top: clamp(56px, 9vw, 88px);
+      scroll-margin-top: 92px;
     }
     .dg-section-en {
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       font-size: 11px;
-      letter-spacing: 0.42em;
+      font-weight: 700;
+      letter-spacing: 0.4em;
       text-transform: uppercase;
       color: var(--dg-accent);
+    }
+    .dg-section-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 18px;
     }
     .dg-section-title {
       margin: 0;
@@ -402,102 +594,141 @@ for (const cat of categories) {
       line-height: 1.25;
       letter-spacing: 0.06em;
     }
-    .dg-section-lead {
-      margin: 16px 0 0;
-      font-size: 15px;
+    .dg-section-sum {
+      margin: 0;
+      padding: 4px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      font-size: 13px;
+      font-weight: 700;
       color: var(--dg-sub);
-      max-width: 36em;
     }
-
-    .dg-items {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-    .dg-item {
-      display: grid;
-      grid-template-columns: 72px 1fr;
-      gap: 8px 20px;
-      padding: 36px 0;
-      border-bottom: 1px solid var(--dg-line);
-    }
-    .dg-item-no {
-      margin: 4px 0 0;
-      font-size: 30px;
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: 0.04em;
-      color: transparent;
-      -webkit-text-stroke: 1px var(--dg-accent);
-    }
-    .dg-item-name {
-      margin: 0;
-      font-size: clamp(19px, 5vw, 23px);
-      font-weight: 800;
-      line-height: 1.45;
-      letter-spacing: 0.03em;
-    }
-    .dg-item-desc {
-      margin: 10px 0 0;
+    .dg-section-lead {
+      margin: 12px 0 0;
       font-size: 15px;
       color: var(--dg-sub);
       max-width: 38em;
     }
-    .dg-item-keyword {
-      margin: 12px 0 0;
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      color: var(--dg-faint);
-    }
-    .dg-item-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 20px;
-    }
-    .dg-item-link {
-      display: inline-block;
-      padding: 10px 22px;
-      border: 1px solid #4a4d42;
-      border-radius: 999px;
-      color: var(--dg-text);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-decoration: none;
-      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
-    }
-    .dg-item-link:hover, .dg-item-link:focus-visible {
-      background: var(--dg-accent);
-      border-color: var(--dg-accent);
-      color: #141005;
-      transform: translateY(-1px);
-    }
-    .dg-item-pending {
-      margin: 16px 0 0;
-      font-size: 13px;
-      color: var(--dg-faint);
-    }
 
-    /* ---------- Footer ---------- */
-    .dg-foot {
-      margin-top: 120px;
-      padding-top: 56px;
-      border-top: 1px solid var(--dg-text);
+    .dg-items {
+      display: grid;
+      gap: 18px;
+      list-style: none;
+      margin: 26px 0 0;
+      padding: 0;
+    }
+    @media (min-width: 720px) {
+      .dg-items { grid-template-columns: 1fr 1fr; }
+    }
+    .dg-item {
+      display: flex;
+      flex-direction: column;
+      padding: 22px 22px 20px;
+      transition: transform 0.18s, border-color 0.18s;
+    }
+    .dg-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.30);
+    }
+    .dg-item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .dg-item-no {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--dg-accent);
+    }
+    .dg-item-price {
+      margin: 0;
+      text-align: right;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+    }
+    .dg-item-price span {
+      display: block;
+      margin-top: 3px;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--dg-faint);
+    }
+    .dg-item-name {
+      margin: 12px 0 0;
+      font-size: clamp(18px, 4.8vw, 21px);
+      font-weight: 800;
+      line-height: 1.5;
+      letter-spacing: 0.02em;
+    }
+    .dg-item-desc {
+      margin: 8px 0 0;
       font-size: 14px;
       color: var(--dg-sub);
     }
+    .dg-item-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 20px;
+    }
+    .dg-item-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 11px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--dg-text);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-align: center;
+      text-decoration: none;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .dg-item-link:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-1px);
+    }
+    .dg-item-link.is-primary {
+      background: var(--dg-accent);
+      border-color: var(--dg-accent);
+      color: var(--dg-accent-ink);
+    }
+    .dg-item-link.is-primary:hover { background: #f0c76a; }
+
+    /* ---------- Footer ---------- */
+    .dg-foot {
+      margin-top: clamp(64px, 10vw, 104px);
+      padding: clamp(28px, 6vw, 44px);
+      font-size: 15px;
+      color: var(--dg-sub);
+    }
     .dg-foot-big {
-      margin: 0 0 28px;
-      font-size: clamp(28px, 7vw, 40px);
+      margin: 0 0 16px;
+      font-size: clamp(26px, 6.5vw, 38px);
       font-weight: 800;
       line-height: 1.4;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       color: var(--dg-text);
     }
+    .dg-foot p { margin: 0; }
     .dg-foot a { color: var(--dg-accent); }
+    .dg-foot-top { margin-top: 26px !important; font-size: 14px; }
     .dg-foot-pr {
-      margin-top: 40px;
+      margin-top: 30px !important;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
       font-size: 11px;
       line-height: 1.9;
       color: var(--dg-faint);
@@ -505,11 +736,7 @@ for (const cat of categories) {
 
     /* ---------- Motion ---------- */
     @media (prefers-reduced-motion: no-preference) {
-      .dg-hero-inner > * { animation: dg-rise 0.9s cubic-bezier(0.2, 0.6, 0.2, 1) both; }
-      .dg-hero-inner > *:nth-child(2) { animation-delay: 0.08s; }
-      .dg-hero-inner > *:nth-child(3) { animation-delay: 0.16s; }
-      .dg-hero-inner > *:nth-child(4) { animation-delay: 0.24s; }
-      .dg-hero-inner > *:nth-child(5) { animation-delay: 0.32s; }
+      .dg-hero-panel { animation: dg-rise 0.8s cubic-bezier(0.2, 0.6, 0.2, 1) both; }
       @keyframes dg-rise {
         from { opacity: 0; transform: translateY(18px); }
         to { opacity: 1; transform: translateY(0); }
@@ -517,15 +744,15 @@ for (const cat of categories) {
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      .dg-item, .dg-btn, .dg-item-link { transition: none; }
+      .dg-item:hover, .dg-btn:hover, .dg-item-link:hover { transform: none; }
     }
 
     @media (max-width: 560px) {
-      .dg-hero { padding: 64px 20px 56px; }
-      .dg-main { padding: 32px 20px 64px; }
-      .dg-item { grid-template-columns: 48px 1fr; gap: 6px 14px; padding: 30px 0; }
-      .dg-item-no { font-size: 22px; }
-      .dg-section { margin-top: 72px; }
-      .dg-meta li { padding-right: 18px; margin-right: 18px; }
+      .dg-meta { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .dg-meta li { padding: 10px; }
+      .dg-hero-cta .dg-btn { flex: 1 1 100%; }
+      .dg-nav a { padding: 10px 14px; font-size: 14px; }
     }
   </style>
 </body>
