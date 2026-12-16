@@ -43,38 +43,38 @@ function mallLinks(item) {
 
 const categories = [
   {
-    id: 'light', en: 'LIGHT', title: '光',
-    lead: '室内のアガベは、まず光。スポットで当てて、株ごとに距離を調整しています。',
+    id: 'top', en: 'TOP', title: '上段',
+    lead: 'スポットライトで株ごとに光を当てる段。ダクトレールにライトとファンを吊るしています。',
     items: [
-      { name: no: '01', 'HaruDesign 植物育成ライト GL-A 6K 白色光 ブラック', asin: 'B0CF8C5FNT', price: '¥3,173', desc: '棚の主役ライト。株の真上から当てて徒長を防ぎます。' },
-      { name: no: '02', 'HaruDesign 植物育成ライト GL-X 6K 白色光 ブラック', asin: 'B0BRNS9YVK', price: '¥4,209', desc: 'GL-Aの上位モデル。大型レンズで光の芯が強い。' },
-      { name: no: '03', 'HaruDesign 植物育成ライト（GL-A/GL-X）用バンドア', price: '¥1,685', desc: '光の広がりを絞って、狙った株だけに当てる羽根。' },
-      { name: no: '04', 'BRIM PANEL A 植物育成ライト LEDパネル', price: '¥3,789', desc: '棚の下段は面で照らすパネルライト。' },
-      { name: no: '05', 'ダクトレール コンセント0.5m ライティングレール', price: '¥2,480', desc: 'ライトを並べて吊るすレール。位置を自由に動かせます。' },
-      { name: no: '06', 'Pispoer ダクトレール用ライト E26口金 電球なし 3個セット', asin: 'B0B6WHW734', price: '¥2,099', desc: 'レールに付けるソケット器具。角度調整ができます。' },
+      { no: '01', name: 'HaruDesign 植物育成ライト GL-A 6K 白色光 ブラック', asin: 'B0CF8C5FNT', price: '¥3,173', desc: '棚の主役ライト。株の真上から当てて徒長を防ぎます。' },
+      { no: '02', name: 'HaruDesign 植物育成ライト GL-X 6K 白色光 ブラック', asin: 'B0BRNS9YVK', price: '¥4,209', desc: 'GL-Aの上位モデル。大型レンズで光の芯が強い。' },
+      { no: '03', name: 'HaruDesign 植物育成ライト（GL-A/GL-X）用バンドア', price: '¥1,685', desc: '光の広がりを絞って、狙った株だけに当てる羽根。' },
+      { no: '04', name: 'ダクトレール コンセント0.5m ライティングレール', price: '¥2,480', desc: 'ライトを並べて吊るすレール。位置を自由に動かせます。' },
+      { no: '05', name: 'Pispoer ダクトレール用ライト E26口金 電球なし 3個セット', asin: 'B0B6WHW734', price: '¥2,099', desc: 'レールに付けるソケット器具。角度調整ができます。' },
+      { no: '06', name: 'KEYNICE 卓上扇風機 クリップ 自動首振り KN-618', asin: 'B07QJF8FGM', price: '¥3,680', desc: '棚に挟んで使うクリップファン。自動首振り付き。' },
     ],
   },
   {
-    id: 'wind', en: 'WIND', title: '風',
-    lead: '蒸れと病気の予防に、棚の中の空気を止めないこと。',
+    id: 'middle', en: 'MIDDLE', title: '中段',
+    lead: '薄型ファンで風を通し、トレーに小さい株を並べる段。',
     items: [
-      { name: no: '07', 'KEYNICE 卓上扇風機 クリップ 自動首振り KN-618', asin: 'B07QJF8FGM', price: '¥3,680', desc: '棚に挟んで使うクリップファン。自動首振り付き。' },
-      { name: no: '08', 'ELUTENG USB 冷却ファン 14cm 2連', price: '¥1,845', desc: '棚の側面からゆるく風を通す薄型ファン。' },
-      { name: no: '09', '山善 サーキュレーター 静音 10畳 AAS-KW15', asin: 'B07PQVRSP6', price: '¥6,156', desc: '部屋全体の空気を回すサーキュレーター。' },
+      { no: '07', name: 'ELUTENG USB 冷却ファン 14cm 2連', price: '¥1,845', desc: '棚の側面からゆるく風を通す薄型ファン。' },
+      { no: '08', name: 'BeGrit 育苗トレー 10枚セット 38×30cm 穴あき5枚＋受け皿5枚', price: '¥3,198', desc: '小さい株を並べるトレー。水やりの移動も一度で済みます。' },
     ],
   },
   {
-    id: 'climate', en: 'CONTROL', title: '環境・制御',
-    lead: 'ライトとファンのオン・オフは、タイマーに任せる。',
+    id: 'bottom', en: 'BOTTOM', title: '下段',
+    lead: 'パネルライトで面で照らす段。',
     items: [
-      { name: no: '10', 'TP-Link Tapo スマートWi-Fi電源タップ Tapo P300', asin: 'B0D3HJNZ76', price: '¥5,800', desc: 'コンセント4口を個別にスケジュール制御。照射時間を自動化。' },
+      { no: '09', name: 'BRIM PANEL A 植物育成ライト LEDパネル', price: '¥3,789', desc: '棚の下段は面で照らすパネルライト。' },
     ],
   },
   {
-    id: 'shelf', en: 'SHELF', title: '棚・トレー',
-    lead: '小さい株をまとめて並べる土台まわり。',
+    id: 'whole', en: 'WHOLE SHELF', title: '棚全体',
+    lead: '電源と空気の流れは、棚全体で管理しています。',
     items: [
-      { name: no: '11', 'BeGrit 育苗トレー 10枚セット 38×30cm 穴あき5枚＋受け皿5枚', price: '¥3,198', desc: '小さい株を並べるトレー。水やりの移動も一度で済みます。' },
+      { no: '10', name: 'TP-Link Tapo スマートWi-Fi電源タップ Tapo P300', asin: 'B0D3HJNZ76', price: '¥5,800', desc: 'コンセント4口を個別にスケジュール制御。照射時間を自動化。' },
+      { no: '11', name: '山善 サーキュレーター 静音 10畳 AAS-KW15', asin: 'B07PQVRSP6', price: '¥6,156', desc: '部屋全体の空気を回すサーキュレーター。' },
     ],
   },
 ];
@@ -126,7 +126,7 @@ for (const cat of categories) {
       <p class="dg-subtitle">この棚、まるごと真似できる。</p>
       <p class="dg-lead">
         アガベ棚で実際に使っているアイテムを、全部並べました。<br />
-        光・風・温度・棚。室内で育てるのに、結局これが残りました。
+        上段・中段・下段で道具が違います。室内で育てるのに、結局これが残りました。
       </p>
       <ul class="dg-meta">
         <li><span>11</span> Items</li>
