@@ -1874,6 +1874,32 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
 
     /* left:50% だと幅が半分しか取れず3行に折れていたので、文字の幅に合わせる */
     .dg-stage-hint { width: max-content; max-width: calc(100% - 24px); }
+
+    /* ---------- 2026-12-17 追尾する段の切り替え ----------
+       横スクロールの丸ボタンだと「棚全体」がはみ出していたので、4等分の目次にする。
+       段名を上、点数を下に積み、どの幅でも1行に収める。 */
+    .dg-nav .dg-nav-inner {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px;
+      border-radius: 14px;
+      overflow: visible;
+    }
+    .dg-nav .dg-nav-inner a {
+      flex: none;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      min-height: 50px;
+      padding: 6px 2px;
+      border-radius: 10px;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .dg-nav .dg-nav-inner a span { font-size: 10.5px; letter-spacing: 0.04em; }
   </style>
 </body>
 </html>
