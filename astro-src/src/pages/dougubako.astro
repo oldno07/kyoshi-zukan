@@ -120,11 +120,12 @@ const honeycombLinks = [
 
 const categories = [
   {
-    id: 'top', en: 'TOP', title: '上段',
+    id: 'top', en: 'TOP', title: '上段', catch: '仕上がった株を、飾る段。',
+    photo: '/images/dougubako/top-display.webp', photoAlt: '上段に飾った株とフィギュア。奥に塊根植物', photoPos: '50% 62%',
     lead: '育った株、かっこいい株を飾る段です。棚のいちばん上は、部屋に入って最初に目が行く場所。だから仕上がった株をここに並べています。',
     role: 'スポットライトで、株ごとに照らす強さを変えています。',
     items: [
-      { no: '01', name: 'HaruDesign 植物育成ライト GL-A 6K 白色光 ブラック', asin: 'B0CF8C5FNT', price: '¥3,173', desc: '上段のスポットライトです。白色光6Kなので、株の色がそのまま見えます。', img: 'gla', points: ['理由：株ごとに、照らす強さを変えられるからです。', '使ってみて：GL-A×3＋GL-X×2の5灯で上段を照らしています。', '注意：ソケットとレールが別途必要です。'] },
+      { no: '01', name: 'HaruDesign 植物育成ライト GL-A 6K 白色光 ブラック', asin: 'B0CF8C5FNT', price: '¥3,173', desc: '上段のスポットライトです。白色光6Kなので、株の色がそのまま見えます。', scenes: [{ src: '/images/dougubako/spotlight.webp', pos: '50% 8%', alt: 'スポットライトの真下で照らされたアガベ', cap: '株ごとに、真上から照らします。' }], img: 'gla', points: ['理由：株ごとに、照らす強さを変えられるからです。', '使ってみて：GL-A×3＋GL-X×2の5灯で上段を照らしています。', '注意：ソケットとレールが別途必要です。'] },
       { no: '02', name: 'HaruDesign 植物育成ライト GL-X 6K 白色光 ブラック', asin: 'B0BRNS9YVK', price: '¥4,209', desc: 'GL-Aより光が強い上位モデルです。', img: 'glx', points: ['理由：特に強く照らしたい株に使っています。', '注意：ソケットとレールが別途必要です。'] },
       { no: '03', name: 'HaruDesign 植物育成ライト（GL-A/GL-X）用バンドア', price: '¥1,685', desc: '光の広がりを絞る羽根です。', img: 'barndoor', points: ['理由：隣に散らさず、狙った株だけ強く照らすためです。', '注意：GL-A/GL-X専用です。'] },
       { no: '04', name: 'ダクトレール コンセント0.5m ライティングレール', price: '¥2,480', desc: 'ライトを並べて吊るすレールです。', img: 'rail', points: ['理由：株の配置が変わるたび、光の位置を動かせるからです。'] },
@@ -132,18 +133,20 @@ const categories = [
     ],
   },
   {
-    id: 'middle', en: 'MIDDLE', title: '中段',
+    id: 'middle', en: 'MIDDLE', title: '中段', catch: '強い光で、鋸歯を育てる段。',
+    photo: '/images/dougubako/closeup-day.webp', photoAlt: '鋸歯の強いアガベの近景', photoPos: '50% 45%',
     lead: '強めの光で、強い鋸歯をしっかり育てる段です。光が強いほど、鋸歯は強く、体は丸く締まります。',
     role: 'パネルライト3枚で段全体をむらなく照らしているのは、端だけ光が弱いと、端の株だけ伸びてしまうからです。',
     items: [
       { name: 'BARREL ROKI-350 100W パネルライト', asin: 'B0CKXFQ8B9', price: '¥24,990', desc: '中段に3枚並べています。価格は1枚分（公式価格）です。', img: 'roki350', official: 'https://barrel-gl.com/products/ba-100w-fl', points: ['理由：面で照らすので、端の株も光不足になりません。', '使ってみて：調光もできます。', '注意：1枚¥24,990なので、まず1枚から始めても十分です。'] },
       { no: '07', name: 'ELUTENG USB 冷却ファン 14cm 2連', price: '¥1,845', desc: '棚の側面に掛ける薄型ファンです。中段と下段で使っています。', img: 'eluteng', points: ['理由：14cm×2で28cm。奥行き30cmの棚にちょうど収まります。', '注意：USB給電です。'] },
       { name: 'KEYNICE 卓上扇風機 クリップ 自動首振り KN-618', asin: 'B07QJF8FGM', price: '¥3,680', desc: '上段の中央と中段で使っています。クリップで挟めて、自動で首を振ります。', img: 'keynice', points: ['理由：風が止まると蒸れます。首振りで空気を止めないためです。'] },
-      { no: '08', name: 'BeGrit 育苗トレー 10枚セット 38×30cm 穴あき5枚＋受け皿5枚', price: '¥3,198', desc: '小鉢を並べるトレーです。水受けにもなります。中段と下段で使っています。', img: 'begrit', points: ['理由：水やりのとき、12株を一度に運べます。プレステラ105までのサイズなら12個入ります。', '使ってみて：底にジャストサイズのトレーが付いているので、鉢から水が漏れ出しても部屋にあふれません。', '注意：棚の奥行きを先に測ってください。'] },
+      { no: '08', name: 'BeGrit 育苗トレー 10枚セット 38×30cm 穴あき5枚＋受け皿5枚', price: '¥3,198', desc: '小鉢を並べるトレーです。水受けにもなります。中段と下段で使っています。', scenes: [{ video: '/images/dougubako/tray-carry.mp4', poster: '/images/dougubako/tray-carry-poster.webp', alt: '12株を並べたトレーを、棚から両手で持ち上げているところ', cap: '12株を、トレーごと持ち出せます。' }, { src: '/images/dougubako/watering.webp', pos: '50% 62%', alt: 'トレーに並べた株にケトルで水をやっているところ', cap: '鉢から漏れた水は、トレーが受けます。' }], img: 'begrit', points: ['理由：水やりのとき、12株を一度に運べます。プレステラ105までのサイズなら12個入ります。', '使ってみて：底にジャストサイズのトレーが付いているので、鉢から水が漏れ出しても部屋にあふれません。', '注意：棚の奥行きを先に測ってください。'] },
     ],
   },
   {
-    id: 'bottom', en: 'BOTTOM', title: '下段',
+    id: 'bottom', en: 'BOTTOM', title: '下段', catch: '水を控えて、小さく締める段。',
+    photo: '/images/dougubako/tiers-lit.webp', photoAlt: '下段のパネルライトと2連ファン、トレーに並んだ株', photoPos: '50% 88%',
     lead: '適度な光で水を控えめにし、株を小さく締めて、かっこよく育てる段です。子株もここで育てます。',
     role: '暗いと株は伸びてしまうので、下段にもBRIM PANEL Aを2枚入れています。中段と同じELUTENGの薄型ファンとBeGritのトレーも、下段で使っています。',
     items: [
@@ -151,7 +154,8 @@ const categories = [
     ],
   },
   {
-    id: 'whole', en: 'WHOLE SHELF', title: '棚全体',
+    id: 'whole', en: 'WHOLE SHELF', title: '棚全体', catch: '点灯と風を、自動にする。',
+    photo: '/images/dougubako/shelf-day.webp', photoAlt: '部屋に置いた棚の全景。上段にスポットライトが並ぶ', photoPos: '50% 55%',
     lead: '点灯と風を自動にする道具です。外出していても、照射12時間を毎日守れます。',
     role: '条件が毎日同じだと、育ちが安定します。',
     items: [
@@ -462,8 +466,18 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
 
     {categories.map((cat, ci) => (
       <section class="dg-section" id={cat.id}>
+        {cat.photo && (
+          <figure class="dg-opener">
+            <img src={cat.photo} alt={cat.photoAlt} style={`object-position:${cat.photoPos}`} loading="lazy" decoding="async" width="1000" height="1772" />
+            <figcaption class="dg-opener-cap">
+              <span class="dg-opener-no">{String(ci + 1).padStart(2, '0')}</span>
+              <span class="dg-opener-en">{cat.en}</span>
+              <span class="dg-opener-catch">{cat.catch}</span>
+            </figcaption>
+          </figure>
+        )}
         <div class="dg-section-head">
-          <p class="dg-section-en">{String(ci + 1).padStart(2, '0')} &mdash; {cat.en}</p>
+          {!cat.photo && <p class="dg-section-en">{String(ci + 1).padStart(2, '0')} &mdash; {cat.en}</p>}
           <div class="dg-section-row">
             <h2 class="dg-section-title">{cat.title}</h2>
             <p class="dg-section-sum">{cat.items.length}点 &middot; 合計目安 {yen(cat.total)}</p>
@@ -496,6 +510,20 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
                   )}
                 </div>
               </div>
+              {item.scenes && (
+                <div class={`dg-item-scenes${item.scenes.length > 1 ? ' is-pair' : ''}`}>
+                  {item.scenes.map((sc) => (
+                    <figure class="dg-item-scene">
+                      {sc.video ? (
+                        <video src={sc.video} poster={sc.poster} autoplay muted loop playsinline preload="metadata" aria-label={sc.alt} width="540" height="960"></video>
+                      ) : (
+                        <img src={sc.src} alt={sc.alt} loading="lazy" decoding="async" width="1000" height="1771" style={sc.pos ? `object-position:${sc.pos}` : undefined} />
+                      )}
+                      <figcaption>{sc.cap}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
               <div class="dg-item-links">
                 <a class="dg-item-link is-primary" href={itemLinks(item).primary.href} target="_blank" rel="nofollow sponsored noopener">
                   {itemLinks(item).primary.label}
@@ -514,6 +542,19 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
       </section>
     ))}
 
+    <section class="dg-gallery" aria-label="この棚で育てている株">
+      <p class="dg-gallery-en">GALLERY</p>
+      <h2 class="dg-gallery-title">この棚で育てている株</h2>
+      <p class="dg-gallery-lead">光・温度・風をそろえると、株はこう締まります。</p>
+      <div class="dg-gallery-grid">
+        <figure class="is-wide"><img src="/images/dougubako/dark-trio.webp" alt="暗い棚で照らされた、3株のアガベ" loading="lazy" decoding="async" width="1000" height="1778" /></figure>
+        <figure class=""><img src="/images/dougubako/closeup-dark.webp" alt="暗い中で照らされた、鋸歯の白いアガベ" loading="lazy" decoding="async" width="1000" height="1778" /></figure>
+        <figure class=""><img src="/images/dougubako/whale.webp" alt="アガベの上に置いた、白いクジラのフィギュア" loading="lazy" decoding="async" width="1000" height="1778" /></figure>
+        <figure class=""><img src="/images/dougubako/sharkskin.webp" alt="窓辺の光で見た、鋸歯の白いアガベ" loading="lazy" decoding="async" width="1000" height="1778" /></figure>
+        <figure class=""><img src="/images/dougubako/labels.webp" alt="名札を挿した鉢が並ぶ様子" loading="lazy" decoding="async" width="1000" height="1778" /></figure>
+      </div>
+    </section>
+
     <section class="dg-glass dg-faq" aria-label="よくある質問">
       <h2 class="dg-shelf-title">よくある質問</h2>
       <details><summary>電気代はどれくらい？</summary><p>棚の機器を全部動かすと、月約7,700円です（概算）。ライトは1日12時間、ファンとサーキュレーターは24時間回し、1kWhを約31円として計算しました。一番電気を使うのは中段のROKI-350で、3枚で月約3,400円です。</p></details>
@@ -522,6 +563,10 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
       <details><summary>棚自体は何を使っている？</summary><p>DIYです。材料と寸法は「棚は、機材から逆算して作りました」の節にまとめています。</p></details>
       <details><summary>風はどれくらい回す？</summary><p>止めないことが一番大事です。風が止まると蒸れるからです。棚ファンは8台回しています。それでも梅雨前は湿度が上がるので、湿度に連動するサーキュレーターを足しました。</p></details>
     </section>
+
+    <figure class="dg-closing">
+      <img src="/images/dougubako/shelf-night.webp" alt="夜、ライトが点いた棚の全景" loading="lazy" decoding="async" width="1000" height="1771" />
+    </figure>
 
     <footer class="dg-glass dg-foot">
       <p class="dg-foot-big">真似してみてください。</p>
@@ -1672,6 +1717,87 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
       /* 2026-12-16 改行位置：文節の切れ目（ビルド時に入る<wbr>）でだけ改行する */
     .dg-main, .dg-hero { word-break: keep-all; overflow-wrap: anywhere; line-break: strict; }
     .dg-main :global(.nobr), .dg-hero :global(.nobr) { white-space: nowrap; }
-</style>
+
+    /* 2026-12-16 写真で見せる誌面：段の扉写真、使っている場面、ギャラリー */
+    .dg-opener {
+      position: relative;
+      margin: 0 -16px 20px;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #000;
+    }
+    .dg-opener img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .dg-opener::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.78) 100%);
+      pointer-events: none;
+    }
+    .dg-opener-cap {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 20px;
+      z-index: 1;
+      display: grid;
+      gap: 2px;
+    }
+    .dg-opener-no {
+      font-size: clamp(64px, 18vw, 112px);
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      color: var(--dg-accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .dg-opener-en {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4em;
+      color: var(--dg-text);
+    }
+    .dg-opener-catch {
+      margin-top: 8px;
+      font-size: clamp(20px, 5.6vw, 28px);
+      font-weight: 800;
+      line-height: 1.35;
+      color: #fff;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+    }
+    @media (min-width: 720px) {
+      .dg-opener { margin: 0 0 24px; aspect-ratio: 16 / 9; border-radius: var(--dg-radius); }
+    }
+    .dg-item-scenes { display: grid; gap: 10px; margin-top: 14px; }
+    .dg-item-scenes.is-pair { grid-template-columns: 1fr 1fr; }
+    .dg-item-scene { margin: 0; }
+    .dg-item-scenes.is-pair .dg-item-scene img, .dg-item-scenes.is-pair .dg-item-scene video { aspect-ratio: 3 / 4; }
+    .dg-item-scene video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; background: #000; }
+    .dg-item-scene img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: 50% 50%;
+      border-radius: 12px;
+    }
+    .dg-item-scene figcaption { margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--dg-sub); }
+    .dg-gallery { margin-top: clamp(48px, 8vw, 72px); }
+    .dg-gallery-en { margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.4em; color: var(--dg-accent); }
+    .dg-gallery-title { margin: 0 0 16px; font-size: clamp(24px, 6vw, 34px); font-weight: 800; line-height: 1.3; }
+    .dg-gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .dg-gallery-grid figure { margin: 0; }
+    .dg-gallery-grid img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; }
+    .dg-gallery-grid .is-wide { grid-column: 1 / -1; }
+    .dg-gallery-grid .is-wide img { aspect-ratio: 4 / 3; object-position: 50% 64%; }
+    .dg-gallery-lead { margin: -6px 0 16px; font-size: 14px; color: var(--dg-sub); }
+    .dg-closing { margin: clamp(48px, 8vw, 72px) -16px 0; aspect-ratio: 4 / 5; overflow: hidden; }
+    .dg-closing img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+    .dg-closing + .dg-foot { margin-top: -64px; position: relative; }
+    @media (min-width: 720px) {
+      .dg-closing { margin-left: 0; margin-right: 0; aspect-ratio: 16 / 9; border-radius: var(--dg-radius); }
+    }
+  </style>
 </body>
 </html>
