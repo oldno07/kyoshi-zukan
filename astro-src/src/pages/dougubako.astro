@@ -478,6 +478,11 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
         <a class="dg-btn dg-btn-primary" href="https://www.instagram.com/aga.vest/" target="_blank" rel="noopener noreferrer">@aga.vest を見る</a>
         <a class="dg-btn dg-btn-ghost" href="#top">道具一覧へ戻る</a>
       </div>
+      <div class="dg-ambassador">
+        <p class="dg-ambassador-title">このページを@aga.vestでチェックする</p>
+        <p class="dg-ambassador-desc">実際に使っている道具は、Amazonのアンバサダーページにもまとめています。</p>
+        <a class="dg-btn dg-btn-primary" href="https://amzn.asia/d/04OTXHfc" target="_blank" rel="nofollow sponsored noopener">@aga.vestのアマゾンおすすめページでチェックする</a>
+      </div>
       <p class="dg-foot-top"><a href="/">PelicanWorks トップへ戻る</a></p>
       <p class="dg-foot-pr">
         このページにはアフィリエイトリンク（PR）が含まれます。
@@ -1441,6 +1446,25 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     .dg-foot p { margin: 0; }
     .dg-foot a { color: var(--dg-accent); }
     .dg-foot-top { margin-top: 26px !important; font-size: 14px; }
+    .dg-ambassador {
+      margin-top: 30px;
+      padding: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+    }
+    .dg-ambassador-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--dg-text);
+    }
+    .dg-ambassador-desc {
+      margin: 8px 0 16px !important;
+      font-size: 14px;
+      line-height: 1.7;
+    }
     .dg-foot-pr {
       margin-top: 30px !important;
       padding-top: 20px;
