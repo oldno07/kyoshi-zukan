@@ -89,6 +89,13 @@ function mallLinks(item) {
   ];
 }
 
+// 商品名のリンク先: 確かめた商品ページ（ボス指定のリンクかASIN）だけ。検索結果にはリンクしない
+function nameLink(item) {
+  if (item.link) return item.link;
+  if (item.asin) return `https://www.amazon.co.jp/dp/${item.asin}?tag=${AMAZON_TAG}`;
+  return null;
+}
+
 // 主ボタン（Amazon）と副ボタン（楽天/Yahoo!/メルカリ）に分ける
 function itemLinks(item) {
   const [primary, ...secondary] = mallLinks(item);
@@ -105,10 +112,10 @@ const honeycombMesh = {
 const honeycombKw = encodeURIComponent('グリルネット ハニカム型 ABS製');
 // 棚フレーム: カラーアングル（ボス指定の商品リンク、2026-12-16）
 const angleLinks = [
-  { label: '1200mmをAmazonで見る', href: 'https://link.amazon/B05apKip2' },
-  { label: '1800mmをAmazonで見る', href: 'https://link.amazon/B08m7EHLE' },
-  { label: '300mmをAmazonで見る', href: 'https://link.amazon/B0cMVz6Uh' },
-  { label: '900mmをAmazonで見る', href: 'https://link.amazon/B0iM6365B' },
+  { label: '300mm', href: 'https://link.amazon/B0cMVz6Uh' },
+  { label: '900mm', href: 'https://link.amazon/B0iM6365B' },
+  { label: '1200mm', href: 'https://link.amazon/B05apKip2' },
+  { label: '1800mm', href: 'https://link.amazon/B08m7EHLE' },
 ];
 const honeycombLinks = [
   { label: '楽天で見る', href: `https://hb.afl.rakuten.co.jp/ichiba/${RAKUTEN_AFFILIATE_ID}/?pc=${encodeURIComponent('https://item.rakuten.co.jp/autopro-nexus-d/na20s-a/')}&link_type=hybrid_url`, primary: true },
@@ -275,7 +282,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
         <li>棚の中が蒸れる</li>
         <li>ライトや配線が丸見えで、部屋に馴染まない</li>
       </ul>
-      <p class="dg-intro-for">この記事は、そんな人のために書きました。</p>
+      <p class="dg-intro-for">そんな悩みを持つあなたのために、この記事を書きました。</p>
       <p class="dg-intro-body">決め手は、光・温度・風の3つです。その数字と、実際に使っている道具{totalItems}点を、段ごとにすべて載せました。全部そろえる必要はありません。最初は<strong>{yen(starterTotal)}</strong>の3点から始められます。</p>
     </section>
 
@@ -394,7 +401,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
           {starter.map((s) => (
             <li>
               <span class="dg-starter-label">{s.label}</span>
-              <span class="dg-starter-name">{s.item.name}</span>
+              <span class="dg-starter-name">{nameLink(s.item) ? <a class="dg-name-link" href={nameLink(s.item)} target="_blank" rel="nofollow sponsored noopener">{s.item.name}</a> : s.item.name}</span>
               <span class="dg-starter-price">{s.item.price}</span>
             </li>
           ))}
@@ -424,7 +431,8 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
         <p class="dg-diy-material-label">実際に使っている材料</p>
         <h3 class="dg-diy-material-name">フレームは、カラーアングルです</h3>
         <p class="dg-diy-material-desc">切らずに組めて、鉢をたくさん置いても安定します。つないで長さを調節できるので、棚の寸法に合わせやすいのも利点です。ボルトで止めるだけなので、組み立ても簡単です。</p>
-        <div class="dg-item-links">
+        <div class="dg-item-links dg-angle-links">
+          <p class="dg-angle-label">長さを選んで、Amazonで見る</p>
           <div class="dg-item-sub">
             {angleLinks.map((l) => (
               <a class="dg-item-link is-sub" href={l.href} target="_blank" rel="nofollow sponsored noopener">{l.label}</a>
@@ -516,7 +524,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
                       <p class="dg-item-price">{item.price}<span>2026年12月16日時点</span></p>
                     )}
                   </div>
-                  <h3 class="dg-item-name">{item.name}</h3>
+                  <h3 class="dg-item-name">{nameLink(item) ? <a class="dg-name-link" href={nameLink(item)} target="_blank" rel="nofollow sponsored noopener">{item.name}</a> : item.name}</h3>
                   <p class="dg-item-desc">{item.desc}</p>
                   {item.points && (
                     <ul class="dg-item-points">
@@ -1004,10 +1012,15 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
       color: var(--dg-accent);
     }
     .dg-pr-badge {
-      padding: 2px 10px;
-      border: 1px solid rgba(227, 185, 89, 0.65);
-      border-radius: 999px;
-      letter-spacing: 0.18em;
+      flex: 0 0 auto;
+      padding: 3px 9px;
+      border: 1px solid rgba(227, 185, 89, 0.7);
+      border-radius: 6px;
+      background: rgba(7, 10, 7, 0.45);
+      font-size: 10px;
+      line-height: 1.3;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
       color: var(--dg-accent);
     }
     .dg-title {
@@ -1860,10 +1873,17 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(7, 10, 7, 0.55) 0%, rgba(7, 10, 7, 0) 30%, rgba(7, 10, 7, 0) 52%, rgba(7, 10, 7, 0.78) 74%, #070a07 100%);
+      background: linear-gradient(180deg, rgba(7, 10, 7, 0.92) 0%, rgba(7, 10, 7, 0.78) 22%, rgba(7, 10, 7, 0.35) 38%, rgba(7, 10, 7, 0) 50%, rgba(7, 10, 7, 0) 54%, rgba(7, 10, 7, 0.78) 74%, #070a07 100%);
     }
     .dg-cover-text { position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; justify-content: space-between; max-width: 920px; margin: 0 auto; padding: 44px 20px 30px; }
     .dg-cover-head { position: relative; }
+    .dg-cover-head .dg-title, .dg-cover-head .dg-subtitle { text-shadow: 0 2px 16px rgba(0, 0, 0, 0.75), 0 1px 3px rgba(0, 0, 0, 0.6); }
+    /* 商品名は、そのままAmazonの商品ページへのリンク */
+    .dg-name-link { color: inherit; text-decoration: underline; text-decoration-color: rgba(227, 185, 89, 0.55); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .dg-name-link:hover { color: var(--dg-accent); text-decoration-color: var(--dg-accent); }
+    /* カラーアングルの長さ別ボタン：2列で、文字がはみ出さないように */
+    .dg-angle-links .dg-item-sub { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dg-angle-label { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--dg-sub); }
     .dg-coverlines { list-style: none; display: grid; gap: 10px; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.32); }
     .dg-coverlines li { font-size: 12.5px; line-height: 1.5; color: var(--dg-sub); }
     .dg-coverlines b { display: block; font-size: 17px; font-weight: 800; letter-spacing: 0.03em; color: var(--dg-accent); }
