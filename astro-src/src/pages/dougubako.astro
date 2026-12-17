@@ -662,6 +662,38 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
   </main>
 
   <script>
+    // 導入の会話：スクロールで1つずつ吹き出しが出る
+    (() => {
+      const chat = document.querySelector('.dg-chat');
+      if (!chat || !('IntersectionObserver' in window)) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const msgs = [...chat.querySelectorAll('.dg-msg')];
+      chat.classList.add('is-anim');
+      let queue = Promise.resolve();
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      const show = (m) => {
+        queue = queue.then(async () => {
+          if (m.classList.contains('is-them')) {
+            m.classList.add('is-typing', 'is-in');
+            await wait(700);
+            m.classList.remove('is-typing');
+          } else {
+            m.classList.add('is-in');
+          }
+          await wait(380);
+        });
+      };
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          io.unobserve(e.target);
+          show(e.target);
+        });
+      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.6 });
+      msgs.forEach((m) => io.observe(m));
+    })();
+  </script>
+  <script>
     // 現在表示中の段をナビでハイライト（離脱防止の現在地表示）
     const navLinks = document.querySelectorAll('[data-nav]');
     const sections = document.querySelectorAll('.dg-section');
@@ -1990,6 +2022,13 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     .dg-msg.is-them .dg-bubble { background: rgba(255, 255, 255, 0.1); color: var(--dg-text); border-bottom-left-radius: 6px; }
     .dg-msg.is-me .dg-bubble { background: var(--dg-accent); color: #1c1a12; font-size: 15px; font-weight: 600; border-bottom-right-radius: 6px; }
     .dg-intro-q { font-size: 18px; font-weight: 700; }
+    .dg-chat.is-anim .dg-msg { opacity: 0; transform: translateY(12px) scale(0.96); transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+    .dg-chat.is-anim .dg-msg.is-me { transform-origin: right bottom; }
+    .dg-chat.is-anim .dg-msg.is-them { transform-origin: left bottom; }
+    .dg-chat.is-anim .dg-msg.is-in { opacity: 1; transform: none; }
+    .dg-msg.is-typing .dg-bubble { width: 66px; height: 42px; overflow: hidden; color: transparent !important; }
+    .dg-msg.is-typing .dg-bubble::after { content: ""; position: absolute; left: 18px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--dg-sub); box-shadow: 13px 0 0 var(--dg-sub), 26px 0 0 var(--dg-sub); animation: dg-typing 0.9s infinite ease-in-out; }
+    @keyframes dg-typing { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
     .dg-worries { list-style: none; margin: 4px 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
     .dg-intro-for { font-size: 18px; font-weight: 700; color: var(--dg-accent) !important; }
     .dg-intro-body { margin: 12px 0 0; font-size: 15px; line-height: 1.85; color: var(--dg-sub); }
