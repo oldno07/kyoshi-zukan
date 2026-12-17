@@ -196,6 +196,8 @@ for (const cat of categories) {
 const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
 const grandTotal = categories.reduce((sum, cat) => sum + cat.total, 0);
 const yen = (n) => '¥' + n.toLocaleString('ja-JP');
+// 合計は「約」で見せる（2026-12-17 ボス指示: 値段は約でよい）。1万円以上は0.1万円単位、未満は100円単位
+const approx = (n) => n >= 9500 ? `約${String(Math.round(n / 1000) / 10)}万円` : `約${(Math.round(n / 100) * 100).toLocaleString('ja-JP')}円`;
 // まず揃える3点（光・温度・風）。既存アイテムへの参照なので価格は自動で追随する
 // 3点目は温湿度計プラス（2026-12-16修正: 以前は位置指定でKN-818を指していた入れ違い）
 const byImg = (img) => categories.flatMap((c) => c.items).find((i) => i.img === img);
@@ -269,7 +271,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
         <ul class="dg-coverlines">
           <li><b>照射12時間・28℃・風24時間</b>真似する設定値は、この3つだけ</li>
           <li><b>道具{totalItems}点</b>実際に使っているものを、段ごとに全部</li>
-          <li><b>{yen(starterTotal)}から</b>最初にそろえる3点</li>
+          <li><b>{approx(starterTotal)}から</b>最初にそろえる3点</li>
         </ul>
       </div>
     </div>
@@ -283,7 +285,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
         <li>ライトや配線が丸見えで、部屋に馴染まない</li>
       </ul>
       <p class="dg-intro-for">そんな悩みを持つあなたのために、この記事を書きました。</p>
-      <p class="dg-intro-body">決め手は、光・温度・風の3つです。その数字と、実際に使っている道具{totalItems}点を、段ごとにすべて載せました。全部そろえる必要はありません。最初は<strong>{yen(starterTotal)}</strong>の3点から始められます。</p>
+      <p class="dg-intro-body">決め手は、光・温度・風の3つです。その数字と、実際に使っている道具{totalItems}点を、段ごとにすべて載せました。全部そろえる必要はありません。最初は<strong>{approx(starterTotal)}</strong>の3点から始められます。</p>
     </section>
 
     <div class="dg-hero">
@@ -329,7 +331,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
       <ul class="dg-meta">
         <li><span>{totalItems}</span>アイテム</li>
         <li><span>4</span>つの段・範囲</li>
-        <li><span>{yen(grandTotal)}</span>合計の目安*</li>
+        <li><span>{approx(grandTotal)}</span>合計の目安*</li>
       </ul>
       <p class="dg-meta-note">*合計は、各アイテム1点ずつの価格です。ROKI-350は3枚、BRIM PANEL Aは2枚使っていますが、どちらも1枚分で計算しました。価格は2026年12月16日時点です。</p>
       <div class="dg-hero-cta">
@@ -408,28 +410,36 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
         </ul>
         <figure class="dg-settings-photo dg-starter-photo"><img src="/images/dougubako/settings-lit.webp" alt="照射中の棚。上段のスポットライトとファン、温湿度計が見える" loading="lazy" decoding="async" width="720" height="720" /><figcaption>照射中の棚。ライト・ファン・温湿度計の3点がそろっています。</figcaption></figure>
         <p class="dg-starter-lead">SwitchBotの温湿度計にしておくと、あとで自動化するときもそのまま使えて、買い直しが要りません。たとえば「20℃を下回ったらエアコンをつける」「湿度が上がったらサーキュレーターを回す」といった動きを組めます。自動で動かすときは、SwitchBot ハブ2などのハブを足します。</p>
-        <p class="dg-starter-total">3点合計の目安 <strong>{yen(starterTotal)}</strong><span>価格は2026年12月16日時点</span></p>
+        <p class="dg-starter-total">3点合計の目安 <strong>{approx(starterTotal)}</strong><span>価格は2026年12月16日時点</span></p>
         <ul class="dg-budget-list">
-          <li><strong>中級セット {yen(midTotal)}</strong><span>3点にレール・ソケット・下段パネル・薄型ファン・トレーを追加。全段に光と風が届きます。</span></li>
-          <li><strong>本気セット {yen(grandTotal)}〜</strong><span>この棚の{totalItems}点すべて（各1点分）。ROKI-350を3枚そろえると{yen(grandTotal + rokiExtra)}です。価格が出ていない2点（Amazonで取り扱いのないKN-818と、SwitchBot スマートサーキュレーター）は含みません。</span></li>
+          <li><strong>中級セット {approx(midTotal)}</strong><span>育てられる株の数が増えます。最初の3点で照らせるのは上段の株ですが、下段のパネルと薄型ファンを足すと、子株を育てる下段にも光と風が届きます。小鉢はトレーごと運べるので、水やりで鉢を一つずつ動かさずに済みます。株を並べ替えても、レールでライトの位置を合わせ直せます。</span></li>
+        </ul>
+        <figure class="dg-settings-photo dg-budget-photo"><img src="/images/dougubako/tiers-lit.webp" alt="下段のパネルライトと2連ファン、トレーに並んだ株" loading="lazy" decoding="async" width="1000" height="1712" style="aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 88%;" /><figcaption>中級セットで足す下段のパネルと薄型ファン。トレーの子株まで、光と風が届きます。</figcaption></figure>
+        <ul class="dg-budget-list">
+          <li><strong>本気セット {approx(grandTotal)}</strong><span>棚の世話を、棚に任せられます。ライトは毎日12時間で点いて消え、湿気がこもればサーキュレーターが回り、冷え込む夜はエアコンがつきます。帰りが遅い日も、家を空ける日も、株は同じ条件で育ち続けます。帰宅してからの時間は、締まっていく株を眺める時間になります。水やりだけは、あなたの手でやりましょうね。ここまで来ると、見た目にもこだわれます。ROKI-350は薄く、側面までかっこいいので、3枚並べると棚全体が引き締まります。3枚そろえると{approx(grandTotal + rokiExtra)}です。</span></li>
         </ul>
         <figure class="dg-settings-photo dg-budget-photo"><img src="/images/dougubako/middle-roki.webp" alt="中段の上に3枚並べたROKI-350が、中段の株を照らしている" loading="lazy" decoding="async" width="900" height="675" /><figcaption>本気セットでは、ROKI-350を3枚並べて中段を照らします。</figcaption></figure>
       </div>
-      <figure class="dg-settings-photo"><img src="/images/dougubako/ppfd-app.webp" alt="スマホの光量計アプリで、株の上の光を測っているところ" loading="lazy" decoding="async" width="720" height="720" /><figcaption>光量は、スマホアプリで測れます。スポットライトの真下は2,353と、目安より強く出ます。</figcaption></figure>
+      <div class="dg-meter">
+        <h3 class="dg-meter-title">光量計は必要なのか？</h3>
+        <p class="dg-meter-body">専用の光量計は、なくても大丈夫です。知りたいのは正確な数値より、株ごとに光が足りているかどうか。それなら、スマホアプリのPHOTONEで十分に測れます。どのセットから始めても同じです。</p>
+        <figure class="dg-settings-photo"><img src="/images/dougubako/ppfd-app.webp" alt="スマホの光量計アプリで、株の上の光を測っているところ" loading="lazy" decoding="async" width="720" height="720" /><figcaption>光量は、スマホアプリで測れます。スポットライトの真下は2,353と、目安より強く出ます。</figcaption></figure>
+      </div>
     </section>
 
     <section class="dg-glass dg-diy" aria-label="棚自体はDIY">
       <h2 class="dg-shelf-title">棚は、機材から逆算して作りました</h2>
       <p class="dg-shelf-lead">きっかけは置き場所でした。株はかっこいい。でも配線が見え、光にムラがある。それでは部屋に馴染みません。だから棚ごと作りました。寸法は幅1200×奥行300mm、3段です。</p>
       <ul class="dg-diy-list">
-        <li><strong>フレーム</strong><span>アイアンのカラーアングルで組んでいます。切らずに組めて、鉢をたくさん置いても安定します。</span></li>
+        <li><strong>フレーム</strong><span>金属です。詳しくは下の「実際に使っている材料」で説明します。</span></li>
         <li class="has-photo"><div><strong>上段</strong><span>車用グリルのハニカムメッシュを使いました。穴から水と風が抜けるので、蒸れを防げます。</span></div><img class="dg-diy-photo" src="/images/dougubako/diy-mesh.webp" alt="上段の黒いハニカムメッシュ。穴の下に株が見える" loading="lazy" decoding="async" width="800" height="450" /></li>
         <li class="has-photo"><div><strong>中段・下段</strong><span>ホームセンターで買った1×4材のオークに、防水塗装をしました。水で濡れても傷みにくい板です。</span></div><img class="dg-diy-photo" src="/images/dougubako/diy-oak.webp" alt="防水塗装したオークの板を敷いた中段と下段" loading="lazy" decoding="async" width="800" height="450" /></li>
+        <li class="has-photo"><div><strong>キャスター</strong><span>脚にゴムのキャスターを付けました。これは付けて本当に良かったです。棚ごと動かせるので掃除がしやすく、水やりで裏側に回るときも、棚をすっと動かせて便利です。</span></div><img class="dg-diy-photo" src="/images/dougubako/caster.webp" alt="棚の脚に付けたゴムのキャスター" loading="lazy" decoding="async" width="800" height="450" /></li>
       </ul>
       <p class="dg-setting-note">真似するなら、棚より先に機材を決めてください。ライトとファンの置き場所を先に決めたから、配線が表に出ていません。機材が収まる寸法で棚を作れば、株も部屋もきれいに仕上がります。</p>
       <div class="dg-diy-material">
         <p class="dg-diy-material-label">実際に使っている材料</p>
-        <h3 class="dg-diy-material-name">フレームは、カラーアングルです</h3>
+        <h3 class="dg-diy-material-name">フレームは、アイアンのカラーアングルです</h3>
         <p class="dg-diy-material-desc">切らずに組めて、鉢をたくさん置いても安定します。つないで長さを調節できるので、棚の寸法に合わせやすいのも利点です。ボルトで止めるだけなので、組み立ても簡単です。</p>
         <div class="dg-item-links dg-angle-links">
           <p class="dg-angle-label">長さを選んで、Amazonで見る</p>
@@ -473,7 +483,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
                 <span class="dg-shelf-chip">{item.name}</span>
               ))}
             </span>
-            <span class="dg-shelf-tier-sum">{cat.items.length}点・{yen(cat.total)}</span>
+            <span class="dg-shelf-tier-sum">{cat.items.length}点・{approx(cat.total)}</span>
           </a>
         ))}
       </div>
@@ -503,7 +513,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
           {!cat.photo && <p class="dg-section-en">{String(ci + 1).padStart(2, '0')} &mdash; {cat.en}</p>}
           <div class="dg-section-row">
             <h2 class="dg-section-title">{cat.title}</h2>
-            <p class="dg-section-sum">{cat.items.length}点 &middot; 合計目安 {yen(cat.total)}</p>
+            <p class="dg-section-sum">{cat.items.length}点 &middot; 合計目安 {approx(cat.total)}</p>
           </div>
           <p class="dg-section-lead">{cat.lead}</p>
           <p class="dg-section-role">{cat.role}</p>
@@ -1655,6 +1665,9 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     .dg-diy-material { border: 1px solid var(--dg-border); border-radius: 14px; padding: 14px; background: rgba(255,255,255,0.05); margin-top: 12px; }
     .dg-diy-material-label { margin: 0 0 6px; font-size: 12px; letter-spacing: 0.08em; color: var(--dg-accent); }
     .dg-diy-material-name { margin: 0 0 8px; font-size: 16px; }
+    .dg-meter { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--dg-border); }
+    .dg-meter-title { margin: 0 0 8px; font-size: 16px; color: var(--dg-accent); }
+    .dg-meter-body { margin: 0; font-size: 14px; line-height: 1.8; color: var(--dg-sub); }
     .dg-diy-material-desc { margin: 0 0 10px; font-size: 13px; color: var(--dg-sub); line-height: 1.7; }
     .dg-diy-material-price { margin: 0 0 12px; font-size: 20px; font-weight: 700; color: var(--dg-accent); }
     .dg-diy-material-price span { margin-left: 8px; font-size: 11px; font-weight: 400; color: var(--dg-sub); }
