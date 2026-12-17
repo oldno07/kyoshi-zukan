@@ -137,6 +137,7 @@ const categories = [
     photo: '/images/dougubako/top-display.webp', photoAlt: '上段に飾った株とフィギュア。奥に塊根植物', photoPos: '50% 62%',
     lead: '育った株、かっこいい株を飾る段です。棚のいちばん上は、部屋に入って最初に目が行く場所。だから仕上がった株をここに並べています。',
     role: 'スポットライトで、株ごとに照らす強さを変えています。',
+    roleLinks: [['スポットライト', 'gla']],
     items: [
       { no: '01', name: 'HaruDesign 植物育成ライト GL-A 6K 白色光 ブラック', asin: 'B0CF8C5FNT', price: '¥3,173', desc: '上段のスポットライトです。白色光6Kなので、株の色がそのまま見えます。', scenes: [{ src: '/images/dougubako/spotlight.webp', pos: '50% 8%', alt: 'スポットライトの真下で照らされたアガベ', cap: '株ごとに、真上から照らします。' }], img: 'gla', points: ['理由：株ごとに、照らす強さを変えられるからです。', '使ってみて：GL-A×3＋GL-X×2の5灯で上段を照らしています。', '注意：ソケットとレールが別途必要です。'] },
       { no: '02', name: 'HaruDesign 植物育成ライト GL-X 6K 白色光 ブラック', asin: 'B0BRNS9YVK', price: '¥4,209', desc: 'GL-Aより光が強い上位モデルです。', img: 'glx', points: ['理由：特に強く照らしたい株に使っています。', '注意：ソケットとレールが別途必要です。'] },
@@ -430,7 +431,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
         <p class="dg-starter-lead"><a class="dg-text-link" href={textLink('sb_plus')} target="_blank" rel="nofollow sponsored noopener">SwitchBotの温湿度計</a>にしておくと、あとで自動化するときもそのまま使えて、買い直しが要りません。たとえば「20℃を下回ったらエアコンをつける」「湿度が上がったらサーキュレーターを回す」といった動きを組めます。自動で動かすときは、<a class="dg-text-link" href={textLink('sb_hub2')} target="_blank" rel="nofollow sponsored noopener">SwitchBot ハブ2</a>などのハブを足します。</p>
         <p class="dg-starter-total">3点合計の目安 <strong>{approx(starterTotal)}</strong></p>
         <ul class="dg-budget-list">
-          <li><strong>中級セット {approx(midTotal)}</strong><span><span class="dg-budget-p">育てられる株の数が増えます。最初の3点で照らせるのは上段の株ですが、下段のパネルと薄型ファンを足すと、子株を育てる下段にも光と風が届きます。</span><span class="dg-budget-p">小鉢はトレーごと運べるので、水やりで鉢を一つずつ動かさずに済みます。株を並べ替えても、レールでライトの位置を合わせ直せます。</span></span></li>
+          <li><strong>中級セット {approx(midTotal)}</strong><span><span class="dg-budget-p">育てられる株の数が増えます。最初の3点で照らせるのは上段の株ですが、下段の<a class="dg-text-link" href={textLink('brim')} target="_blank" rel="nofollow sponsored noopener">パネル</a>と<a class="dg-text-link" href={textLink('eluteng')} target="_blank" rel="nofollow sponsored noopener">薄型ファン</a>を足すと、子株を育てる下段にも光と風が届きます。</span><span class="dg-budget-p">小鉢は<a class="dg-text-link" href={textLink('begrit')} target="_blank" rel="nofollow sponsored noopener">トレー</a>ごと運べるので、水やりで鉢を一つずつ動かさずに済みます。株を並べ替えても、<a class="dg-text-link" href={textLink('rail')} target="_blank" rel="nofollow sponsored noopener">レール</a>でライトの位置を合わせ直せます。</span></span></li>
         </ul>
         <details class="dg-set-items">
           <summary class="dg-set-items-title">買うものを見る（3点＋{midAdd.length}点）</summary>
@@ -615,7 +616,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     <section class="dg-glass dg-faq" aria-label="よくある質問">
       <h2 class="dg-shelf-title">よくある質問</h2>
       <details><summary>電気代はどれくらい？</summary><p>棚の機器を全部動かすと、月約7,700円です（概算）。ライトは1日12時間、ファンとサーキュレーターは24時間回し、1kWhを約31円として計算しました。一番電気を使うのは中段の<a class="dg-text-link" href={textLink('roki350')} target="_blank" rel="nofollow sponsored noopener">ROKI-350</a>で、3枚で月約3,400円です。</p></details>
-      <details><summary>初心者は何から揃える？</summary><p>光・温度・風の3点からです。ライト、ファン、温湿度計を1つずつ。足りないと感じたら、そのとき足せば十分です。</p></details>
+      <details><summary>初心者は何から揃える？</summary><p>光・温度・風の3点からです。<a class="dg-text-link" href={textLink('gla')} target="_blank" rel="nofollow sponsored noopener">ライト</a>、<a class="dg-text-link" href={textLink('keynice')} target="_blank" rel="nofollow sponsored noopener">ファン</a>、<a class="dg-text-link" href={textLink('sb_plus')} target="_blank" rel="nofollow sponsored noopener">温湿度計</a>を1つずつ。足りないと感じたら、そのとき足せば十分です。</p></details>
       <details><summary>光量はどう測る？</summary><p>スマホアプリPHOTONEで測っています。知りたいのは正確な数値より、株ごとに光が足りているか。それならアプリで十分です。</p></details>
       <details><summary>棚自体は何を使っている？</summary><p>DIYです。材料と寸法は「棚は、機材から逆算して作りました」の節にまとめています。</p></details>
       <details><summary>風はどれくらい回す？</summary><p>止めないことが一番大事です。風が止まると蒸れるからです。棚ファンは8台回しています。それでも梅雨前は湿度が上がるので、湿度に連動する<a class="dg-text-link" href={textLink('sb_circ')} target="_blank" rel="nofollow sponsored noopener">サーキュレーター</a>を足しました。</p></details>
