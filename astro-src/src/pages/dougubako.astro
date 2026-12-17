@@ -211,6 +211,9 @@ const starterTotal = starter.reduce((sum, s) => sum + priceValue(s.item), 0);
 const midSet = [...starter.map((s) => s.item), byImg('rail'), byImg('pispoer'), byImg('brim'), byImg('eluteng'), byImg('begrit')];
 const midTotal = midSet.reduce((sum, i) => sum + priceValue(i), 0);
 const rokiExtra = priceValue(byImg('roki350')) * 2; // 3枚使用の追加2枚分
+// 予算別セットの購入リスト（2026-12-17 ボス指示: テキストで並べる）。中級は3点に足す分、本気は中級に足す分
+const midAdd = midSet.slice(starter.length);
+const fullAdd = categories.flatMap((c) => c.items).filter((i) => !midSet.includes(i));
 
 // 棚写真ホットスポット（●）: 写真内の実物位置の推定座標（%）。本人の訂正前提。
 // img キーでアイテムと対応付け、カード内容は下の一覧から複製する（データ二重持ち回避）。
@@ -414,10 +417,27 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
         <ul class="dg-budget-list">
           <li><strong>中級セット {approx(midTotal)}</strong><span>育てられる株の数が増えます。最初の3点で照らせるのは上段の株ですが、下段のパネルと薄型ファンを足すと、子株を育てる下段にも光と風が届きます。小鉢はトレーごと運べるので、水やりで鉢を一つずつ動かさずに済みます。株を並べ替えても、レールでライトの位置を合わせ直せます。</span></li>
         </ul>
+        <div class="dg-set-items">
+          <p class="dg-set-items-title">買うもの：まず揃える3点に、この{midAdd.length}点を足します</p>
+          <ul>
+            {midAdd.map((i) => (
+              <li><span class="dg-set-items-name">{nameLink(i) ? <a class="dg-name-link" href={nameLink(i)} target="_blank" rel="nofollow sponsored noopener">{i.name}</a> : i.name}</span><span class="dg-set-items-price">{i.price ?? '価格はリンク先'}</span></li>
+            ))}
+          </ul>
+        </div>
         <figure class="dg-settings-photo dg-budget-photo"><img src="/images/dougubako/tiers-lit.webp" alt="下段のパネルライトと2連ファン、トレーに並んだ株" loading="lazy" decoding="async" width="1000" height="1712" style="aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 88%;" /><figcaption>中級セットで足す下段のパネルと薄型ファン。トレーの子株まで、光と風が届きます。</figcaption></figure>
         <ul class="dg-budget-list">
           <li><strong>本気セット {approx(grandTotal)}</strong><span>棚の世話を、棚に任せられます。ライトは毎日12時間で点いて消え、湿気がこもればサーキュレーターが回り、冷え込む夜はエアコンがつきます。帰りが遅い日も、家を空ける日も、株は同じ条件で育ち続けます。帰宅してからの時間は、締まっていく株を眺める時間になります。水やりだけは、あなたの手でやりましょうね。ここまで来ると、見た目にもこだわれます。ROKI-350は薄く、側面までかっこいいので、3枚並べると棚全体が引き締まります。3枚そろえると{approx(grandTotal + rokiExtra)}です。</span></li>
         </ul>
+        <div class="dg-set-items">
+          <p class="dg-set-items-title">買うもの：中級セットに、この{fullAdd.length}点を足します</p>
+          <ul>
+            {fullAdd.map((i) => (
+              <li><span class="dg-set-items-name">{nameLink(i) ? <a class="dg-name-link" href={nameLink(i)} target="_blank" rel="nofollow sponsored noopener">{i.name}</a> : i.name}</span><span class="dg-set-items-price">{i.price ?? '価格はリンク先'}</span></li>
+            ))}
+          </ul>
+          <p class="dg-set-items-note">ROKI-350は1枚分の価格です。</p>
+        </div>
         <figure class="dg-settings-photo dg-budget-photo"><img src="/images/dougubako/middle-roki.webp" alt="中段の上に3枚並べたROKI-350が、中段の株を照らしている" loading="lazy" decoding="async" width="900" height="675" /><figcaption>本気セットでは、ROKI-350を3枚並べて中段を照らします。</figcaption></figure>
       </div>
       <div class="dg-meter">
@@ -1650,6 +1670,13 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     .dg-item-points { list-style: none; padding: 0; margin: 8px 0 0; font-size: 12.5px; color: var(--dg-sub); }
     .dg-item-points li { padding-left: 14px; position: relative; margin-top: 3px; }
     .dg-item-points li::before { content: "・"; position: absolute; left: 0; color: var(--dg-accent); }
+    .dg-set-items { margin: 4px 0 18px; }
+    .dg-set-items-title { margin: 0 0 6px; font-size: 13px; font-weight: 700; color: var(--dg-text); }
+    .dg-set-items ul { list-style: none; margin: 0; padding: 0; }
+    .dg-set-items li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dashed var(--dg-border); font-size: 13px; line-height: 1.5; }
+    .dg-set-items-name { color: var(--dg-sub); }
+    .dg-set-items-price { flex-shrink: 0; color: var(--dg-text); font-variant-numeric: tabular-nums; }
+    .dg-set-items-note { margin: 6px 0 0; font-size: 12px; color: var(--dg-sub); }
     .dg-budget-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
     .dg-budget-list li { border: 1px solid var(--dg-border); border-radius: 14px; padding: 12px; background: rgba(255,255,255,0.05); }
     .dg-budget-list strong { display: block; color: var(--dg-accent); }
