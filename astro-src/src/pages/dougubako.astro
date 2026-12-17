@@ -315,7 +315,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
         </ul>
         <div class="dg-msg is-them">
           <img class="dg-msg-avatar" src="/images/dougubako/avatar-pelican.webp" alt="" width="40" height="40" loading="lazy" decoding="async" />
-          <p class="dg-bubble dg-intro-for">わかります。そんなあなたのために、この記事を書きました。</p>
+          <p class="dg-bubble dg-intro-for">わかります。<br />そんなあなたのために、<span style="display:inline-block">この記事を書きました。</span></p>
         </div>
       </div>
       <p class="dg-intro-body">決め手は、光・温度・風の3つです。<br />その数字と、実際に使っている道具{totalItems}点を、段ごとにすべて載せました。全部そろえる必要はありません。最初は<strong>{approx(starterTotal)}</strong>の3点から始められます。</p>
@@ -2014,7 +2014,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     /* 導入：悩みはチェックリスト、宛先の一文は大きく */
     .dg-intro { width: 100%; max-width: 920px; margin: 0 auto; padding: 36px 20px 4px; }
     .dg-intro > * { max-width: 34em; }
-    .dg-chat { display: flex; flex-direction: column; gap: 10px; }
+    .dg-chat { display: flex; flex-direction: column; gap: 10px; padding-bottom: 28px; }
     .dg-msg { display: flex; align-items: flex-end; gap: 8px; }
     .dg-msg.is-me { justify-content: flex-end; }
     .dg-msg-avatar { flex: none; width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: #fff; border: 1px solid var(--dg-border); }
