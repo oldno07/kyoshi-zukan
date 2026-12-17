@@ -30,7 +30,7 @@
  * 内容充実（2026-12-16）: 設定値（照射12時間・28℃・湿度60%）・各道具3行・FAQ・予算別セット追加。
  *   KEYNICEはKN-818が上段に1台、KN-618が中段1台・下段2台（2026-12-17 ボス訂正）、SwitchBotスマートサーキュレーター追加（価格未確認は未表示）。
  *   2026-12-17: 下段に中段と共通のファン・トレーも並べる（総計は重複なし）。KN-818と溶岩石に本人写真。防水温湿度計は屋外で外気温用。
- *   2026-12-17: スマホの見やすさ7点。共通道具は1行、他店ボタンは折りたたみ、段落を分割、ドットの押せる範囲を28pxに、日付は冒頭に1回、見取り図と見方を削除、写真なし商品は枠なし。
+ *   2026-12-17: スマホの見やすさ7点。共通道具は1行、他店ボタンは短い名前で1行に、段落を分割、ドットの押せる範囲を28pxに、日付は冒頭に1回、見取り図と見方を削除、写真なし商品は枠なし。
  * 文章見直し（2026-12-16）: 『新しい文章力の教室』の原則で再構成。主眼は「初心者が強い鋸歯・丸いボディを目指して棚を真似できること」。骨子は目標→設定値→道具→買い方。各節は一文目に結論、事実→理由の順、重複削除。
  * テキスト組み直し（2026-12-16, A案）: 3要素を「光・温度・風」に統一（湿度60%は風の補足）。導入に読者の悩みと
  *   「この記事は〜ために」を追加。段の役割（上段=飾る、中段=鋸歯を育てる、下段=小さく締める・子株）を各段の1文目に。
@@ -577,8 +577,8 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
                 <a class="dg-item-link is-primary" href={itemLinks(item).primary.href} target="_blank" rel="nofollow sponsored noopener">
                   {itemLinks(item).primary.label}
                 </a>
-                <details class="dg-item-more">
-                  <summary>ほかのお店で探す</summary>
+                <div class="dg-item-more">
+                  <p class="dg-item-more-label">ほかのお店で探す</p>
                   <div class="dg-item-sub">
                     {itemLinks(item).secondary.map((mall) => (
                       <a class="dg-item-link is-sub" href={mall.href} target="_blank" rel="nofollow sponsored noopener" data-label={mall.label} aria-label={mall.label}>
@@ -586,7 +586,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
                       </a>
                     ))}
                   </div>
-                </details>
+                </div>
               </div>
             </li>
             )
@@ -1771,7 +1771,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     }
 
     /* ---------- 2026-12-17 スマホの見やすさ ----------
-       共通の道具は1行に、他店ボタンは折りたたみ、写真のない商品は枠を作らない。 */
+       共通の道具は1行に、他店ボタンは短い名前で1行に並べ、写真のない商品は枠を作らない。 */
     .dg-budget-p { display: block; }
     .dg-budget-p + .dg-budget-p { margin-top: 8px; }
     .dg-setting-note + .dg-setting-note { margin-top: 10px; }
@@ -1784,11 +1784,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     .dg-shared-price { margin: 0; font-size: 17px; font-weight: 800; white-space: nowrap; }
     .dg-shared-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 2px; font-size: 14px; font-weight: 700; color: var(--dg-accent); text-decoration: none; }
     .dg-shared-link::after { content: " ›"; margin-left: 4px; }
-    .dg-item-more summary { list-style: none; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; border-radius: 12px; font-size: 14px; font-weight: 700; color: var(--dg-sub); cursor: pointer; }
-    .dg-item-more summary::-webkit-details-marker { display: none; }
-    .dg-item-more summary::after { content: "+"; font-size: 18px; font-weight: 400; color: var(--dg-accent); }
-    .dg-item-more[open] summary::after { content: "−"; }
-    .dg-item-more .dg-item-sub { margin-top: 4px; }
+    .dg-item-more-label { margin: 2px 0 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--dg-faint); text-align: center; }
     .dg-item-link.is-sub { font-size: 13px; }
     @media (max-width: 560px) {
       .dg-item-main.is-noimg { grid-template-columns: minmax(0, 1fr); }
