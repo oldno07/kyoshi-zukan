@@ -28,7 +28,7 @@
  *   価格は公式（barrel-gl.com）¥24,990（1枚分）を合計に含める。ASIN未確認のため
  *   Amazon等は商品名検索リンク＋公式リンク。写真なし。
  * 内容充実（2026-12-16）: 設定値（照射12時間・28℃・湿度60%）・各道具3行・FAQ・予算別セット追加。
- *   KEYNICEは上段中央・中段ともKN-618、KN-818は棚まわり、SwitchBotスマートサーキュレーター追加（価格未確認は未表示）。
+ *   KEYNICEはKN-818が上段に1台、KN-618が中段1台・下段2台（2026-12-17 ボス訂正）、SwitchBotスマートサーキュレーター追加（価格未確認は未表示）。
  * 文章見直し（2026-12-16）: 『新しい文章力の教室』の原則で再構成。主眼は「初心者が強い鋸歯・丸いボディを目指して棚を真似できること」。骨子は目標→設定値→道具→買い方。各節は一文目に結論、事実→理由の順、重複削除。
  * テキスト組み直し（2026-12-16, A案）: 3要素を「光・温度・風」に統一（湿度60%は風の補足）。導入に読者の悩みと
  *   「この記事は〜ために」を追加。段の役割（上段=飾る、中段=鋸歯を育てる、下段=小さく締める・子株）を各段の1文目に。
@@ -136,6 +136,7 @@ const categories = [
       { no: '03', name: 'HaruDesign 植物育成ライト（GL-A/GL-X）用バンドア', asin: 'B0FKGYPFS8', price: '¥1,685', desc: '光の広がりを絞る羽根です。', img: 'barndoor', points: ['理由：隣に散らさず、狙った株だけ強く照らすためです。', '注意：GL-A/GL-X専用です。'], scenes: [{ src: '/images/dougubako/bandoor-day.webp', w: 900, h: 675, ratio: '4 / 3', alt: '上段のスポットライトに付けたバンドア。4枚の羽根で光を絞っている', cap: 'バンドアで、光を狙った株に絞ります。' }] },
       { no: '04', name: 'ダクトレール コンセント0.5m ライティングレール', asin: 'B0B3HN2V8S', price: '¥2,480', desc: 'ライトを並べて吊るすレールです。', img: 'rail', points: ['理由：株の配置が変わるたび、光の位置を動かせるからです。'] },
       { no: '05', name: 'Pispoer ダクトレール用ライト E26口金 電球なし 3個セット', asin: 'B0B6WHW734', price: '¥2,099', desc: 'レールに付けるE26ソケットです。角度を変えられます。', img: 'pispoer', points: ['理由：これがないと、レールにライトが付きません。', '注意：電球は付いていません。'] },
+      { name: 'KEYNICE クリップファン KN-818', asin: 'B09Z222QGG', desc: '上段に1台付けている、19cmの大型クリップファンです。Amazonでは現在取り扱いがありません。楽天・Yahoo!・メルカリで探してください。', img: 'keynice818', points: ['理由：仕上がった株が並ぶ上段に、しっかり風を当てるためです。'] },
       { name: "coco'sshop 溶岩石 薄型プレート 10×10×2.5cm", link: 'https://link.amazon/B09YXkKqu', price: '¥980', desc: '鉢の下に敷いて、株の高さを変えています。1枚約500gの、多孔質の薄い板です。', points: ['理由：ライトとの距離が変わるので、同じスポットライトの下でも株ごとに光の強さを変えられます。'], scenes: [{ src: '/images/dougubako/lava-plate.webp', w: 900, h: 675, ratio: '4 / 3', alt: '溶岩石プレートを2枚重ねて、鉢を高くしている上段', cap: '重ねる枚数で、ライトとの距離を変えます。' }] },
     ],
   },
@@ -147,7 +148,7 @@ const categories = [
     items: [
       { name: 'BARREL ROKI-350 100W パネルライト', asin: 'B0CKXFQ8B9', price: '¥24,990', desc: '中段に3枚並べています。価格は1枚分（公式価格）です。', img: 'roki350', official: 'https://barrel-gl.com/products/ba-100w-fl', points: ['理由：面で照らすので、端の株も光不足になりません。', '使ってみて：調光もできます。', '注意：1枚¥24,990なので、まず1枚から始めても十分です。'], scenes: [{ src: '/images/dougubako/middle-roki.webp', w: 900, h: 675, ratio: '4 / 3', alt: '中段の上に3枚並べたROKI-350が、中段の株を照らしている', cap: '3枚を横に並べて、中段の端まで照らします。' }] },
       { no: '07', name: 'ELUTENG USB 冷却ファン 14cm 2連', asin: 'B0CW59XLHN', price: '¥1,845', desc: '棚の側面に掛ける薄型ファンです。中段と下段で使っています。', img: 'eluteng', points: ['理由：14cm×2で28cm。奥行き30cmの棚にちょうど収まります。', '注意：USB給電です。'] },
-      { name: 'KEYNICE 卓上扇風機 クリップ 自動首振り KN-618', asin: 'B07QJF8FGM', price: '¥3,680', desc: '上段の中央と中段で使っています。クリップで挟めて、自動で首を振ります。', img: 'keynice', points: ['理由：風が止まると蒸れます。首振りで空気を止めないためです。'] },
+      { name: 'KEYNICE 卓上扇風機 クリップ 自動首振り KN-618', asin: 'B07QJF8FGM', price: '¥3,680', desc: '中段に1台、下段に2台使っています。クリップで挟めて、自動で首を振ります。', img: 'keynice', points: ['理由：風が止まると蒸れます。首振りで空気を止めないためです。'] },
       { no: '08', name: 'BeGrit 育苗トレー 10枚セット 38×30cm 穴あき5枚＋受け皿5枚', asin: 'B0BTBXX1YW', price: '¥3,198', desc: '小鉢を並べるトレーです。水受けにもなります。中段と下段で使っています。', scenes: [{ video: '/images/dougubako/tray-carry.mp4', poster: '/images/dougubako/tray-carry-poster.webp', alt: '12株を並べたトレーを、棚から両手で持ち上げているところ', cap: '12株を、トレーごと持ち出せます。' }, { src: '/images/dougubako/watering.webp', pos: '50% 62%', alt: 'トレーに並べた株にケトルで水をやっているところ', cap: '鉢から漏れた水は、トレーが受けます。' }], img: 'begrit', points: ['理由：水やりのとき、12株を一度に運べます。プレステラ105までのサイズなら12個入ります。', '使ってみて：底にジャストサイズのトレーが付いているので、鉢から水が漏れ出しても部屋にあふれません。', '注意：棚の奥行きを先に測ってください。'] },
     ],
   },
@@ -168,10 +169,9 @@ const categories = [
     items: [
       { no: '10', name: 'TP-Link Tapo スマートWi-Fi電源タップ Tapo P300', asin: 'B0D3HJNZ76', price: '¥5,800', desc: 'コンセント4口を、個別にタイマー制御できます。', img: 'tapo', points: ['理由：照射12時間を、帰宅時間に左右されず守るためです。', '注意：Wi-Fiが必要です。'], scenes: [{ src: '/images/dougubako/tapo-usb.webp', w: 800, h: 800, ratio: '1 / 1', alt: '白い電源タップのUSB口に、黒いUSBケーブルを差しているところ', cap: 'USB口もあるので、USB機器の電源もここにまとめられます。' }] },
       { no: '11', name: '山善 サーキュレーター 静音 10畳 AAS-KW15', asin: 'B07PQVRSP6', price: '¥6,156', desc: '棚の周りに置くサーキュレーターです。', img: 'yamazen', points: ['理由：部屋の空気を回し、湿気をこもらせないためです。', '注意：棚の外に置く場所が要ります。'] },
-      { name: 'KEYNICE クリップファン KN-818', asin: 'B09Z222QGG', desc: '19cmの大型クリップファンです。Amazonでは現在取り扱いがありません。楽天・Yahoo!・メルカリで探してください。', img: 'keynice818', points: ['理由：棚まわりで、強い風が欲しい場所に使います。'] },
       { name: 'SwitchBot 防水温湿度計', asin: 'B0BVLYPYT1', price: '¥1,980', desc: '防水の温湿度計です。棚に置きっぱなしにできます。', img: 'sb_waterproof', points: ['理由：水やりの近くでも、数字を測り続けるためです。', '注意：アプリ連携にはハブが要る場合があります。'] },
       { name: 'SwitchBot ハブ2 スマートリモコン', asin: 'B0BM8VS13P', price: '¥9,980', desc: '温湿度センサー付きのハブです。', img: 'sb_hub2', points: ['理由：数字を見て、エアコンなどを自動で動かすためです。'] },
-      { name: 'SwitchBot 温湿度計プロ', asin: 'B0DBLDKVDW', price: '¥3,480', desc: '大画面の温湿度計です。', img: 'sb_pro', points: ['理由：アプリを開かず、棚の前で数字を見るためです。'] },
+      { name: 'SwitchBot 温湿度計プロ', asin: 'B0DBLDKVDW', price: '¥3,480', desc: '大画面の温湿度計です。テレビの横に置いています。', img: 'sb_pro', points: ['理由：離れた場所にある温湿度計の数字を表示できるので、テレビの横からでも、棚の温度と湿度がいつでもわかるからです。'] },
       { name: 'SwitchBot 温湿度計プラス', asin: 'B09PYKJ6CS', price: '¥2,981', desc: '写真に写っている温湿度計です。', img: 'sb_plus', points: ['理由：画面が大きく、離れていても読めます。'] },
       { name: 'LUYING USB2.0スプリッタYケーブル 1進2出', asin: 'B0DB1X1DC2', price: '¥557', desc: 'USBを2つに分けるケーブルです。', img: 'luying', points: ['理由：一口でファン2台を回すためです。'] },
       { name: 'SwitchBot スマートサーキュレーター', asin: 'B0FGNQRYPK', desc: '湿度が上がると、自動で回ります。価格はリンク先で確認してください。', img: 'sb_circ', points: ['理由：梅雨前は、棚ファンだけでは湿度が下がりません。', '使ってみて：「回し忘れ」がなくなりました。コードレスです。'] },
@@ -221,7 +221,7 @@ const HOTSPOTS = [
   { img: 'rail', x: 50, y: 12, label: 'ダクトレール', dir: 'r' },
   { img: 'gla', x: 39, y: 20.5, label: 'ライト', dir: 'l' },
   { img: 'glx', x: 74, y: 20.5, label: 'ライト', dir: 'l' },
-  { img: 'keynice', x: 46, y: 25, label: 'ファン', dir: 'l' },
+  { img: 'keynice818', x: 46, y: 25, label: 'ファン', dir: 'l' },
   { img: 'barndoor', x: 52, y: 30.5, label: 'バンドア', dir: 'r' },
   { img: 'sb_plus', x: 19, y: 42, label: '温湿度計', dir: 'r' },
   { img: 'roki350', x: 70, y: 46, label: 'パネルライト×3', dir: 'l' },
@@ -451,7 +451,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
       <h2 class="dg-shelf-title">棚は、機材から逆算して作りました</h2>
       <p class="dg-shelf-lead">きっかけは置き場所でした。株はかっこいい。でも配線が見え、光にムラがある。それでは部屋に馴染みません。だから棚ごと作りました。寸法は幅1200×奥行300mm、3段です。</p>
       <ul class="dg-diy-list">
-        <li><strong>フレーム</strong><span>金属です。詳しくは下の「実際に使っている材料」で説明します。</span></li>
+        <li class="has-photo"><div><strong>フレーム</strong><span>強度と見た目のかっこよさを求めて、金属にしました。カラーアングルなので価格が安く、組み立てはボルトで留めるだけです。2時間あれば組み上がります。</span></div><div class="dg-diy-photos"><img src="/images/dougubako/frame-bolt.webp" alt="カラーアングルの角を、ボルトとナットで留めたところ" loading="lazy" decoding="async" width="640" height="800" /><img src="/images/dougubako/frame-build.webp" alt="組み立て途中のカラーアングルの枠" loading="lazy" decoding="async" width="640" height="800" /></div></li>
         <li class="has-photo"><div><strong>上段</strong><span>車用グリルのハニカムメッシュを使いました。穴から水と風が抜けるので、蒸れを防げます。</span></div><img class="dg-diy-photo" src="/images/dougubako/diy-mesh.webp" alt="上段の黒いハニカムメッシュ。穴の下に株が見える" loading="lazy" decoding="async" width="800" height="450" /></li>
         <li class="has-photo"><div><strong>中段・下段</strong><span>ホームセンターで買った1×4材のオークに、防水塗装をしました。水で濡れても傷みにくい板です。</span></div><img class="dg-diy-photo" src="/images/dougubako/diy-oak.webp" alt="防水塗装したオークの板を敷いた中段と下段" loading="lazy" decoding="async" width="800" height="450" /></li>
         <li class="has-photo"><div><strong>キャスター</strong><span>脚にゴムのキャスターを付けました。これは付けて本当に良かったです。棚ごと動かせるので掃除がしやすく、水やりで裏側に回るときも、棚をすっと動かせて便利です。</span><a class="dg-diy-link" href="https://link.amazon/B0iaZPQ9g" target="_blank" rel="nofollow sponsored noopener">使っているキャスターをAmazonで見る</a></div><img class="dg-diy-photo" src="/images/dougubako/caster.webp" alt="棚の脚に付けたゴムのキャスター" loading="lazy" decoding="async" width="800" height="450" /></li>
@@ -460,6 +460,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
       <div class="dg-diy-material">
         <p class="dg-diy-material-label">実際に使っている材料</p>
         <h3 class="dg-diy-material-name">フレームは、アイアンのカラーアングルです</h3>
+        <figure class="dg-diy-material-photo"><img src="/images/dougubako/frame-corner.webp" alt="カラーアングルで組んだ棚の角。上にハニカムメッシュを載せている" loading="lazy" decoding="async" width="900" height="600" /></figure>
         <p class="dg-diy-material-desc">切らずに組めて、鉢をたくさん置いても安定します。つないで長さを調節できるので、棚の寸法に合わせやすいのも利点です。ボルトで止めるだけなので、組み立ても簡単です。</p>
         <div class="dg-item-links dg-angle-links">
           <p class="dg-angle-label">長さを選んで、Amazonで見る</p>
@@ -1693,6 +1694,8 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     .dg-diy-list strong { display: block; color: var(--dg-accent); }
     .dg-diy-list span { font-size: 13px; color: var(--dg-sub); }
     .dg-diy-photo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; margin-top: 10px; }
+    .dg-diy-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .dg-diy-photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; }
     .dg-diy-material { border: 1px solid var(--dg-border); border-radius: 14px; padding: 14px; background: rgba(255,255,255,0.05); margin-top: 12px; }
     .dg-diy-material-label { margin: 0 0 6px; font-size: 12px; letter-spacing: 0.08em; color: var(--dg-accent); }
     .dg-diy-material-name { margin: 0 0 8px; font-size: 16px; }
