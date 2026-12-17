@@ -423,8 +423,8 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
       <p class="dg-shelf-lead">きっかけは置き場所でした。株はかっこいい。でも配線が見え、光にムラがある。それでは部屋に馴染みません。だから棚ごと作りました。寸法は幅1200×奥行300mm、3段です。</p>
       <ul class="dg-diy-list">
         <li><strong>フレーム</strong><span>アイアンのカラーアングルで組んでいます。切らずに組めて、鉢をたくさん置いても安定します。</span></li>
-        <li><strong>上段</strong><span>車用グリルのハニカムメッシュを使いました。穴から水と風が抜けるので、蒸れにくくなります。</span></li>
-        <li><strong>中段・下段</strong><span>1×4材オークに防水塗装。水で濡れても傷みにくい板です。</span></li>
+        <li class="has-photo"><div><strong>上段</strong><span>車用グリルのハニカムメッシュを使いました。穴から水と風が抜けるので、蒸れを防げます。</span></div><img class="dg-diy-photo" src="/images/dougubako/diy-mesh.webp" alt="上段の黒いハニカムメッシュ。穴の下に株が見える" loading="lazy" decoding="async" width="800" height="450" /></li>
+        <li class="has-photo"><div><strong>中段・下段</strong><span>1×4材オークに防水塗装。水で濡れても傷みにくい板です。</span></div><img class="dg-diy-photo" src="/images/dougubako/diy-oak.webp" alt="防水塗装したオークの板を敷いた中段と下段" loading="lazy" decoding="async" width="800" height="450" /></li>
       </ul>
       <p class="dg-setting-note">真似するなら、棚より先に機材を決めてください。ライトとファンの置き場所を先に決めたから、配線が表に出ていません。機材が収まる寸法で棚を作れば、株も部屋もきれいに仕上がります。</p>
       <div class="dg-diy-material">
@@ -1651,6 +1651,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     .dg-diy-list li { border: 1px solid var(--dg-border); border-radius: 14px; padding: 12px; background: rgba(255,255,255,0.05); }
     .dg-diy-list strong { display: block; color: var(--dg-accent); }
     .dg-diy-list span { font-size: 13px; color: var(--dg-sub); }
+    .dg-diy-photo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; margin-top: 10px; }
     .dg-diy-material { border: 1px solid var(--dg-border); border-radius: 14px; padding: 14px; background: rgba(255,255,255,0.05); margin-top: 12px; }
     .dg-diy-material-label { margin: 0 0 6px; font-size: 12px; letter-spacing: 0.08em; color: var(--dg-accent); }
     .dg-diy-material-name { margin: 0 0 8px; font-size: 16px; }
