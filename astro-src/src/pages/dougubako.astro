@@ -211,6 +211,9 @@ const starterTotal = starter.reduce((sum, s) => sum + priceValue(s.item), 0);
 const midSet = [...starter.map((s) => s.item), byImg('rail'), byImg('pispoer'), byImg('brim'), byImg('eluteng'), byImg('begrit')];
 const midTotal = midSet.reduce((sum, i) => sum + priceValue(i), 0);
 const rokiExtra = priceValue(byImg('roki350')) * 2; // 3枚使用の追加2枚分
+// 予算別セットの購入リスト（2026-12-17 ボス指示: テキストで並べる）。中級は3点に足す分、本気は中級に足す分
+const midAdd = midSet.slice(starter.length);
+const fullAdd = categories.flatMap((c) => c.items).filter((i) => !midSet.includes(i));
 
 // 棚写真ホットスポット（●）: 写真内の実物位置の推定座標（%）。本人の訂正前提。
 // img キーでアイテムと対応付け、カード内容は下の一覧から複製する（データ二重持ち回避）。
@@ -358,7 +361,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
 
     <section class="dg-glass dg-settings" aria-label="この棚の設定値">
       <h2 class="dg-shelf-title">真似するのは、光・温度・風の3つ</h2>
-      <p class="dg-shelf-lead">株の形は、光と温度で決まります。その育ちを蒸れから守るのが風です。まずこの3つを真似してください。</p>
+      <p class="dg-shelf-lead">株の形は、光と温度で決まります。その育ちを蒸れから守るのが風です。まずはこの3つから真似してみましょう。</p>
       <ol class="dg-factors">
         <li class="dg-factor is-light">
           <span class="dg-factor-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span>
@@ -395,7 +398,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
           <img class="dg-factor-photo" src="/images/dougubako/factor-wind.webp" alt="黒いクリップ式の卓上扇風機" loading="lazy" decoding="async" width="640" height="640" />
         </li>
       </ol>
-      <p class="dg-setting-note">光が弱いと、株は細長く伸び（徒長）、鋸歯も弱くなります。だから光量はPPFD700〜1,200を目安にしています。少なくとも300は当ててください。測るのは、スマホアプリPHOTONEで十分です。温度は、成長を止めないための数字です。風は、蒸れを防ぐためにあります。光を消している夜も、棚ファンは止めません。湿度は60%を目安にしています。</p>
+      <p class="dg-setting-note">光が弱いと、株は細長く伸び（徒長）、鋸歯も弱くなります。だから光量はPPFD700〜1,200を目安にしています。少なくとも300は当てたいところです。測るのは、スマホアプリPHOTONEで十分です。温度は、成長を止めないための数字です。風は、蒸れを防ぐためにあります。光を消している夜も、棚ファンは止めません。湿度は60%を目安にしています。</p>
       <div class="dg-starter">
         <p class="dg-starter-title">まず揃える3点</p>
         <p class="dg-starter-lead">{totalItems}点すべては要りません。ライトで徒長を防ぎ、ファンで蒸れを防ぎ、温湿度計で温度を見る。この3点で始められます。</p>
@@ -414,10 +417,27 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
         <ul class="dg-budget-list">
           <li><strong>中級セット {approx(midTotal)}</strong><span>育てられる株の数が増えます。最初の3点で照らせるのは上段の株ですが、下段のパネルと薄型ファンを足すと、子株を育てる下段にも光と風が届きます。小鉢はトレーごと運べるので、水やりで鉢を一つずつ動かさずに済みます。株を並べ替えても、レールでライトの位置を合わせ直せます。</span></li>
         </ul>
+        <details class="dg-set-items">
+          <summary class="dg-set-items-title">買うものを見る（3点＋{midAdd.length}点）</summary>
+          <ul>
+            {midAdd.map((i) => (
+              <li><span class="dg-set-items-name">{nameLink(i) ? <a class="dg-name-link" href={nameLink(i)} target="_blank" rel="nofollow sponsored noopener">{i.name}</a> : i.name}</span><span class="dg-set-items-price">{i.price ?? '価格はリンク先'}</span></li>
+            ))}
+          </ul>
+        </details>
         <figure class="dg-settings-photo dg-budget-photo"><img src="/images/dougubako/tiers-lit.webp" alt="下段のパネルライトと2連ファン、トレーに並んだ株" loading="lazy" decoding="async" width="1000" height="1712" style="aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 88%;" /><figcaption>中級セットで足す下段のパネルと薄型ファン。トレーの子株まで、光と風が届きます。</figcaption></figure>
         <ul class="dg-budget-list">
           <li><strong>本気セット {approx(grandTotal)}</strong><span>棚の世話を、棚に任せられます。ライトは毎日12時間で点いて消え、湿気がこもればサーキュレーターが回り、冷え込む夜はエアコンがつきます。帰りが遅い日も、家を空ける日も、株は同じ条件で育ち続けます。帰宅してからの時間は、締まっていく株を眺める時間になります。水やりだけは、あなたの手でやりましょうね。ここまで来ると、見た目にもこだわれます。ROKI-350は薄く、側面までかっこいいので、3枚並べると棚全体が引き締まります。3枚そろえると{approx(grandTotal + rokiExtra)}です。</span></li>
         </ul>
+        <details class="dg-set-items">
+          <summary class="dg-set-items-title">買うものを見る（中級＋{fullAdd.length}点）</summary>
+          <ul>
+            {fullAdd.map((i) => (
+              <li><span class="dg-set-items-name">{nameLink(i) ? <a class="dg-name-link" href={nameLink(i)} target="_blank" rel="nofollow sponsored noopener">{i.name}</a> : i.name}</span><span class="dg-set-items-price">{i.price ?? '価格はリンク先'}</span></li>
+            ))}
+          </ul>
+          <p class="dg-set-items-note">ROKI-350は1枚分の価格です。</p>
+        </details>
         <figure class="dg-settings-photo dg-budget-photo"><img src="/images/dougubako/middle-roki.webp" alt="中段の上に3枚並べたROKI-350が、中段の株を照らしている" loading="lazy" decoding="async" width="900" height="675" /><figcaption>本気セットでは、ROKI-350を3枚並べて中段を照らします。</figcaption></figure>
       </div>
       <div class="dg-meter">
@@ -436,7 +456,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
         <li class="has-photo"><div><strong>中段・下段</strong><span>ホームセンターで買った1×4材のオークに、防水塗装をしました。水で濡れても傷みにくい板です。</span></div><img class="dg-diy-photo" src="/images/dougubako/diy-oak.webp" alt="防水塗装したオークの板を敷いた中段と下段" loading="lazy" decoding="async" width="800" height="450" /></li>
         <li class="has-photo"><div><strong>キャスター</strong><span>脚にゴムのキャスターを付けました。これは付けて本当に良かったです。棚ごと動かせるので掃除がしやすく、水やりで裏側に回るときも、棚をすっと動かせて便利です。</span><a class="dg-diy-link" href="https://link.amazon/B0iaZPQ9g" target="_blank" rel="nofollow sponsored noopener">使っているキャスターをAmazonで見る</a></div><img class="dg-diy-photo" src="/images/dougubako/caster.webp" alt="棚の脚に付けたゴムのキャスター" loading="lazy" decoding="async" width="800" height="450" /></li>
       </ul>
-      <p class="dg-setting-note">真似するなら、棚より先に機材を決めてください。ライトとファンの置き場所を先に決めたから、配線が表に出ていません。機材が収まる寸法で棚を作れば、株も部屋もきれいに仕上がります。</p>
+      <p class="dg-setting-note">真似するなら、棚より先に機材を決めましょう。ライトとファンの置き場所を先に決めたから、配線が表に出ていません。機材が収まる寸法で棚を作れば、株も部屋もきれいに仕上がります。</p>
       <div class="dg-diy-material">
         <p class="dg-diy-material-label">実際に使っている材料</p>
         <h3 class="dg-diy-material-name">フレームは、アイアンのカラーアングルです</h3>
@@ -493,7 +513,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
       <h2 class="dg-guide-title">見方</h2>
       <ol class="dg-guide-steps">
         <li><strong>段を選ぶ</strong><span>その段の道具に移動します。</span></li>
-        <li><strong>比べて買う</strong><span>各商品はAmazon・楽天・Yahoo!・メルカリで比べて、いちばん安いお店で買ってください。</span></li>
+        <li><strong>比べて買う</strong><span>各商品はAmazon・楽天・Yahoo!・メルカリで比べて、いちばん安いお店で買うのがおすすめです。</span></li>
       </ol>
     </section>
 
@@ -590,7 +610,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     <section class="dg-glass dg-faq" aria-label="よくある質問">
       <h2 class="dg-shelf-title">よくある質問</h2>
       <details><summary>電気代はどれくらい？</summary><p>棚の機器を全部動かすと、月約7,700円です（概算）。ライトは1日12時間、ファンとサーキュレーターは24時間回し、1kWhを約31円として計算しました。一番電気を使うのは中段のROKI-350で、3枚で月約3,400円です。</p></details>
-      <details><summary>初心者は何から揃える？</summary><p>光・温度・風の3点からです。ライト、ファン、温湿度計を1つずつ。足りないと感じたら、そのとき足してください。</p></details>
+      <details><summary>初心者は何から揃える？</summary><p>光・温度・風の3点からです。ライト、ファン、温湿度計を1つずつ。足りないと感じたら、そのとき足せば十分です。</p></details>
       <details><summary>光量はどう測る？</summary><p>スマホアプリPHOTONEで測っています。知りたいのは正確な数値より、株ごとに光が足りているか。それならアプリで十分です。</p></details>
       <details><summary>棚自体は何を使っている？</summary><p>DIYです。材料と寸法は「棚は、機材から逆算して作りました」の節にまとめています。</p></details>
       <details><summary>風はどれくらい回す？</summary><p>止めないことが一番大事です。風が止まると蒸れるからです。棚ファンは8台回しています。それでも梅雨前は湿度が上がるので、湿度に連動するサーキュレーターを足しました。</p></details>
@@ -604,7 +624,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
       <p class="dg-foot-big">真似してみてください。</p>
       <p>
         株だけでなく、置く場所まで整えて完成です。
-        全部そろえなくて大丈夫。光・温度・風の3点から始めてください。
+        全部そろえなくて大丈夫。光・温度・風の3点から始めましょう。
         棚の様子は Instagram
         <a href="https://www.instagram.com/aga.vest/" target="_blank" rel="noopener noreferrer">@aga.vest</a>
         で発信しています。分からないことは、コメントで気軽に聞いてください。
@@ -1650,6 +1670,17 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     .dg-item-points { list-style: none; padding: 0; margin: 8px 0 0; font-size: 12.5px; color: var(--dg-sub); }
     .dg-item-points li { padding-left: 14px; position: relative; margin-top: 3px; }
     .dg-item-points li::before { content: "・"; position: absolute; left: 0; color: var(--dg-accent); }
+    .dg-set-items { margin: 4px 0 18px; }
+    .dg-set-items-title { margin: 0; padding: 10px 14px; font-size: 13px; font-weight: 700; color: var(--dg-accent); border: 1px solid var(--dg-border); border-radius: 999px; cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; }
+    .dg-set-items-title::-webkit-details-marker { display: none; }
+    .dg-set-items-title::after { content: "＋"; }
+    .dg-set-items[open] > .dg-set-items-title { margin-bottom: 8px; }
+    .dg-set-items[open] > .dg-set-items-title::after { content: "－"; }
+    .dg-set-items ul { list-style: none; margin: 0; padding: 0; }
+    .dg-set-items li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dashed var(--dg-border); font-size: 13px; line-height: 1.5; }
+    .dg-set-items-name { color: var(--dg-sub); }
+    .dg-set-items-price { flex-shrink: 0; color: var(--dg-text); font-variant-numeric: tabular-nums; }
+    .dg-set-items-note { margin: 6px 0 0; font-size: 12px; color: var(--dg-sub); }
     .dg-budget-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
     .dg-budget-list li { border: 1px solid var(--dg-border); border-radius: 14px; padding: 12px; background: rgba(255,255,255,0.05); }
     .dg-budget-list strong { display: block; color: var(--dg-accent); }
