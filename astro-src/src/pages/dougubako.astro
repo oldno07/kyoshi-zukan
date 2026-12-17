@@ -382,27 +382,33 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
       <ol class="dg-steps">
         <li class="dg-step is-light">
           <img class="dg-step-photo" src="/images/dougubako/factor-light.webp" alt="暗い中で光る、上段の3灯のスポットライト" loading="lazy" decoding="async" width="640" height="640" />
-          <div>
+          <div class="dg-step-head">
             <p class="dg-step-label">STEP 1<span>光</span></p>
             <p class="dg-step-act">ライトを、毎日<em>12時間</em>点ける</p>
+          </div>
+          <div class="dg-step-body">
             <p class="dg-step-why">光が弱いと株がひょろっと伸び（徒長）、鋸歯も細くなります。</p>
             <p class="dg-step-sub">光の強さ（PPFD）の目安は<span class="dg-nowrap">700〜1,200</span>です。最低でも300は欲しいところ。スマホアプリのPHOTONEで測れます。</p>
           </div>
         </li>
         <li class="dg-step is-temp">
           <img class="dg-step-photo" src="/images/dougubako/factor-temp.webp" alt="棚に置いたSwitchBotの温湿度計" loading="lazy" decoding="async" width="420" height="420" />
-          <div>
+          <div class="dg-step-head">
             <p class="dg-step-label">STEP 2<span>温度</span></p>
             <p class="dg-step-act">部屋を、<em>28℃</em>前後に保つ</p>
+          </div>
+          <div class="dg-step-body">
             <p class="dg-step-why">寒いと成長が止まり、形が作れません。</p>
             <p class="dg-step-sub">湿度は60%が目安です。</p>
           </div>
         </li>
         <li class="dg-step is-wind">
           <img class="dg-step-photo" src="/images/dougubako/factor-wind.webp" alt="黒いクリップ式の卓上扇風機" loading="lazy" decoding="async" width="640" height="640" />
-          <div>
+          <div class="dg-step-head">
             <p class="dg-step-label">STEP 3<span>風</span></p>
             <p class="dg-step-act">ファンを、<em>24時間</em>回し続ける</p>
+          </div>
+          <div class="dg-step-body">
             <p class="dg-step-why">空気が止まると蒸れて、株が傷みます。</p>
             <p class="dg-step-sub">棚にファン8台。ライトを消す夜も止めません。</p>
           </div>
@@ -2050,6 +2056,14 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     .dg-step-sub { margin: 6px 0 0; font-size: 13px; line-height: 1.7; color: var(--dg-faint); }
     .dg-nowrap { white-space: nowrap; }
     @media (min-width: 720px) { .dg-step { grid-template-columns: 120px minmax(0, 1fr); gap: 20px; } .dg-step-photo { width: 120px; height: 120px; } }
+
+    /* 2026-12-17 写真の下が空かないよう、理由と補足は写真の下から全幅に */
+    .dg-step { grid-template-columns: 88px minmax(0, 1fr); grid-template-areas: "photo head" "body body"; row-gap: 12px; }
+    .dg-step-photo { grid-area: photo; }
+    .dg-step-head { grid-area: head; align-self: center; }
+    .dg-step-body { grid-area: body; }
+    .dg-step-body .dg-step-why { margin-top: 0; }
+    @media (min-width: 720px) { .dg-step { grid-template-columns: 120px minmax(0, 1fr); grid-template-areas: "photo head" "photo body"; row-gap: 8px; } .dg-step-head { align-self: end; } }
 </style>
 </body>
 </html>
