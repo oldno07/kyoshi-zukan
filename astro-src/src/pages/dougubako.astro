@@ -434,7 +434,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
         <li><strong>フレーム</strong><span>金属です。詳しくは下の「実際に使っている材料」で説明します。</span></li>
         <li class="has-photo"><div><strong>上段</strong><span>車用グリルのハニカムメッシュを使いました。穴から水と風が抜けるので、蒸れを防げます。</span></div><img class="dg-diy-photo" src="/images/dougubako/diy-mesh.webp" alt="上段の黒いハニカムメッシュ。穴の下に株が見える" loading="lazy" decoding="async" width="800" height="450" /></li>
         <li class="has-photo"><div><strong>中段・下段</strong><span>ホームセンターで買った1×4材のオークに、防水塗装をしました。水で濡れても傷みにくい板です。</span></div><img class="dg-diy-photo" src="/images/dougubako/diy-oak.webp" alt="防水塗装したオークの板を敷いた中段と下段" loading="lazy" decoding="async" width="800" height="450" /></li>
-        <li class="has-photo"><div><strong>キャスター</strong><span>脚にゴムのキャスターを付けました。これは付けて本当に良かったです。棚ごと動かせるので掃除がしやすく、水やりで裏側に回るときも、棚をすっと動かせて便利です。</span></div><img class="dg-diy-photo" src="/images/dougubako/caster.webp" alt="棚の脚に付けたゴムのキャスター" loading="lazy" decoding="async" width="800" height="450" /></li>
+        <li class="has-photo"><div><strong>キャスター</strong><span>脚にゴムのキャスターを付けました。これは付けて本当に良かったです。棚ごと動かせるので掃除がしやすく、水やりで裏側に回るときも、棚をすっと動かせて便利です。</span><a class="dg-diy-link" href="https://link.amazon/B0iaZPQ9g" target="_blank" rel="nofollow sponsored noopener">使っているキャスターをAmazonで見る</a></div><img class="dg-diy-photo" src="/images/dougubako/caster.webp" alt="棚の脚に付けたゴムのキャスター" loading="lazy" decoding="async" width="800" height="450" /></li>
       </ul>
       <p class="dg-setting-note">真似するなら、棚より先に機材を決めてください。ライトとファンの置き場所を先に決めたから、配線が表に出ていません。機材が収まる寸法で棚を作れば、株も部屋もきれいに仕上がります。</p>
       <div class="dg-diy-material">
@@ -1897,6 +1897,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     .dg-name-link:hover { color: var(--dg-accent); text-decoration-color: var(--dg-accent); }
     /* カラーアングルの長さ別ボタン：2列で、文字がはみ出さないように */
     .dg-angle-links .dg-item-sub { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dg-diy-link { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--dg-accent); text-decoration: underline; text-underline-offset: 3px; }
     .dg-angle-label { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--dg-sub); }
     .dg-coverlines { list-style: none; display: grid; gap: 10px; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.32); }
     .dg-coverlines li { font-size: 12.5px; line-height: 1.5; color: var(--dg-sub); }
