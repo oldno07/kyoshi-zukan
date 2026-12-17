@@ -156,7 +156,7 @@ const categories = [
     role: 'パネルライト3枚で段全体をむらなく照らしているのは、端だけ光が弱いと、端の株だけ伸びてしまうからです。',
     items: [
       { name: 'BARREL ROKI-350 100W パネルライト', asin: 'B0CKXFQ8B9', price: '¥24,990', desc: '中段に3枚並べています。価格は1枚分（公式価格）です。', img: 'roki350', official: 'https://barrel-gl.com/products/ba-100w-fl', points: ['理由：面で照らすので、端の株も光不足になりません。', '使ってみて：調光もできます。', '注意：1枚¥24,990なので、まず1枚から始めても十分です。'], scenes: [{ src: '/images/dougubako/middle-roki.webp', w: 900, h: 675, ratio: '4 / 3', alt: '中段の上に3枚並べたROKI-350が、中段の株を照らしている', cap: '3枚を横に並べて、中段の端まで照らします。' }] },
-      { no: '07', name: 'ELUTENG USB 冷却ファン 14cm 2連', asin: 'B0CW59XLHN', price: '¥1,845', desc: '棚の側面に掛ける薄型ファンです。中段と下段で使っています。', img: 'eluteng', points: ['理由：14cm×2で28cm。奥行き30cmの棚にちょうど収まります。', '注意：USB給電です。'] },
+      { no: '07', name: 'ELUTENG USB 冷却ファン 14cm 2連', asin: 'B0CW59XLHN', price: '¥1,845', desc: '棚の側面に掛ける薄型ファンです。中段と下段で使っています。', img: 'eluteng', points: ['理由：横幅は14cm×2で28cm。この幅に合わせて、棚の奥行を30cmにしました。', '注意：USB給電です。'] },
       { name: 'KEYNICE 卓上扇風機 クリップ 自動首振り KN-618', asin: 'B07QJF8FGM', price: '¥3,680', desc: '中段に1台、下段に2台使っています。クリップで挟めて、自動で首を振ります。', img: 'keynice', points: ['理由：風が止まると蒸れます。首振りで空気を止めないためです。'] },
       { no: '08', name: 'BeGrit 育苗トレー 10枚セット 38×30cm 穴あき5枚＋受け皿5枚', asin: 'B0BTBXX1YW', price: '¥3,198', desc: '小鉢を並べるトレーです。水受けにもなります。中段と下段で使っています。', scenes: [{ video: '/images/dougubako/tray-carry.mp4', poster: '/images/dougubako/tray-carry-poster.webp', alt: '12株を並べたトレーを、棚から両手で持ち上げているところ', cap: '12株を、トレーごと持ち出せます。' }, { src: '/images/dougubako/watering.webp', pos: '50% 62%', alt: 'トレーに並べた株にケトルで水をやっているところ', cap: '鉢から漏れた水は、トレーが受けます。' }], img: 'begrit', points: ['理由：水やりのとき、12株を一度に運べます。プレステラ105までのサイズなら12個入ります。', '使ってみて：底にジャストサイズのトレーが付いているので、鉢から水が漏れ出しても部屋にあふれません。', '注意：棚の奥行きを先に測ってください。'] },
     ],
@@ -318,7 +318,8 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
           <p class="dg-bubble dg-intro-for">わかります。<br />そんなあなたのために、<span style="display:inline-block">この記事を書きました。</span></p>
         </div>
       </div>
-      <p class="dg-intro-body">決め手は、光・温度・風の3つです。<br />その数字と、実際に使っている道具{totalItems}点を、段ごとにすべて載せました。全部そろえる必要はありません。最初は<strong>{approx(starterTotal)}</strong>の3点から始められます。</p>
+      <p class="dg-intro-body"><span style="display:inline-block">ひょろっと伸びるのも、</span><span style="display:inline-block">鋸歯がゴツくならないのも、</span><span style="display:inline-block">土が乾かないのも。</span><br />答えは、光・温度・風の3つにあります。<br />ごちゃごちゃのコードは、<span style="display:inline-block">機材に合わせた棚の設計で消せます。</span></p>
+      <p class="dg-intro-body">この棚の設定値と、実際に使っている道具{totalItems}点を、段ごとにすべて載せました。<br />全部そろえなくても大丈夫。<br />最初は<strong>{approx(starterTotal)}</strong>、3点から始められます。</p>
     </section>
 
     <div class="dg-hero">
@@ -480,7 +481,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
         <li class="has-photo"><div><strong>中段・下段</strong><span>ホームセンターで買った1×4材のホワイトウッドに、オークカラーの防腐塗装をしました。水で濡れても傷みにくい板です。</span></div><img class="dg-diy-photo" src="/images/dougubako/diy-oak.webp" alt="オークカラーに塗ったホワイトウッドの板を敷いた中段と下段" loading="lazy" decoding="async" width="800" height="450" /></li>
         <li class="has-photo"><div><strong>キャスター</strong><span>脚に<a class="dg-text-link" href="https://link.amazon/B0iaZPQ9g" target="_blank" rel="nofollow sponsored noopener">ゴムのキャスター</a>を付けました。これは付けて本当に良かったです。棚ごと動かせるので掃除がしやすく、水やりで裏側に回るときも、棚をすっと動かせて便利です。</span></div><img class="dg-diy-photo" src="/images/dougubako/caster.webp" alt="棚の脚に付けたゴムのキャスター" loading="lazy" decoding="async" width="800" height="450" /></li>
       </ul>
-      <p class="dg-setting-note">真似するなら、棚より先に機材を決めましょう。ライトとファンの置き場所を先に決めたから、配線が表に出ていません。機材が収まる寸法で棚を作れば、株も部屋もきれいに仕上がります。</p>
+      <p class="dg-setting-note">真似するなら、棚より先に機材を決めましょう。この棚の奥行300mmも、側面に掛けた2連ファンの横幅280mmから決めました。ライトとファンの置き場所を先に決めたから、配線が表に出ていません。機材が収まる寸法で棚を作れば、株も部屋もきれいに仕上がります。</p>
       <div class="dg-diy-material" id="dg-angle">
         <p class="dg-diy-material-label">実際に使っている材料</p>
         <h3 class="dg-diy-material-name">フレームは、アイアンのカラーアングルです</h3>
