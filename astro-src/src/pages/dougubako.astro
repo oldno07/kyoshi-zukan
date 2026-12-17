@@ -701,7 +701,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
         }
         if (next >= msgs.length) return done();
         const top = msgs[next].getBoundingClientRect().top;
-        if (top > vh * 0.62) return;
+        if (top > vh * 0.72) return;
         if (lastY !== null && Math.abs(y - lastY) < STEP) return;
         show(msgs[next++]);
         lastY = y;
