@@ -578,7 +578,6 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
                   {itemLinks(item).primary.label}
                 </a>
                 <div class="dg-item-more">
-                  <p class="dg-item-more-label">ほかのお店で探す</p>
                   <div class="dg-item-sub">
                     {itemLinks(item).secondary.map((mall) => (
                       <a class="dg-item-link is-sub" href={mall.href} target="_blank" rel="nofollow sponsored noopener" data-label={mall.label} aria-label={mall.label}>
@@ -1784,7 +1783,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     .dg-shared-price { margin: 0; font-size: 17px; font-weight: 800; white-space: nowrap; }
     .dg-shared-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 2px; font-size: 14px; font-weight: 700; color: var(--dg-accent); text-decoration: none; }
     .dg-shared-link::after { content: " ›"; margin-left: 4px; }
-    .dg-item-more-label { margin: 2px 0 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--dg-faint); text-align: center; }
+
     .dg-item-link.is-sub { font-size: 13px; }
     @media (max-width: 560px) {
       .dg-item-main.is-noimg { grid-template-columns: minmax(0, 1fr); }
