@@ -451,7 +451,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
       <h2 class="dg-shelf-title">棚は、機材から逆算して作りました</h2>
       <p class="dg-shelf-lead">きっかけは置き場所でした。株はかっこいい。でも配線が見え、光にムラがある。それでは部屋に馴染みません。だから棚ごと作りました。寸法は幅1200×奥行300mm、3段です。</p>
       <ul class="dg-diy-list">
-        <li><strong>フレーム</strong><span>強度と見た目のかっこよさを求めて、金属にしました。カラーアングルなので価格が安く、組み立てはボルトで留めるだけです。2時間あれば組み上がります。</span></li>
+        <li class="has-photo"><div><strong>フレーム</strong><span>強度と見た目のかっこよさを求めて、金属にしました。カラーアングルなので価格が安く、組み立てはボルトで留めるだけです。2時間あれば組み上がります。</span></div><div class="dg-diy-photos"><img src="/images/dougubako/frame-bolt.webp" alt="カラーアングルの角を、ボルトとナットで留めたところ" loading="lazy" decoding="async" width="640" height="800" /><img src="/images/dougubako/frame-build.webp" alt="組み立て途中のカラーアングルの枠" loading="lazy" decoding="async" width="640" height="800" /></div></li>
         <li class="has-photo"><div><strong>上段</strong><span>車用グリルのハニカムメッシュを使いました。穴から水と風が抜けるので、蒸れを防げます。</span></div><img class="dg-diy-photo" src="/images/dougubako/diy-mesh.webp" alt="上段の黒いハニカムメッシュ。穴の下に株が見える" loading="lazy" decoding="async" width="800" height="450" /></li>
         <li class="has-photo"><div><strong>中段・下段</strong><span>ホームセンターで買った1×4材のオークに、防水塗装をしました。水で濡れても傷みにくい板です。</span></div><img class="dg-diy-photo" src="/images/dougubako/diy-oak.webp" alt="防水塗装したオークの板を敷いた中段と下段" loading="lazy" decoding="async" width="800" height="450" /></li>
         <li class="has-photo"><div><strong>キャスター</strong><span>脚にゴムのキャスターを付けました。これは付けて本当に良かったです。棚ごと動かせるので掃除がしやすく、水やりで裏側に回るときも、棚をすっと動かせて便利です。</span><a class="dg-diy-link" href="https://link.amazon/B0iaZPQ9g" target="_blank" rel="nofollow sponsored noopener">使っているキャスターをAmazonで見る</a></div><img class="dg-diy-photo" src="/images/dougubako/caster.webp" alt="棚の脚に付けたゴムのキャスター" loading="lazy" decoding="async" width="800" height="450" /></li>
@@ -460,6 +460,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
       <div class="dg-diy-material">
         <p class="dg-diy-material-label">実際に使っている材料</p>
         <h3 class="dg-diy-material-name">フレームは、アイアンのカラーアングルです</h3>
+        <figure class="dg-diy-material-photo"><img src="/images/dougubako/frame-corner.webp" alt="カラーアングルで組んだ棚の角。上にハニカムメッシュを載せている" loading="lazy" decoding="async" width="900" height="600" /></figure>
         <p class="dg-diy-material-desc">切らずに組めて、鉢をたくさん置いても安定します。つないで長さを調節できるので、棚の寸法に合わせやすいのも利点です。ボルトで止めるだけなので、組み立ても簡単です。</p>
         <div class="dg-item-links dg-angle-links">
           <p class="dg-angle-label">長さを選んで、Amazonで見る</p>
@@ -1693,6 +1694,8 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     .dg-diy-list strong { display: block; color: var(--dg-accent); }
     .dg-diy-list span { font-size: 13px; color: var(--dg-sub); }
     .dg-diy-photo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; margin-top: 10px; }
+    .dg-diy-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .dg-diy-photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; }
     .dg-diy-material { border: 1px solid var(--dg-border); border-radius: 14px; padding: 14px; background: rgba(255,255,255,0.05); margin-top: 12px; }
     .dg-diy-material-label { margin: 0 0 6px; font-size: 12px; letter-spacing: 0.08em; color: var(--dg-accent); }
     .dg-diy-material-name { margin: 0 0 8px; font-size: 16px; }
