@@ -30,6 +30,7 @@
  * 内容充実（2026-12-16）: 設定値（照射12時間・28℃・湿度60%）・各道具3行・FAQ・予算別セット追加。
  *   KEYNICEはKN-818が上段に1台、KN-618が中段1台・下段2台（2026-12-17 ボス訂正）、SwitchBotスマートサーキュレーター追加（価格未確認は未表示）。
  *   2026-12-17: 下段に中段と共通のファン・トレーも並べる（総計は重複なし）。KN-818と溶岩石に本人写真。防水温湿度計は屋外で外気温用。
+ *   2026-12-17: スマホの見やすさ7点。共通道具は1行、他店ボタンは折りたたみ、段落を分割、ドットの押せる範囲を28pxに、日付は冒頭に1回、見取り図と見方を削除、写真なし商品は枠なし。
  * 文章見直し（2026-12-16）: 『新しい文章力の教室』の原則で再構成。主眼は「初心者が強い鋸歯・丸いボディを目指して棚を真似できること」。骨子は目標→設定値→道具→買い方。各節は一文目に結論、事実→理由の順、重複削除。
  * テキスト組み直し（2026-12-16, A案）: 3要素を「光・温度・風」に統一（湿度60%は風の補足）。導入に読者の悩みと
  *   「この記事は〜ために」を追加。段の役割（上段=飾る、中段=鋸歯を育てる、下段=小さく締める・子株）を各段の1文目に。
@@ -364,11 +365,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
   </nav>
 
   <main class="dg-main">
-    <p class="dg-glass dg-pr">
-      このページにはアフィリエイトリンク（PR）が含まれます。
-      Amazonのアソシエイトとして、AGAVESTは適格販売により収入を得ています。
-      「見る」は実際に使っている商品ページへ、「探す」は商品名の検索結果へ移動します。Amazonはできるだけ商品ページにしています。価格は2026年12月16日時点です。
-    </p>
+    <p class="dg-glass dg-pr">このページはアフィリエイトリンク（PR）を含みます。</p>
 
     <section class="dg-glass dg-settings" aria-label="この棚の設定値">
       <h2 class="dg-shelf-title">真似するのは、光・温度・風の3つ</h2>
@@ -409,7 +406,8 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
           <img class="dg-factor-photo" src="/images/dougubako/factor-wind.webp" alt="黒いクリップ式の卓上扇風機" loading="lazy" decoding="async" width="640" height="640" />
         </li>
       </ol>
-      <p class="dg-setting-note">光が弱いと、株は細長く伸び（徒長）、鋸歯も弱くなります。だから光量はPPFD700〜1,200を目安にしています。少なくとも300は当てたいところです。測るのは、スマホアプリPHOTONEで十分です。温度は、成長を止めないための数字です。風は、蒸れを防ぐためにあります。光を消している夜も、棚ファンは止めません。湿度は60%を目安にしています。</p>
+      <p class="dg-setting-note">光が弱いと、株は細長く伸び（徒長）、鋸歯も弱くなります。だから光量はPPFD700〜1,200を目安にしています。少なくとも300は当てたいところです。測るのは、スマホアプリPHOTONEで十分です。</p>
+      <p class="dg-setting-note">温度は、成長を止めないための数字です。風は、蒸れを防ぐためにあります。光を消している夜も、棚ファンは止めません。湿度は60%を目安にしています。</p>
       <div class="dg-starter">
         <p class="dg-starter-title">まず揃える3点</p>
         <p class="dg-starter-lead">{totalItems}点すべては要りません。ライトで徒長を防ぎ、ファンで蒸れを防ぎ、温湿度計で温度を見る。この3点で始められます。</p>
@@ -424,9 +422,9 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
         </ul>
         <figure class="dg-settings-photo dg-starter-photo"><img src="/images/dougubako/settings-lit.webp" alt="照射中の棚。上段のスポットライトとファン、温湿度計が見える" loading="lazy" decoding="async" width="720" height="720" /><figcaption>照射中の棚。ライト・ファン・温湿度計の3点がそろっています。</figcaption></figure>
         <p class="dg-starter-lead">SwitchBotの温湿度計にしておくと、あとで自動化するときもそのまま使えて、買い直しが要りません。たとえば「20℃を下回ったらエアコンをつける」「湿度が上がったらサーキュレーターを回す」といった動きを組めます。自動で動かすときは、SwitchBot ハブ2などのハブを足します。</p>
-        <p class="dg-starter-total">3点合計の目安 <strong>{approx(starterTotal)}</strong><span>価格は2026年12月16日時点</span></p>
+        <p class="dg-starter-total">3点合計の目安 <strong>{approx(starterTotal)}</strong></p>
         <ul class="dg-budget-list">
-          <li><strong>中級セット {approx(midTotal)}</strong><span>育てられる株の数が増えます。最初の3点で照らせるのは上段の株ですが、下段のパネルと薄型ファンを足すと、子株を育てる下段にも光と風が届きます。小鉢はトレーごと運べるので、水やりで鉢を一つずつ動かさずに済みます。株を並べ替えても、レールでライトの位置を合わせ直せます。</span></li>
+          <li><strong>中級セット {approx(midTotal)}</strong><span><span class="dg-budget-p">育てられる株の数が増えます。最初の3点で照らせるのは上段の株ですが、下段のパネルと薄型ファンを足すと、子株を育てる下段にも光と風が届きます。</span><span class="dg-budget-p">小鉢はトレーごと運べるので、水やりで鉢を一つずつ動かさずに済みます。株を並べ替えても、レールでライトの位置を合わせ直せます。</span></span></li>
         </ul>
         <details class="dg-set-items">
           <summary class="dg-set-items-title">買うものを見る（3点＋{midAdd.length}点）</summary>
@@ -438,7 +436,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
         </details>
         <figure class="dg-settings-photo dg-budget-photo"><img src="/images/dougubako/tiers-lit.webp" alt="下段のパネルライトと2連ファン、トレーに並んだ株" loading="lazy" decoding="async" width="1000" height="1712" style="aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 88%;" /><figcaption>中級セットで足す下段のパネルと薄型ファン。トレーの子株まで、光と風が届きます。</figcaption></figure>
         <ul class="dg-budget-list">
-          <li><strong>本気セット {approx(grandTotal)}</strong><span>棚の世話を、棚に任せられます。ライトは毎日12時間で点いて消え、湿気がこもればサーキュレーターが回り、冷え込む夜はエアコンがつきます。帰りが遅い日も、家を空ける日も、株は同じ条件で育ち続けます。帰宅してからの時間は、締まっていく株を眺める時間になります。水やりだけは、あなたの手でやりましょうね。ここまで来ると、見た目にもこだわれます。ROKI-350は薄く、側面までかっこいいので、3枚並べると棚全体が引き締まります。3枚そろえると{approx(grandTotal + rokiExtra)}です。</span></li>
+          <li><strong>本気セット {approx(grandTotal)}</strong><span><span class="dg-budget-p">棚の世話を、棚に任せられます。ライトは毎日12時間で点いて消え、湿気がこもればサーキュレーターが回り、冷え込む夜はエアコンがつきます。</span><span class="dg-budget-p">帰りが遅い日も、家を空ける日も、株は同じ条件で育ち続けます。帰宅してからの時間は、締まっていく株を眺める時間になります。水やりだけは、あなたの手でやりましょうね。</span><span class="dg-budget-p">ここまで来ると、見た目にもこだわれます。ROKI-350は薄く、側面までかっこいいので、3枚並べると棚全体が引き締まります。3枚そろえると{approx(grandTotal + rokiExtra)}です。</span></span></li>
         </ul>
         <details class="dg-set-items">
           <summary class="dg-set-items-title">買うものを見る（中級＋{fullAdd.length}点）</summary>
@@ -487,7 +485,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
         <h3 class="dg-diy-material-name">上段の材料は、車用グリルネットです</h3>
         <figure class="dg-diy-material-photo"><img src="/images/dougubako/mesh-top.webp" alt="上段に敷いた、黒いハニカムメッシュの棚板" loading="lazy" decoding="async" width="900" height="600" /></figure>
         <p class="dg-diy-material-desc">{honeycombMesh.name}（{honeycombMesh.shop}）。{honeycombMesh.size}なので、棚幅1200mmにほぼそのまま合います。奥行は、ニッパーで切って棚に合わせています。アイアンメッシュは施工が大変ですが、ABS樹脂のこのネットなら気軽に加工できます。</p>
-        <p class="dg-diy-material-price">{honeycombMesh.price}<span>2026年12月16日時点</span></p>
+        <p class="dg-diy-material-price">{honeycombMesh.price}</p>
         <div class="dg-item-links">
           <a class="dg-item-link is-primary" href={honeycombLinks[0].href} target="_blank" rel="nofollow sponsored noopener">{honeycombLinks[0].label}</a>
           <div class="dg-item-sub">
@@ -501,32 +499,6 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
         <img src="/images/dougubako/closeup-panels.webp" alt="棚の近景。パネルライトとファンが段ごとに組み込まれている" loading="lazy" decoding="async" width="900" height="675" />
         <figcaption>段ごとに組み込んだライトとファン。</figcaption>
       </figure>
-    </section>
-
-    <section class="dg-glass dg-shelf" aria-label="棚の見取り図">
-      <h2 class="dg-shelf-title">段ごとの道具と金額</h2>
-      <p class="dg-shelf-lead">株は、育つほど上の段へ移していきます。下段で小さく締め、中段で鋸歯を育て、仕上がった株を上段に飾ります。段をタップすると、その段の道具へ移動します。</p>
-      <div class="dg-shelf-frame">
-        {categories.map((cat) => (
-          <a class={`dg-shelf-tier is-${cat.id}`} href={`#${cat.id}`}>
-            <span class="dg-shelf-tier-label">{cat.title}</span>
-            <span class="dg-shelf-chips">
-              {cat.list.map((item) => (
-                <span class="dg-shelf-chip">{item.name}</span>
-              ))}
-            </span>
-            <span class="dg-shelf-tier-sum">{cat.list.length}点・{approx(cat.listTotal)}</span>
-          </a>
-        ))}
-      </div>
-    </section>
-
-    <section class="dg-glass dg-guide" aria-label="このページの見方">
-      <h2 class="dg-guide-title">見方</h2>
-      <ol class="dg-guide-steps">
-        <li><strong>段を選ぶ</strong><span>その段の道具に移動します。</span></li>
-        <li><strong>比べて買う</strong><span>各商品はAmazon・楽天・Yahoo!・メルカリで比べて、いちばん安いお店で買うのがおすすめです。</span></li>
-      </ol>
     </section>
 
     {categories.map((cat, ci) => (
@@ -552,8 +524,20 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
         </div>
         <ul class="dg-items">
           {cat.list.map((item) => (
-            <li class="dg-glass dg-item" data-item={item.sharedFrom ? undefined : item.img}>
-              <div class="dg-item-main">
+            item.sharedFrom ? (
+            <li class="dg-glass dg-item is-shared">
+              <div class="dg-shared-row">
+                <div class="dg-shared-text">
+                  <p class="dg-item-no">{item.sharedFrom}と同じ</p>
+                  <h3 class="dg-shared-name">{item.name}</h3>
+                </div>
+                {item.price && <p class="dg-shared-price">{item.price}</p>}
+              </div>
+              <a class="dg-shared-link" href={`#item-${item.img}`}>{item.sharedFrom}の紹介と買い方を見る</a>
+            </li>
+            ) : (
+            <li class="dg-glass dg-item" id={item.img ? `item-${item.img}` : undefined} data-item={item.img}>
+              <div class={`dg-item-main${item.img && ITEM_IMAGES[item.img] ? '' : ' is-noimg'}`}>
                 {item.img && ITEM_IMAGES[item.img] && (
                   <figure class="dg-item-photo">
                     <img src={ITEM_IMAGES[item.img]} alt={`${item.name}の商品写真`} loading="lazy" decoding="async" width="400" height="400" />
@@ -561,9 +545,9 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
                 )}
                 <div class="dg-item-body">
                   <div class="dg-item-head">
-                    <p class="dg-item-no">{item.sharedFrom ? `${item.sharedFrom}と同じ` : item.no}</p>
+                    <p class="dg-item-no">{item.no}</p>
                     {item.price && (
-                      <p class="dg-item-price">{item.price}<span>2026年12月16日時点</span></p>
+                      <p class="dg-item-price">{item.price}</p>
                     )}
                   </div>
                   <h3 class="dg-item-name">{nameLink(item) ? <a class="dg-name-link" href={nameLink(item)} target="_blank" rel="nofollow sponsored noopener">{item.name}</a> : item.name}</h3>
@@ -593,15 +577,19 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
                 <a class="dg-item-link is-primary" href={itemLinks(item).primary.href} target="_blank" rel="nofollow sponsored noopener">
                   {itemLinks(item).primary.label}
                 </a>
-                <div class="dg-item-sub">
-                  {itemLinks(item).secondary.map((mall) => (
-                    <a class="dg-item-link is-sub" href={mall.href} target="_blank" rel="nofollow sponsored noopener">
-                      {mall.label}
-                    </a>
-                  ))}
-                </div>
+                <details class="dg-item-more">
+                  <summary>ほかのお店で探す</summary>
+                  <div class="dg-item-sub">
+                    {itemLinks(item).secondary.map((mall) => (
+                      <a class="dg-item-link is-sub" href={mall.href} target="_blank" rel="nofollow sponsored noopener" data-label={mall.label} aria-label={mall.label}>
+                        {mall.label.replace(/で探す$/, '')}
+                      </a>
+                    ))}
+                  </div>
+                </details>
               </div>
             </li>
+            )
           ))}
         </ul>
       </section>
@@ -730,6 +718,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
       li.querySelectorAll('.dg-item-links a').forEach((a) => {
         const c = a.cloneNode(true);
         c.className = a.classList.contains('is-primary') ? 'dg-item-link is-primary' : 'dg-item-link is-sub';
+        if (a.dataset.label) c.textContent = a.dataset.label;
         links.appendChild(c);
       });
       pop.hidden = false;
@@ -1779,6 +1768,37 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
       .dg-item-desc, .dg-item-points { grid-column: 1 / -1; }
       .dg-item-desc { margin-top: 12px; }
       .dg-item { padding: 16px; }
+    }
+
+    /* ---------- 2026-12-17 スマホの見やすさ ----------
+       共通の道具は1行に、他店ボタンは折りたたみ、写真のない商品は枠を作らない。 */
+    .dg-budget-p { display: block; }
+    .dg-budget-p + .dg-budget-p { margin-top: 8px; }
+    .dg-setting-note + .dg-setting-note { margin-top: 10px; }
+    .dg-pr { font-size: 13px; }
+    .dg-pr-badge { font-size: 11px; }
+    .dg-starter-total span { font-size: 12px; }
+    .dg-item.is-shared { padding: 14px 16px; }
+    .dg-shared-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .dg-shared-name { margin: 2px 0 0; font-size: 15px; font-weight: 800; line-height: 1.45; overflow-wrap: anywhere; }
+    .dg-shared-price { margin: 0; font-size: 17px; font-weight: 800; white-space: nowrap; }
+    .dg-shared-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 2px; font-size: 14px; font-weight: 700; color: var(--dg-accent); text-decoration: none; }
+    .dg-shared-link::after { content: " ›"; margin-left: 4px; }
+    .dg-item-more summary { list-style: none; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; border-radius: 12px; font-size: 14px; font-weight: 700; color: var(--dg-sub); cursor: pointer; }
+    .dg-item-more summary::-webkit-details-marker { display: none; }
+    .dg-item-more summary::after { content: "+"; font-size: 18px; font-weight: 400; color: var(--dg-accent); }
+    .dg-item-more[open] summary::after { content: "−"; }
+    .dg-item-more .dg-item-sub { margin-top: 4px; }
+    .dg-item-link.is-sub { font-size: 13px; }
+    @media (max-width: 560px) {
+      .dg-item-main.is-noimg { grid-template-columns: minmax(0, 1fr); }
+      .dg-item-main.is-noimg .dg-item-head, .dg-item-main.is-noimg .dg-item-name { grid-column: 1; }
+      .dg-item-main.is-noimg .dg-item-name { grid-row: 2; }
+    }
+    @media (max-width: 480px) {
+      /* ドット同士が近いので、押せる範囲を28pxにして重ならないようにする（名前のラベルも押せる） */
+      .dg-dot { width: 28px; height: 28px; margin: -14px 0 0 -14px; }
+      .dg-dot-label { font-size: 12px; }
     }
 
     /* ---------- 2026-12-16 デザイン見直し 3：光・温度・風の設定値 ----------
