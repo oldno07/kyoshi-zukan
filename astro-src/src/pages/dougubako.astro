@@ -175,10 +175,10 @@ const categories = [
   {
     id: 'whole', en: 'WHOLE SHELF', title: '棚全体', catch: '点灯と風を、自動にする。',
     photo: '/images/dougubako/shelf-day.webp', photoAlt: '部屋に置いた棚の全景。上段にスポットライトが並ぶ', photoPos: '50% 55%',
-    lead: '点灯と風を自動にする道具です。外出していても、照射12時間を毎日守れます。',
+    lead: '点灯と風を自動にする道具です。外出していても、照射10時間を毎日守れます。',
     role: '条件が毎日同じだと、育ちが安定します。',
     items: [
-      { no: '10', name: 'TP-Link Tapo スマートWi-Fi電源タップ Tapo P300', asin: 'B0D3HJNZ76', price: '¥5,800', desc: 'コンセント4口を、個別にタイマー制御できます。', img: 'tapo', points: ['理由：照射12時間を、帰宅時間に左右されず守るためです。', '注意：Wi-Fiが必要です。'], scenes: [{ src: '/images/dougubako/tapo-usb.webp', w: 800, h: 800, ratio: '1 / 1', alt: '白い電源タップのUSB口に、黒いUSBケーブルを差しているところ', cap: 'USB口もあるので、USB機器の電源もここにまとめられます。' }] },
+      { no: '10', name: 'TP-Link Tapo スマートWi-Fi電源タップ Tapo P300', asin: 'B0D3HJNZ76', price: '¥5,800', desc: 'コンセント4口を、個別にタイマー制御できます。', img: 'tapo', points: ['理由：照射10時間を、帰宅時間に左右されず守るためです。', '注意：Wi-Fiが必要です。'], scenes: [{ src: '/images/dougubako/tapo-usb.webp', w: 800, h: 800, ratio: '1 / 1', alt: '白い電源タップのUSB口に、黒いUSBケーブルを差しているところ', cap: 'USB口もあるので、USB機器の電源もここにまとめられます。' }] },
       { no: '11', name: '山善 サーキュレーター 静音 10畳 AAS-KW15', asin: 'B07PQVRSP6', price: '¥6,156', desc: '棚の周りに置くサーキュレーターです。', img: 'yamazen', points: ['理由：部屋の空気を回し、湿気をこもらせないためです。', '注意：棚の外に置く場所が要ります。'] },
       { name: 'SwitchBot 防水温湿度計', asin: 'B0BVLYPYT1', price: '¥1,980', desc: '防水の温湿度計です。外に吊るして、外の気温を測っています。', img: 'sb_waterproof', points: ['理由：外の気温を把握するためです。防水なので、雨が当たる外にも吊るせます。', '注意：アプリ連携にはハブが要る場合があります。'] },
       { name: 'SwitchBot ハブ2 スマートリモコン', asin: 'B0BM8VS13P', price: '¥9,980', desc: '温湿度センサー付きのハブです。', img: 'sb_hub2', points: ['理由：数字を見て、エアコンなどを自動で動かすためです。'] },
@@ -294,7 +294,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
         <p class="dg-subtitle">強い鋸歯と丸いボディは、棚で作れる。</p>
         </div>
         <ul class="dg-coverlines">
-          <li><b>照射12時間・28℃・風24時間</b>真似する設定値は、この3つだけ</li>
+          <li><b>照射10時間・28℃・風24時間</b>真似する設定値は、この3つだけ</li>
           <li><b>道具{totalItems}点</b>実際に使っているものを、段ごとに全部</li>
           <li><b>{approx(starterTotal)}から</b>最初にそろえる3点</li>
         </ul>
@@ -394,7 +394,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
           <img class="dg-step-photo" src="/images/dougubako/factor-light.webp" alt="暗い中で光る、上段の3灯のスポットライト" loading="lazy" decoding="async" width="640" height="640" />
           <div class="dg-step-head">
             <p class="dg-step-label">STEP 1<span>光</span></p>
-            <p class="dg-step-act">ライトを、毎日<em>12時間</em>点ける</p>
+            <p class="dg-step-act">ライトを、毎日<em>10時間</em>点ける</p>
           </div>
           <div class="dg-step-body">
             <p class="dg-step-why">光が弱いと株がひょろっと伸び（徒長）、鋸歯も細くなります。</p>
@@ -452,7 +452,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
         </details>
         <figure class="dg-settings-photo dg-budget-photo"><img src="/images/dougubako/tiers-lit.webp" alt="下段のパネルライトと2連ファン、トレーに並んだ株" loading="lazy" decoding="async" width="1000" height="1712" style="aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 88%;" /><figcaption>中級セットで足す下段のパネルと薄型ファン。トレーの子株まで、光と風が届きます。</figcaption></figure>
         <ul class="dg-budget-list">
-          <li><strong>本気セット {approx(grandTotal)}</strong><span><span class="dg-budget-p">棚の世話を、棚に任せられます。ライトは毎日12時間で点いて消え、湿気がこもれば<a class="dg-text-link" href={textLink('sb_circ')} target="_blank" rel="nofollow sponsored noopener">サーキュレーター</a>が回り、冷え込む夜はエアコンがつきます。</span><span class="dg-budget-p">帰りが遅い日も、家を空ける日も、株は同じ条件で育ち続けます。帰宅してからの時間は、締まっていく株を眺める時間になります。水やりだけは、あなたの手でやりましょうね。</span><span class="dg-budget-p">ここまで来ると、見た目にもこだわれます。<a class="dg-text-link" href={textLink('roki350')} target="_blank" rel="nofollow sponsored noopener">ROKI-350</a>は薄く、側面までかっこいいので、3枚並べると棚全体が引き締まります。3枚そろえると{approx(grandTotal + rokiExtra)}です。</span></span></li>
+          <li><strong>本気セット {approx(grandTotal)}</strong><span><span class="dg-budget-p">棚の世話を、棚に任せられます。ライトは毎日10時間で点いて消え、湿気がこもれば<a class="dg-text-link" href={textLink('sb_circ')} target="_blank" rel="nofollow sponsored noopener">サーキュレーター</a>が回り、冷え込む夜はエアコンがつきます。</span><span class="dg-budget-p">帰りが遅い日も、家を空ける日も、株は同じ条件で育ち続けます。帰宅してからの時間は、締まっていく株を眺める時間になります。水やりだけは、あなたの手でやりましょうね。</span><span class="dg-budget-p">ここまで来ると、見た目にもこだわれます。<a class="dg-text-link" href={textLink('roki350')} target="_blank" rel="nofollow sponsored noopener">ROKI-350</a>は薄く、側面までかっこいいので、3枚並べると棚全体が引き締まります。3枚そろえると{approx(grandTotal + rokiExtra)}です。</span></span></li>
         </ul>
         <details class="dg-set-items">
           <summary class="dg-set-items-title">買うものを見る（中級＋{fullAdd.length}点）</summary>
@@ -624,7 +624,7 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
 
     <section class="dg-glass dg-faq" aria-label="よくある質問">
       <h2 class="dg-shelf-title">よくある質問</h2>
-      <details><summary>電気代はどれくらい？</summary><p>棚の機器を全部動かすと、月約7,700円です（概算）。ライトは1日12時間、ファンとサーキュレーターは24時間回し、1kWhを約31円として計算しました。一番電気を使うのは中段の<a class="dg-text-link" href={textLink('roki350')} target="_blank" rel="nofollow sponsored noopener">ROKI-350</a>で、3枚で月約3,400円です。</p></details>
+      <details><summary>電気代はどれくらい？</summary><p>棚の機器を全部動かすと、月約6,800円です（概算）。ライトは1日10時間、ファンとサーキュレーターは24時間回し、1kWhを約31円として計算しました。一番電気を使うのは中段の<a class="dg-text-link" href={textLink('roki350')} target="_blank" rel="nofollow sponsored noopener">ROKI-350</a>で、3枚で月約2,800円です。</p></details>
       <details><summary>初心者は何から揃える？</summary><p>光・温度・風の3点からです。<a class="dg-text-link" href={textLink('gla')} target="_blank" rel="nofollow sponsored noopener">ライト</a>、<a class="dg-text-link" href={textLink('keynice')} target="_blank" rel="nofollow sponsored noopener">ファン</a>、<a class="dg-text-link" href={textLink('sb_plus')} target="_blank" rel="nofollow sponsored noopener">温湿度計</a>を1つずつ。足りないと感じたら、そのとき足せば十分です。</p></details>
       <details><summary>光量はどう測る？</summary><p>スマホアプリPHOTONEで測っています。知りたいのは正確な数値より、株ごとに光が足りているか。それならアプリで十分です。</p></details>
       <details><summary>棚自体は何を使っている？</summary><p>DIYです。材料と寸法は「棚は、機材から逆算して作りました」の節にまとめています。</p></details>
