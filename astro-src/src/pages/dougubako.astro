@@ -420,7 +420,11 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
         </ul>
         <figure class="dg-settings-photo dg-budget-photo"><img src="/images/dougubako/middle-roki.webp" alt="中段の上に3枚並べたROKI-350が、中段の株を照らしている" loading="lazy" decoding="async" width="900" height="675" /><figcaption>本気セットでは、ROKI-350を3枚並べて中段を照らします。</figcaption></figure>
       </div>
-      <figure class="dg-settings-photo"><img src="/images/dougubako/ppfd-app.webp" alt="スマホの光量計アプリで、株の上の光を測っているところ" loading="lazy" decoding="async" width="720" height="720" /><figcaption>光量は、スマホアプリで測れます。スポットライトの真下は2,353と、目安より強く出ます。</figcaption></figure>
+      <div class="dg-meter">
+        <h3 class="dg-meter-title">光量計は必要なのか？</h3>
+        <p class="dg-meter-body">専用の光量計は、なくても大丈夫です。知りたいのは正確な数値より、株ごとに光が足りているかどうか。それなら、スマホアプリのPHOTONEで十分に測れます。どのセットから始めても同じです。</p>
+        <figure class="dg-settings-photo"><img src="/images/dougubako/ppfd-app.webp" alt="スマホの光量計アプリで、株の上の光を測っているところ" loading="lazy" decoding="async" width="720" height="720" /><figcaption>光量は、スマホアプリで測れます。スポットライトの真下は2,353と、目安より強く出ます。</figcaption></figure>
+      </div>
     </section>
 
     <section class="dg-glass dg-diy" aria-label="棚自体はDIY">
@@ -1660,6 +1664,9 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     .dg-diy-material { border: 1px solid var(--dg-border); border-radius: 14px; padding: 14px; background: rgba(255,255,255,0.05); margin-top: 12px; }
     .dg-diy-material-label { margin: 0 0 6px; font-size: 12px; letter-spacing: 0.08em; color: var(--dg-accent); }
     .dg-diy-material-name { margin: 0 0 8px; font-size: 16px; }
+    .dg-meter { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--dg-border); }
+    .dg-meter-title { margin: 0 0 8px; font-size: 16px; color: var(--dg-accent); }
+    .dg-meter-body { margin: 0; font-size: 14px; line-height: 1.8; color: var(--dg-sub); }
     .dg-diy-material-desc { margin: 0 0 10px; font-size: 13px; color: var(--dg-sub); line-height: 1.7; }
     .dg-diy-material-price { margin: 0 0 12px; font-size: 20px; font-weight: 700; color: var(--dg-accent); }
     .dg-diy-material-price span { margin-left: 8px; font-size: 11px; font-weight: 400; color: var(--dg-sub); }
