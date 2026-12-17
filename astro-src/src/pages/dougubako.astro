@@ -21,6 +21,7 @@
  *   そちらが優先され、ボタンは「商品を見る」1つになる。
  *   2026-12-16実商品化: Amazonストアフロント掲載商品に差し替え。ASIN確認済みは確定リンク、未確認は商品名検索。
  * 商品写真（2026-12-16追加）: 本人のストアフロントスクリーンショットから切り抜き、
+ *   2026-12-17: 光・温度・風のブロックを「やること」3ステップに（案C）。
  *   2026-12-17: ROKI-350とスマートサーキュレーターの写真をボス提供の画像から追加。
  *   幅400px WebP data URIで ITEM_IMAGES に埋め込み（合計約121KB）。Amazon CDN直リンクはしない。
  * ヒーロー（2026-12-16修正）: 棚写真が見えないとの指摘でスクリムを弱め、
@@ -378,44 +379,35 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     <section class="dg-glass dg-settings" aria-label="この棚の設定値">
       <h2 class="dg-shelf-title">真似するのは、光・温度・風の3つ</h2>
       <p class="dg-shelf-lead">株の形は、光と温度で決まります。その育ちを蒸れから守るのが風です。まずはこの3つから真似してみましょう。</p>
-      <ol class="dg-factors">
-        <li class="dg-factor is-light">
-          <span class="dg-factor-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span>
-          <div class="dg-factor-head">
-            <p class="dg-factor-name">光</p>
-            <p class="dg-factor-role">徒長を防ぎ、鋸歯を強くする</p>
+      <ol class="dg-steps">
+        <li class="dg-step is-light">
+          <img class="dg-step-photo" src="/images/dougubako/factor-light.webp" alt="暗い中で光る、上段の3灯のスポットライト" loading="lazy" decoding="async" width="640" height="640" />
+          <div>
+            <p class="dg-step-label">STEP 1<span>光</span></p>
+            <p class="dg-step-act">ライトを、毎日<em>12時間</em>点ける</p>
+            <p class="dg-step-why">光が弱いと株がひょろっと伸び（徒長）、鋸歯も細くなります。</p>
+            <p class="dg-step-sub">光の強さ（PPFD）の目安は<span class="dg-nowrap">700〜1,200</span>です。最低でも300は欲しいところ。スマホアプリのPHOTONEで測れます。</p>
           </div>
-          <dl class="dg-factor-values">
-            <div><dt>照射時間</dt><dd>12<small>時間</small></dd></div>
-            <div><dt>光量（PPFD）</dt><dd class="is-range">700<small>〜</small>1,200</dd></div>
-          </dl>
-          <img class="dg-factor-photo" src="/images/dougubako/factor-light.webp" alt="暗い中で光る、上段の3灯のスポットライト" loading="lazy" decoding="async" width="640" height="640" />
         </li>
-        <li class="dg-factor is-temp">
-          <span class="dg-factor-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 4.5a2 2 0 0 1 4 0v9.3a4 4 0 1 1-4 0z"/><path d="M12 10v6"/></svg></span>
-          <div class="dg-factor-head">
-            <p class="dg-factor-name">温度</p>
-            <p class="dg-factor-role">成長を止めない</p>
+        <li class="dg-step is-temp">
+          <img class="dg-step-photo" src="/images/dougubako/factor-temp.webp" alt="棚に置いたSwitchBotの温湿度計" loading="lazy" decoding="async" width="420" height="420" />
+          <div>
+            <p class="dg-step-label">STEP 2<span>温度</span></p>
+            <p class="dg-step-act">部屋を、<em>28℃</em>前後に保つ</p>
+            <p class="dg-step-why">寒いと成長が止まり、形が作れません。</p>
+            <p class="dg-step-sub">湿度は60%が目安です。</p>
           </div>
-          <dl class="dg-factor-values">
-            <div><dt>室温</dt><dd>28<small>℃</small></dd></div>
-          </dl>
-          <img class="dg-factor-photo" src="/images/dougubako/factor-temp.webp" alt="棚に置いたSwitchBotの温湿度計" loading="lazy" decoding="async" width="420" height="420" />
         </li>
-        <li class="dg-factor is-wind">
-          <span class="dg-factor-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8.5h10.5a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 12.5h15a2.5 2.5 0 1 1-2.5 2.5"/><path d="M3 16.5h7"/></svg></span>
-          <div class="dg-factor-head">
-            <p class="dg-factor-name">風</p>
-            <p class="dg-factor-role">蒸れを防ぐ</p>
+        <li class="dg-step is-wind">
+          <img class="dg-step-photo" src="/images/dougubako/factor-wind.webp" alt="黒いクリップ式の卓上扇風機" loading="lazy" decoding="async" width="640" height="640" />
+          <div>
+            <p class="dg-step-label">STEP 3<span>風</span></p>
+            <p class="dg-step-act">ファンを、<em>24時間</em>回し続ける</p>
+            <p class="dg-step-why">空気が止まると蒸れて、株が傷みます。</p>
+            <p class="dg-step-sub">棚にファン8台。ライトを消す夜も止めません。</p>
           </div>
-          <dl class="dg-factor-values">
-            <div><dt>棚ファン8台</dt><dd>24<small>時間</small></dd></div>
-          </dl>
-          <img class="dg-factor-photo" src="/images/dougubako/factor-wind.webp" alt="黒いクリップ式の卓上扇風機" loading="lazy" decoding="async" width="640" height="640" />
         </li>
       </ol>
-      <p class="dg-setting-note">光が弱いと、株は細長く伸び（徒長）、鋸歯も弱くなります。だから光量はPPFD700〜1,200を目安にしています。少なくとも300は当てたいところです。測るのは、スマホアプリPHOTONEで十分です。</p>
-      <p class="dg-setting-note">温度は、成長を止めないための数字です。風は、蒸れを防ぐためにあります。光を消している夜も、棚ファンは止めません。湿度は60%を目安にしています。</p>
       <div class="dg-starter">
         <p class="dg-starter-title">まず揃える3点</p>
         <p class="dg-starter-lead">{totalItems}点すべては要りません。ライトで徒長を防ぎ、ファンで蒸れを防ぎ、温湿度計で温度を見る。この3点で始められます。</p>
@@ -2042,6 +2034,22 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     .dg-gallery-grid img { aspect-ratio: 1 / 1; }
     @media (min-width: 720px) { .dg-opener { aspect-ratio: 16 / 9; } }
     .dg-gallery-grid .is-wide-end img { object-position: 50% 45%; }
+
+    /* 2026-12-17 光・温度・風を「やること」の3ステップに（ボス選択：案C） */
+    .dg-steps { list-style: none; margin: 18px 0 16px; padding: 0; }
+    .dg-step { --c: var(--dg-accent); display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 14px; padding: 16px 0; border-top: 1px solid var(--dg-border); }
+    .dg-step:last-child { border-bottom: 1px solid var(--dg-border); }
+    .dg-step.is-temp { --c: #ef9a6b; }
+    .dg-step.is-wind { --c: #7fcdbb; }
+    .dg-step-photo { display: block; width: 88px; height: 88px; object-fit: cover; border-radius: 12px; }
+    .dg-step-label { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: var(--c); }
+    .dg-step-label span { margin-left: 10px; }
+    .dg-step-act { margin: 2px 0 0; font-size: 17px; font-weight: 700; line-height: 1.5; color: var(--dg-text); }
+    .dg-step-act em { font-style: normal; font-size: 22px; font-weight: 800; color: var(--c); }
+    .dg-step-why { margin: 6px 0 0; font-size: 14px; line-height: 1.7; color: var(--dg-sub); }
+    .dg-step-sub { margin: 6px 0 0; font-size: 13px; line-height: 1.7; color: var(--dg-faint); }
+    .dg-nowrap { white-space: nowrap; }
+    @media (min-width: 720px) { .dg-step { grid-template-columns: 120px minmax(0, 1fr); gap: 20px; } .dg-step-photo { width: 120px; height: 120px; } }
 </style>
 </body>
 </html>
