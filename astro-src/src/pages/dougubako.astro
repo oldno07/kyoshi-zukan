@@ -302,14 +302,22 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     </div>
 
     <section class="dg-intro" aria-label="この記事について">
-      <p class="dg-intro-q">室内でアガベを育てていて、こんな悩みはありませんか。</p>
-      <ul class="dg-worries">
-        <li>株が縦にひょろっと伸びてしまう</li>
-        <li>鋸歯が細く、写真で見るような迫力が出ない</li>
-        <li>棚の中が蒸れる</li>
-        <li>ライトや配線が丸見えで、部屋に馴染まない</li>
-      </ul>
-      <p class="dg-intro-for">そんな悩みを持つあなたのために、この記事を書きました。</p>
+      <div class="dg-chat">
+        <div class="dg-msg is-them">
+          <img class="dg-msg-avatar" src="/images/dougubako/dark-trio.webp" alt="" width="40" height="40" loading="lazy" decoding="async" />
+          <p class="dg-bubble dg-intro-q">室内でアガベを育てていて、こんな悩みはありませんか？</p>
+        </div>
+        <ul class="dg-worries" aria-label="よくある悩み">
+          <li class="dg-msg is-me"><span class="dg-bubble">株が縦にひょろっと伸びてしまう</span></li>
+          <li class="dg-msg is-me"><span class="dg-bubble">鋸歯が細く、写真で見るような迫力が出ない</span></li>
+          <li class="dg-msg is-me"><span class="dg-bubble">棚の中が蒸れる</span></li>
+          <li class="dg-msg is-me"><span class="dg-bubble">ライトや配線が丸見えで、部屋に馴染まない</span></li>
+        </ul>
+        <div class="dg-msg is-them">
+          <img class="dg-msg-avatar" src="/images/dougubako/dark-trio.webp" alt="" width="40" height="40" loading="lazy" decoding="async" />
+          <p class="dg-bubble dg-intro-for">そんな悩みを持つあなたのために、この記事を書きました。</p>
+        </div>
+      </div>
       <p class="dg-intro-body">決め手は、光・温度・風の3つです。その数字と、実際に使っている道具{totalItems}点を、段ごとにすべて載せました。全部そろえる必要はありません。最初は<strong>{approx(starterTotal)}</strong>の3点から始められます。</p>
     </section>
 
@@ -1917,8 +1925,6 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     .dg-front .dg-hero-foot { width: 100%; margin: 24px auto 0; padding: 0 20px 8px; }
     .dg-front .dg-title,
     .dg-front .dg-subtitle,
-    .dg-intro-q,
-    .dg-intro-for,
     .dg-stage-title {
       font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "IPAMincho", "Noto Serif JP", serif;
     }
@@ -1976,12 +1982,16 @@ const hotspotItems = HOTSPOTS.map((h) => ({ ...h, item: allItems.find((i) => i.i
     /* 導入：悩みはチェックリスト、宛先の一文は大きく */
     .dg-intro { width: 100%; max-width: 920px; margin: 0 auto; padding: 36px 20px 4px; }
     .dg-intro > * { max-width: 34em; }
-    .dg-intro-q { margin: 0; font-size: 21px; font-weight: 700; line-height: 1.55; color: var(--dg-text); }
-    .dg-worries { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid var(--dg-border); }
-    .dg-worries li { position: relative; padding: 13px 0 13px 36px; border-bottom: 1px solid var(--dg-border); font-size: 15.5px; line-height: 1.6; }
-    .dg-worries li::before { content: ""; position: absolute; left: 2px; top: 15px; width: 20px; height: 20px; border: 2px solid var(--dg-accent); border-radius: 6px; }
-    .dg-worries li::after { content: ""; position: absolute; left: 9px; top: 17px; width: 6px; height: 11px; border: solid var(--dg-accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
-    .dg-intro-for { margin: 28px 0 0; font-size: 20px; font-weight: 700; line-height: 1.55; color: var(--dg-accent); }
+    .dg-chat { display: flex; flex-direction: column; gap: 10px; }
+    .dg-msg { display: flex; align-items: flex-end; gap: 8px; }
+    .dg-msg.is-me { justify-content: flex-end; }
+    .dg-msg-avatar { flex: none; width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1px solid var(--dg-border); }
+    .dg-bubble { position: relative; display: inline-block; max-width: 82%; margin: 0; padding: 11px 15px; border-radius: 20px; line-height: 1.6; }
+    .dg-msg.is-them .dg-bubble { background: rgba(255, 255, 255, 0.1); color: var(--dg-text); border-bottom-left-radius: 6px; }
+    .dg-msg.is-me .dg-bubble { background: var(--dg-accent); color: #1c1a12; font-size: 15px; font-weight: 600; border-bottom-right-radius: 6px; }
+    .dg-intro-q { font-size: 18px; font-weight: 700; }
+    .dg-worries { list-style: none; margin: 4px 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .dg-intro-for { font-size: 18px; font-weight: 700; color: var(--dg-accent) !important; }
     .dg-intro-body { margin: 12px 0 0; font-size: 15px; line-height: 1.85; color: var(--dg-sub); }
     .dg-intro-body strong { color: var(--dg-text); }
 
